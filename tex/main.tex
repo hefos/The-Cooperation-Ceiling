@@ -287,6 +287,21 @@ structure of the Markov chain in such cases is shown in Figure~\ref{fig:4-cube}.
 Under these dynamics, equation~\eqref{eqn:general_transition} reduces to the
 following:
 
+% TODO: explain the update set J chosen with probability \lambda(J), the update
+% rule P_i(\mathbf{a}, c) of each player i in J, and that players not in J keep
+% their action.
+
+\begin{equation}
+    T_{\mathbf{ab}} = \sum_{J \subseteq \{1, \ldots, N\}} \lambda(J)
+    \prod_{i \in J} P_i(\mathbf{a}, b_i)
+    \prod_{i \notin J} \delta_{a_i b_i}.
+    \label{eqn:general_transition}
+\end{equation}
+
+% TODO: explain that the four dynamics in this paper update a single player
+% chosen uniformly, \lambda(\{i\}) = 1/N, so that
+% Equation~\eqref{eqn:general_transition} reduces to the following.
+
 \begin{equation}
     T_{\mathbf{ab}} =
     \begin{cases}
@@ -443,6 +458,8 @@ dynamics). Condition (3) rules out an inherent bias towards
 either action. Without (3), we must consider population dynamics which
 explicitly favour a certain action type, for example:
 
+% TODO: \delta_c here clashes with the Kronecker delta in
+% Equation~\eqref{eqn:general_transition}; rename (e.g. to w_c).
 \[
 \bar{P}_i(\mathbf{a}, c) =
 \begin{cases}
