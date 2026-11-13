@@ -197,6 +197,14 @@ set of all such tuples. A payoff function \(\pi \colon S \to \mathbb{R}^N\)
 assigns to each state a vector of individual payoffs; we write
 \(\pi_i(\mathbf{a})\) for the payoff of individual \(i\) in state
 \(\mathbf{a}\).
+individual selects an action from a common action set \(\mathcal{A} =
+(\mathcal{A}_1, \mathcal{A}_2, \ldots,\mathcal{A}_k)\) of size \(k\). A
+\emph{state} of the population is an ordered \(N\)-tuple \(\mathbf{a} = (a_1,
+a_2, \ldots, a_N) \in \mathcal{A}^N\), and the \emph{state space} \(S\) is the
+set of all such tuples. A payoff function \(\pi \colon S \to \mathbb{R}^N\)
+assigns to each state a vector of individual payoffs; we write
+\(\pi_i(\mathbf{a})\) for the payoff of individual \(i\) in state
+\(\mathbf{a}\).
 
 The population evolves as a Markov chain on
 \(S\)~\cite{f66ea2a5-f1c3-3855-8dc0-e3047d83298e}. We therefore obtain a
@@ -243,14 +251,31 @@ following:
 
 \begin{equation}
     T_{\mathbf{ab}} = \sum_{J \subseteq \{1, \ldots, N\}} \lambda(J)
-    \prod_{i \in J} P_i(\mathbf{a}, b_i)
-    \prod_{i \notin J} \delta_{a_i b_i}.
+    \prod_{i \in J} P_i(\mathbf{a}, b_i) \prod_{k \notin j} \delta_{a_ib_i}
     \label{eqn:general_transition}
 \end{equation}
 
-% TODO: explain that the four dynamics in this paper update a single player
-% chosen uniformly, \lambda(\{i\}) = 1/N, so that
-% Equation~\eqref{eqn:general_transition} reduces to the following.
+where \(\delta_{a_i=b_i}\) is the Kronecker delta, so that players not selected
+remain unchanged. The update rules \(P_i\), together with \(\lambda\), are
+called a \emph{population dynamic}. We shall discuss five population dynamics in
+this paper, and classify them as shown in Figure~\ref{fig:diagrams_of_dynamics}.
+Purely extrinsic population dynamics only consider the success of a strategy in
+the current population when updating a player's action type. This models a
+behaviour where players look outwardly to attempt to improve their payoff.
+Purely intrinsic population dynamics model a player who looks inwardly to
+improve their payoff, comparing their current payoff to some value which does
+not depend on the payoffs of an action type in the current population.
+
+For a large number of population dynamics, only a single player updates their
+action type in a given step. In this case, \(T_{\mathbf{ab}}\) is nonzero only
+if \(\mathbf{a}\) and \(\mathbf{b}\) differ in exactly one position, denoted
+\(I(\mathbf{a}, \mathbf{b})\). If this holds, we say that \(\mathbf{b} \in
+\text{Neb}(\mathbf{a})\). The examples of such dynamics in this paper select a
+focal player uniformly, giving \(\lambda(I(\mathbf{a}, \mathbf{b})) =
+\frac{1}{N}\) for all states \(\mathbf{b} \in \text{Neb}(mathbf{a})\). The
+structure of the Markov chain in such cases is shown in Figure~\ref{fig:4-cube}.
+Under these dynamics, equation~\eqref{eqn:general_transition} reduces to the
+following:
 
 \begin{equation}
     T_{\mathbf{ab}} =
@@ -335,7 +360,10 @@ only with mutation for the purely extrinsic dynamics discussed in this paper,
 and so we report these for \(\mu > 0\); the introspection and aspiration
 dynamics are ergodic for every \(\mu \geq 0\). The figures throughout use the
 mutation rates \(\mu \in \{0.001, 0.005, 0.05, 0.1\}\).
+<<<<<<< HEAD
 
+=======
+>>>>>>> f755efe (reviewer 1 comment 1)
 
 \begin{figure}[!htbp]
     \begin{mdframed}
@@ -402,8 +430,6 @@ dynamics). Condition (3) rules out an inherent bias towards
 either action. Without (3), we must consider population dynamics which
 explicitly favour a certain action type, for example:
 
-% TODO: \delta_c here clashes with the Kronecker delta in
-% Equation~\eqref{eqn:general_transition}; rename (e.g. to w_c).
 \[
 \bar{P}_i(\mathbf{a}, c) =
 \begin{cases}
@@ -568,13 +594,8 @@ one member of the population in each step, the transition matrix is given as
 follows:
 
 \begin{equation}
-    T_{\mathbf{ab}} =
-    \begin{cases}
-        \dfrac{1}{N(N-1)}\!\sum_{j:\, a_j = b_{I(\mathbf{a}, \mathbf{b})}}\phi\!\left(\pi_{I(\mathbf{a}, \mathbf{b})}(\mathbf{a}) - \pi_{j}(\mathbf{a})\right)\left(1 - \sum_{j=1}^k \mu_{I(\mathbf{a}, \mathbf{b}), j}\right)+ \frac{\mu_{I(\mathbf{a}, \mathbf{b}), \mathbf{b}_{I(\mathbf{a}, \mathbf{b})}}}{N} & \text{if } \mathbf{b} \in \mathrm{Neb}(\mathbf{a}),\\
-        0 & \text{if } \mathbf{b} \notin \mathrm{Neb}(\mathbf{a}) \text{ and } \mathbf{a} \neq \mathbf{b},\\
-        1 - \sum_{\mathbf{b} \in S \setminus \{\mathbf{a}\}} T_{\mathbf{ab}} & \text{if } \mathbf{a} = \mathbf{b}.
-    \end{cases}
-\label{eqn:imitation_prob}
+    P_i(\mathbf{a}, c) = \frac{1}{N-1}\sum_{j:a_j = c}\phi(\pi_{i}(\mathbf{a}) - \pi_{j}(\mathbf{a}))
+    \label{eqn:fermi_update}
 \end{equation}
 
 Due to the formulation of the logit function \(\phi\), Fermi imitation dynamics
