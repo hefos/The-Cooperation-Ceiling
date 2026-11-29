@@ -2,6 +2,7 @@ import collections
 
 import ludics
 import numpy as np
+import collections
 
 
 def subgroup_pgg_fitness_function(state, r, contribution_vector, players, **kwargs):
