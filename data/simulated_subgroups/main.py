@@ -61,7 +61,6 @@ else:
 )
 def run_experiment(N,r,d,aspiration,selection_intensity,choice_intensity,dynamic,mu,seed,iterations):
     id = uuid.uuid4()
-    generator = simulate.generator_for(seed=seed)
     dynamic_to_process = {
                 "aspiration": simulate.aspiration_transition_probability,
                 "fermi": simulate.fermi_transition_probability,
@@ -90,7 +89,6 @@ def run_experiment(N,r,d,aspiration,selection_intensity,choice_intensity,dynamic
         aspiration=aspiration,
         selection_intensity=selection_intensity,
         choice_intensity=choice_intensity,
-        generator=generator
     )
     p_C = sum(count * sum(state) for state, count in visit_counts.items()) / (sum(visit_counts.values()) * N)
 
