@@ -303,3 +303,121 @@ def test_aspiration_transition_probability_for_infeasible_and_self_transitions()
     actual_self = simulate.aspiration_transition_probability(source=source, target=source, aspiration=aspiration, choice_intensity=choice_intensity, d=d, r=r, contribution_vector=contribution_vector, generator=generator)
 
     assert actual_self is None
+
+def test_markov_chain_for_single_player_transition():
+    """
+    Tests that the Markov chains are simulated correctly when one player changes
+    at a time (specifically introspection dynamics)"""
+
+    initial_state = np.array([1,0,0])
+    number_of_strategies = 2
+    fitness_function = simulate.subgroup_pgg_fitness_function
+    compute_transition_probability = simulate.introspection_transition_probability
+    seed = 8
+    iterations = 3
+    warmup = 1
+    choice_intensity = 2
+    r=3
+    d=2
+    contribution_vector=np.array([1,2,3])
+
+    actual_states_over_time, actual_state_dict = simulate.markov_chain(
+        initial_state=initial_state,
+        number_of_strategies=number_of_strategies,
+        fitness_function=fitness_function,
+        compute_transition_probability=compute_transition_probability,
+        seed=seed,
+        iterations=iterations,
+        warmup=warmup,
+        choice_intensity=choice_intensity,
+        r=r,
+        d=d,
+        contribution_vector=contribution_vector
+    )
+
+    expected_states_over_time = [(1,0,1), (1,0,1)]
+    expected_state_dict = {(1,0,1):2}
+
+    for expected, actual in zip(expected_states_over_time, actual_states_over_time):
+        assert expected == actual
+
+    assert actual_state_dict == expected_state_dict
+
+def test_markov_chain_for_extrinsic_transition():
+    """
+    Tests that the Markov chains are simulated correctly under an extrinsic transition"""
+
+    compute_transition_probability = simulate.fermi_transition_probability
+    initial_state = np.array([1,0,0])
+    number_of_strategies = 2
+    fitness_function = simulate.subgroup_pgg_fitness_function
+    seed = 11
+    iterations = 3
+    warmup = 0
+    choice_intensity = 1.5
+    r=1.6
+    d=2
+    contribution_vector=np.array([1,2,3])
+
+    actual_states_over_time, actual_state_dict = simulate.markov_chain(
+        initial_state=initial_state,
+        number_of_strategies=number_of_strategies,
+        fitness_function=fitness_function,
+        compute_transition_probability=compute_transition_probability,
+        seed=seed,
+        iterations=iterations,
+        warmup=warmup,
+        choice_intensity=choice_intensity,
+        r=r,
+        d=d,
+        contribution_vector=contribution_vector
+    )
+
+    expected_states_over_time = [(1,0,0),(1,0,0), (1,0,0)]
+    expected_state_dict = {(1,0,0):3}
+
+    for expected, actual in zip(expected_states_over_time, actual_states_over_time):
+        assert expected == actual
+
+    assert actual_state_dict == expected_state_dict
+
+def test_markov_chain_for_multiplayer_transition():
+    """
+    Tests that the Markov chains are simulated correctly under a transition
+    where multiple players transition"""
+
+    compute_transition_probability = simulate.wright_fisher_transition_probability
+    initial_state = np.array([1,0,0,1,0])
+    number_of_strategies = 2
+    fitness_function = simulate.subgroup_pgg_fitness_function
+    seed = 18
+    iterations = 3
+    warmup = 1
+    selection_intensity=0.2
+    r=1.2
+    d=3
+    mu=0.15
+    contribution_vector=np.array([1,2,3,4,5])
+
+    actual_states_over_time, actual_state_dict = simulate.markov_chain(
+        initial_state=initial_state,
+        number_of_strategies=number_of_strategies,
+        fitness_function=fitness_function,
+        compute_transition_probability=compute_transition_probability,
+        seed=seed,
+        iterations=iterations,
+        warmup=warmup,
+        selection_intensity=selection_intensity,
+        r=r,
+        d=d,
+        mu=mu,
+        contribution_vector=contribution_vector
+    )
+
+    expected_states_over_time = [(1,1,0,0,0), (1,0,0,1,0)]
+    expected_state_dict = {(1,1,0,0,0):1, (1,0,0,1,0):1}
+
+    for expected, actual in zip(expected_states_over_time, actual_states_over_time):
+        assert expected == actual
+
+    assert actual_state_dict == expected_state_dict
