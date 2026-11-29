@@ -3,7 +3,6 @@ import itertools
 import pathlib
 import uuid
 
-import ludics
 import numpy as np
 import pandas as pd
 import stet
@@ -75,7 +74,7 @@ def run_experiment(N,r,d,aspiration,selection_intensity,choice_intensity,dynamic
     else:
         individual_to_action_mutation_probability = np.full(shape=(N,2), fill_value=mu)
 
-    _, visit_counts = ludics.simulate_markov_chain(
+    _, visit_counts = simulate.markov_chain(
         initial_state=np.zeros(N, dtype=int),
         number_of_strategies=2,
         fitness_function=simulate.subgroup_pgg_fitness_function,

@@ -1,6 +1,7 @@
+import collections
+
 import ludics
 import numpy as np
-import collections
 
 
 def generator_for(seed, stream=1):
