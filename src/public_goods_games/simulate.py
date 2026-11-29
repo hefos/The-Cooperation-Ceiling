@@ -65,6 +65,14 @@ def moran_transition_probability(source, target, selection_intensity, fitness_fu
 
     numerator = sum(1 - selection_intensity + selection_intensity * j for i,j in player_to_fitness.items() if source[i] == target[index_of_difference])
     denominator = sum(1 - selection_intensity + selection_intensity * j for j in player_to_fitness.values())
+    if denominator == 0 or not np.isfinite(denominator) or not np.isfinite(numerator):
+        raise ValueError(
+        "Invalid value in transition probability calculation.\n"
+        f"player_to_fitness: {player_to_fitness}\n"
+        f"selection_intensity: {selection_intensity}\n"
+        f"numerator: {numerator}, denominator: {denominator}\n"
+        f"source: {source}, target: {target}"
+    )
     return 1/len(player_to_fitness.keys()) * numerator/denominator
 
 @ludics.changes_one_individual
@@ -140,6 +148,13 @@ def wright_fisher_transition_probability(source, target, selection_intensity, mu
 
     player_to_fitness = fitness_function(state=source, **kwargs)
     denominator = sum(1 - selection_intensity + selection_intensity * j for j in player_to_fitness.values())
+    if denominator == 0 or not np.isfinite(denominator):
+        raise ValueError(
+        "Invalid value in transition probability calculation.\n"
+        f"player_to_fitness: {player_to_fitness}\n"
+        f"selection_intensity: {selection_intensity}\n"
+        f"source: {source}, target: {target}"
+    )
     transition_dict = {
         action_type:(sum(1 - selection_intensity + selection_intensity * j for i,j in player_to_fitness.items() if source[i]==action_type)/denominator)*(1 - 2*mu) + mu for action_type in target
         }
