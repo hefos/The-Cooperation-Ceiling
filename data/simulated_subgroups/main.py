@@ -116,13 +116,13 @@ def run_experiment(N,r,d,aspiration,selection_intensity,choice_intensity,dynamic
 N = 8
 contribution_vector = np.array([1,2,3,4,5,6,7,8])
 mu = 0.05
-iterations = 1000
+iterations = 10000
 for d in (2, 3, 4, 5, 6, 7):
     for seed in range(5):
         for r in np.linspace(d, 1.5 * d, 5):
             aspiration_range = np.linspace(1, 10, 5)
             selection_intensity_range = np.linspace(0.1,0.9,5)
-            choice_intensity_range = np.linspace(0, 2, 5)
+            choice_intensity_range = np.linspace(0.1, 2, 5)
             null_array = np.array([0])
             dynamic_to_iteration = {
                 "aspiration": itertools.product(
