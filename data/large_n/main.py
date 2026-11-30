@@ -268,4 +268,10 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    for dynamic in dynamics:
+        for number_of_players in large_population_sizes:
+            for r_index in range(len(returns_over_n)):
+                for seed in seeds_main:
+                    run_simulation(
+                        dynamic="wf", N=number_of_players, r_index=r_index, seed=seed
+                    )
