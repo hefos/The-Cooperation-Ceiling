@@ -11,24 +11,49 @@ data_path = pathlib.Path(here.parents[2]/"data")
 halo = [path_effects.Stroke(linewidth=3, foreground="white"), path_effects.Normal()]
 figure_path = pathlib.Path(here.parents[2]/"tex")
 
-aspiration_df = pd.read_csv(data_path/"subgroups/aspiration/main.csv")
-moran_df = pd.read_csv(data_path/"subgroups/moran/main.csv")
+# The sweep looped over these mutation rates (outer loop) but never saved mu.
+# Rows were appended in this order, so mu can be recovered from row order.
+MUS = [0.001, 0.005, 0.05, 0.1]
+fixed_mu = 0.05  # mutation rate shown in the figure
+
+
+def add_mu(df):
+    """Recover mu: each (d, N, M, alpha_i, i, beta, epsilon, aspiration, r)
+    combination appears once per mu, in the order of MUS."""
+    df = df.copy()
+    keys = ["d", "N", "M", "alpha_i", "i", "beta", "epsilon", "aspiration", "r"]
+    groups = df.groupby(keys, dropna=False)
+    sizes = groups.size()
+    if sizes.ne(len(MUS)).any():
+        raise ValueError(
+            f"Expected {len(MUS)} rows per parameter setting and r, but found "
+            f"sizes {sorted(sizes.unique())}. The CSV may have been appended to "
+            "by more than one run, so mu cannot be recovered from row order."
+        )
+    df["mu"] = np.array(MUS)[groups.cumcount().to_numpy()]
+    return df
+
+
+aspiration_df = add_mu(pd.read_csv(data_path/"subgroups/aspiration/main.csv"))
+moran_df = add_mu(pd.read_csv(data_path/"subgroups/moran/main.csv"))
 moran_df["process"] = moran_df["process"].replace("moran", "Moran")
-fermi_df = pd.read_csv(data_path/"subgroups/fermi/main.csv")
+fermi_df = add_mu(pd.read_csv(data_path/"subgroups/fermi/main.csv"))
 fermi_df["process"] = fermi_df["process"].replace("fermi", "Fermi")
-introspection_df = pd.read_csv(data_path/"subgroups/introspection/main.csv")
-wf_df = pd.read_csv(data_path/"subgroups/wf/main.csv")
+introspection_df = add_mu(pd.read_csv(data_path/"subgroups/introspection/main.csv"))
+wf_df = add_mu(pd.read_csv(data_path/"subgroups/wf/main.csv"))
 wf_df["process"] = wf_df["process"].replace("wf", "Wright-Fisher")
 fitness_df = pd.read_csv(data_path/"subgroup_fitness/main.csv")
 
+
 def add_stats(df):
     df["statistics"] = df.groupby(
-        ["N", "M", "alpha_i", "i", "beta", "epsilon", "aspiration"]
+        ["N", "M", "alpha_i", "i", "beta", "epsilon", "aspiration", "mu"],
+        dropna=False,
     ).ngroup()
     df["r lever"] = np.select(
-    [df["r"] > df["d"], df["r"] < df["d"]],
-    ["r > d", "r < d"],
-    default="r = d"
+        [df["r"] > df["d"], df["r"] < df["d"]],
+        ["r > d", "r < d"],
+        default="r = d"
     )
     df["r/d"] = df["r"]/df["d"]
     df["aspiration ratio"] = df["aspiration"] / df["M"]
@@ -36,12 +61,13 @@ def add_stats(df):
 
 def add_stats_asp_plot(df):
     df["statistics"] = df.groupby(
-        ["N", "M", "alpha_i", "i", "beta", "epsilon"]
+        ["N", "M", "alpha_i", "i", "beta", "epsilon", "mu"],
+        dropna=False,
     ).ngroup()
     df["r lever"] = np.select(
-    [df["r"] > df["d"], df["r"] < df["d"]],
-    ["r > d", "r < d"],
-    default="r = d"
+        [df["r"] > df["d"], df["r"] < df["d"]],
+        ["r > d", "r < d"],
+        default="r = d"
     )
     df["r/d"] = df["r"]/df["d"]
     df["aspiration ratio"] = df["aspiration"] / df["M"]
@@ -65,7 +91,7 @@ for df, colour, marker, line_style, label in (
     (moran_df, moran_colour, "o", "-", "Moran"),
     (wf_df, wf_colour, "^", "-", "Wright-Fisher"),
 ):
-    df = add_stats(df[df["d"] == fixed_d])
+    df = add_stats(df[(df["d"] == fixed_d) & (df["mu"] == fixed_mu)])
 
     sns.lineplot(
         data=df,
@@ -112,7 +138,7 @@ for df, colour, marker, line_style, label in (
     (introspection_df, introspection_colour, "p", "-", "introspection"),
     (aspiration_df, aspiration_colour, "d", "-", "aspiration"),
 ):
-    df = add_stats(df[df["d"] == fixed_d])
+    df = add_stats(df[(df["d"] == fixed_d) & (df["mu"] == fixed_mu)])
 
     sns.lineplot(
         data=df,
@@ -159,6 +185,7 @@ ax_intrinsic.legend()
 df = pd.concat([
     introspection_df, aspiration_df, moran_df, fermi_df, wf_df
 ])
+df = df[df["mu"] == fixed_mu]  # remove this line to pool all mutation rates in panel C
 
 ax = sns.boxplot(
     data=df,
@@ -187,8 +214,8 @@ legend = ax_group_size.legend(
 )
 legend.get_title().set_ha("center")
 
-
-
+# Bottom-right slot is left empty: panel D (the TikZ diagram) is overlaid later.
+ax_payoff.axis("off")
 
 plt.tight_layout()
 plt.savefig(here.parent/"main.pdf")
