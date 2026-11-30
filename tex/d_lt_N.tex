@@ -31,7 +31,7 @@
 \fill[white] (300bp,0) rectangle (\figW,230bp);
 
 % 3) panel title, same look as the others
-\node[font=\fontsize{12}{14}\selectfont, anchor=base] at (\Dcx,233.5bp) {D) How payoffs depend on the group state};
+\node[font=\fontsize{12}{14}\selectfont, anchor=base] at (\Dcx,233.5bp) {D) Why cooperators can have higher payoffs};
 
 % 4) the TikZ drawing
 \begin{scope}[
@@ -81,6 +81,9 @@
 % arrows
 \draw[flow] (3.45,-0.85) to[out=-90,in=90] (2.15,-2.15);
 \draw[flow] (5.65,-0.85) to[out=-90,in=90] (8.15,-2.15);
+
+% parameter note, bottom centre of the drawing
+\node[anchor=north, text=black!60, font=\normalsize] at (5.15,-7) {$N=4,\; d=2,\; \alpha_i=1,\; r=4$};
 
 % braces
 \draw[decorate, decoration={brace, mirror, amplitude=5pt}] (2.9,-0.65) -- (4.0,-0.65);
