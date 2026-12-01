@@ -257,13 +257,6 @@ def main():
                     r_index=validation_return_index,
                     seed=seed,
                 )
-            run_exact(
-                dynamic=dynamic, N=number_of_players, r_index=validation_return_index
-            )
-    for number_of_players in threshold_betas:
-        for r_index in range(len(returns_over_n)):
-            for seed in threshold_seeds:
-                run_threshold(N=number_of_players, r_index=r_index, seed=seed)
     print("finished large_n job; rows:", flush=True)
     for path in (simulations_csv, exact_csv, threshold_csv):
         if path.exists():
@@ -272,10 +265,4 @@ def main():
 
 
 if __name__ == "__main__":
-    for dynamic in dynamics:
-        for number_of_players in large_population_sizes:
-            for r_index in range(len(returns_over_n)):
-                for seed in seeds_main:
-                    run_simulation(
-                        dynamic="wf", N=number_of_players, r_index=r_index, seed=seed
-                    )
+    main()
