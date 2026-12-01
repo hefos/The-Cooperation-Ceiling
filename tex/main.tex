@@ -996,12 +996,14 @@ remainder of this paper, we consider the public goods game as our example.
 Crucially, Theorem~\ref{prop:ceiling} shows that even if the action \(C\) is
 mutually beneficial (that is, a player will increase their payoff by a switch
 \(D \to C\)), purely extrinsic population dynamics will still favour \(D\) due
-to its pointwise dominance. This shows that a player's chosen strategy does not
-necessarily favour the action type which maximises their payoff in \emph{either}
-the one-step or the long-run strategy distribution, instead favouring the
-strategy which is pointwise dominant over its peers. Even if there is no
-temptation to free-ride due, players will still choose to defect based on the
-pointwise dominance of defectors in the state.
+to its pointwise dominance. It has been shown previously that certain
+strategies can become evolutionarily stable based on pointwise domination in
+spite of the absolute payoff favouring the opposite strategy
+(~\cite{kurokawa_emergence_2009, Nowak2004Emergence} show this for example). The
+present result extends the understanding of this behaviour to all purely
+extrinsic population dynamics, heterogeneous populations, and games under the
+effect of mutation. The idea that an extended number of dynamics could satisfy
+this interpretation is mentioned in~\cite{Nowak2004Emergence}.
 
 An example of this is the public goods game with \(r > N\). This satisfies both
 pointwise dominance and the mutual benefit of \(C\). In such a game, there is no
@@ -1536,7 +1538,10 @@ every population size, and an intrinsic dynamic continues to exceed it for large
     \label{fig:large_n}
 \end{figure}
 
-\subsubsection{The effect of group size}
+\subsection{The effect of group size}\label{sec:subgroups}
+
+We now consider the public goods game when \(d < N\), with the results of our
+parameter sweep shown in Figure~\ref{fig:d_lt_N}. 
 
 \begin{figure}[!htbp]
     \centering
@@ -1561,28 +1566,29 @@ every population size, and an intrinsic dynamic continues to exceed it for large
     \label{fig:d_lt_N}
 \end{figure}
 
-We now consider the public goods game when \(d < N\), with the results of our
-parameter sweep shown in Figure~\ref{fig:d_lt_N}. We first notice in that under
-this formulation of the public goods game purely extrinsic population dynamics
-can exceed the ceiling on the limit of cooperation, unlike in the \(d=N\) game. 
-
-A given cooperator and a given defector play together in \(\binom{N-2}{d-2}\)
-groups. In each of these groups, the defector's payoff is \(\alpha_i\) greater
-than that of the cooperator. However, as shown in Figure~\ref{fig:d_lt_N}(d),
-there are also \(\binom{N-2}{d-1}\) groups which contain either the cooperator
-or the defector, but not both. Considering the group with the same co-players,
-the cooperator's makes an additional \(\frac{r\alpha_x}{d} - \alpha_x\). If
-\(r<d\), this is negative and defection dominates, whereas if \(r>d\), this is
-positive, and intrinsic dynamics have exceed \(p_C > \frac{1}{2}\). The expected
-payoff of a cooperator is greater than that of a defector if:
+We first notice in that under this formulation of the public goods game purely
+extrinsic population dynamics can exceed the ceiling on the limit of
+cooperation, unlike in the \(d=N\) game. This is because defctors do not always
+have a higher payoff than cooperators in this formulation of the game, as shown
+in Figure~\ref{fig:d_lt_N}(d). To see the reason for this, consider the possible
+configurations of \(d\) players chosen to play. A given cooperator and a given
+defector play together in \(\binom{N-2}{d-2}\) groups. In each of these groups,
+the defector's payoff is \(\alpha_i\) greater than that of the cooperator.
+However, as shown in Figure~\ref{fig:d_lt_N}(d), there are also
+\(\binom{N-2}{d-1}\) groups which contain either the cooperator or the defector,
+but not both. Considering the group with the same co-players, the cooperator's
+makes an additional \(\frac{r\alpha_x}{d} - \alpha_x\). If \(r<d\), this is
+negative and defection dominates, whereas if \(r>d\), this is positive, and
+intrinsic dynamics have exceed \(p_C > \frac{1}{2}\). The expected payoff of a
+cooperator is greater than that of a defector if:
 
 \begin{equation}
-    \binom{N-2}{d-2}\alpha_x < \binom{N-2}{d-1}\left(\frac{r\alpha_x}{d} - \alpha\right)
+    \binom{N-2}{d-2} < \binom{N-2}{d-1}\left(\frac{r}{d} - 1\right)
     \label{eqn:expected_value_condition}
 \end{equation}
 
 Rearranging this, we get the condition that cooperation always has a higher
-expected payoff than defection if \(\left(r > \frac{d(N-1)}{N-d}\right)\). By
+expected payoff than defection if \(r > \frac{d(N-1)}{N-d}\). By
 Theorem~\ref{prop:ceiling}, a purely extrinsic process favours cooperation above
 this ceiling, and defection is favoured below. This can be seen in
 Figure~\ref{fig:d_lt_N}. We can use this ratio to compare extrinsic and
@@ -1610,34 +1616,58 @@ of players, and so a cooperator can only gain a higher payoff than a given
 defector in one set of co-players. For a finite \(N\), the fact that the value
 of \(d\) shifts the emphasis between shared and unshared groups lines up with
 the traditional result for the absorbing form of the Moran
-process~\cite{kurokawa_emergence_2009, kurokawa_generous_2010}
+process~\cite{kurokawa_emergence_2009, kurokawa_generous_2010}.
 
-We can take from this that the ability for cooperators to grant themselves a
-benefit alongside the population can promote cooperation if interactions occur
-in groups rather than when individuals play the field as a whole. Let us briefly
-consider this interpretation in the context of Hamilton's rule~\cite{} that \(Rb
-> c\). In the context where \(r > d\), the cost \(c\) is negative - players
-benefit from their own cost. Therefore, so long as \(R\) is positive,
-cooperation should evolve. However, negative relatedness occurs so cooperators
-are actually benefitting defectors as much as themselves. Additionally, spite
-exists, where players should want to punish those which are negatively related
-to themselves (this is punishment in a pgg context). 
+\subsubsection{Simulated populations}
 
-%TODO: Why are our results not pointless?
-%1. they extend them to all PE dynamics 
-%2. they show that this works with mutation and in a heterogeneous population 
-%3. they give examples of how intrinsic dynamics don't behave in this way like the literature says they
-%4. It is still wierd that pointwise dominance doesnt spread when d=N, we can come up with an interpretation of that?
+While traditional studies of public goods games where \(d<N\) consider the
+expected payoffs of players, we can also simulate evolving populations directly.
+This follows the process:
 
-The application of the results of
-sections~\ref{sec:extrinsic_population_dynamics} and
-~\ref{sec:intrinsic_population_dynamics} to this context shows that the above
-interpretations are extended to a heterogeneous population under any purely
-extrinsic population dynamic, accounting for mutation. We also note that purely
-intrinsic population dynamics do not behave in the same way as purely extrinsic
-population dynamics, with the ability to favour cooperation even in a game where
-\(d=N\). This marks a clear boundary as to where previous
-analysis~\cite{kurokawa_emergence_2009, kurokawa_generous_2010} is applicable.
+\begin{enumerate}
+    \item \(d\) players are chosen from a heterogeneous population of size
+    \(N\) to play a public goods game
+    \item Players from the \(d\) chosen update according to a given population
+    dynamic. Unchosen players retain their actions.
+\end{enumerate}
+
+When players update in this simulation, the population dynamic treats the \(d\)
+chosen players as the entire population. We simulate across \(10000\)
+iterations, taking \(p_C\) as the proportion of cooperators across the last
+\(8000\) iterations. We simulate across values of \(r>d\), positive selection
+and choice intensities, and a population of size \(N=8\). The results are shown
+in Figure~\ref{fig:simulated_subgroups}.
+
+\begin{figure}[!htbp]
+    \begin{mdframed}
+        \centering
+        \includegraphics[width=0.85\textwidth]{simulated_subgroups.pdf}
+    \end{mdframed}
+\caption{Results from public goods game simulations with \(d<N\). (\textbf{a})
+shows the ceiling reimposed on purely extrinsic processes when the public goods
+game is realised, whereas (\textbf{b}) shows intrinsic processes being able to
+exceed the ceiling. }
+\label{fig:simulated_subgroups}
+\end{figure}
+
+Simulating realisations of the public goods game reinstates the ceiling of
+cooperation on the extrinsic population. Cooperators in this formulation of the
+game are once again subject to pointwise dominance in each realisation of the
+game, and thus purely extrinsic population dynamics will always favour
+defection. As each group of players chosen to play will behave as a population
+of finite size for a single step, we can conclude that these results occur
+regardless of the population size.
+
+We therefore, have two different results based on the interpretation of the
+expected payoff of a player in a public goods game with \(d \lt N\). If the
+expected payoff is simply a measure of a randomly selected payoff of a player,
+then the ceiling is imposed on the simulated population. In this case, the
+ability for cooperation to emerge is a result of the formulation of the expected
+payoff. On the other hand, if expected payoffs are given as the average over a
+large number of interactions, then as the number of interactions increases, the
+player's average payoff converges to the expected value. If this is the
+interpretation, cooperators are able to exceed the expected payoffs of
+defectors, and we have the results of Section~\ref{sec:subgroups}.
 
 \section{Conclusion}
 
