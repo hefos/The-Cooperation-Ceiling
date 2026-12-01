@@ -25,13 +25,13 @@
 \useasboundingbox (0,0) rectangle (\figW,\figH);
 
 % 1) the matplotlib figure
-\node[anchor=south west, inner sep=0] at (0,0) {\includegraphics[width=\figW]{subgroup_panel_figure_without_diagram.pdf}};
+\node[anchor=south west, inner sep=0] at (0,0.15) {\includegraphics[width=\figW]{subgroup_panel_figure_without_diagram.pdf}};
 
 % 2) blank out the old bottom-right axes (x >= 300pt, below the panel title)
 \fill[white] (300bp,0) rectangle (\figW,230bp);
 
 % 3) panel title, same look as the others
-\node[font=\fontsize{12}{14}\selectfont, anchor=base] at (\Dcx,233.5bp) {D) Why cooperators can have higher payoffs};
+\node[font=\fontsize{12}{14}\selectfont, anchor=base] at (\Dcx,233.5bp) {d) Why cooperators can have higher payoffs};
 
 % 4) the TikZ drawing
 \begin{scope}[

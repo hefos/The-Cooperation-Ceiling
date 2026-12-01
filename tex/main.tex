@@ -1231,8 +1231,7 @@ higher probability in the next state. While each transition within a state will
 occur with the same probability, that probability may be lower for more
 cooperative states.
 
-%TODO: Theorem goes here. If not, examples of intrinsic escape
-\section{Application to the public goods game}\label{sec:pgg}
+\section{Examples}\label{sec:pgg}
 
 In this section, we will discuss the results of
 sections~\ref{sec:extrinsic_population_dynamics} and
@@ -1537,64 +1536,81 @@ every population size, and an intrinsic dynamic continues to exceed it for large
     \label{fig:large_n}
 \end{figure}
 
-\subsection{The effect of group size}
-%TODO: when data finishes, put in figure if needed
-We now consider the public goods game when \(d < N\). In this formulation of the
-game, defection is not pointwise dominant over cooperation. If we take a
-homogeneous example population with \(N=4, d=2, \alpha=1, r=4\), with one
-cooperator and three defectors, we get the expected payoffs \(\pi_D(\mathbf{a})
-= 2, \pi_C(\mathbf{a}) = 3\). The mechanism by which this occurs is shown in
-Figure~\ref{fig:d_lt_N}. This can be seen not only for cooperation and
-defection, but also the iterated public goods
-game~\cite{kurokawa_emergence_2009, kurokawa_generous_2010}, where defectors
-trigger the retaliation of TFT players (defined for a public goods game
-by~\cite{joshi_evolution_1987}), whereas cooperators enjoy the mutual benefits
-of the public good.
+\subsubsection{The effect of group size}
 
 \begin{figure}[!htbp]
     \centering
-    \includegraphics[width=0.4\textwidth]{d_lt_N_diagram.pdf}
-    \caption{Payoffs of players in a public goods game with \(N=4, d=2,
-    \alpha_i=1, r=6\). Cooperators gain an additional \(\frac{r\alpha_i}{d} -
-    \alpha_i\) than defectors from each interaction which they do not share, but
-    pay the additional \(\alpha\) cost for shared interactions.}
+    \begin{mdframed}
+    \includegraphics[width=\linewidth]{d_lt_N.pdf}
+    \end{mdframed}
+    \caption{Results from the parameter sweep on populations where \(1<d<N\).
+    All figures taken for \(N=8\). Figures \textbf{a} and \textbf{b} are taken
+    for \(d=2, \mu=0.05\). \textbf{a)} The ceiling can be exceeded by extrinsic
+    dynamics when \(r > \frac{d(N-1)}{N-d}\). When the return exceeds this
+    value, cooperators expect to gain a higher payoff than defectors, and thus
+    dominate the population. \textbf{b)} For intrinsic dynamics, the barrier for
+    cooperation to be favoured remains at \(r>d\). \textbf{C)} An increase in
+    group size decreases \(p_C\), with a much more stark effect occuring in
+    extrinsic dynamics. \textbf{D)} Cooperation is able to exceed defection
+    because cooperators always play in groups with one additional cooperator,
+    and thus when \(r>d\), they gain an additional benefit from each set of
+    coplayers than defectors do. However, defectors still win the shared groups,
+    and thus \(r>\frac{d(N-1)}{N-d}\) is required for the benefit to cooperation
+    to outweigh that of defection. Taken with parameters \(N=4, d=2, \alpha=1,
+    r=4\).}
     \label{fig:d_lt_N}
 \end{figure}
 
-To obtain a condition for pointwise dominance not to hold, consider an arbitrary
-cooperator \(x\) and defector \(y\) from the population. The payoff of \(y\) is
-greater than that of \(x\) in an interaction which includes both players - hence
-defection's pointwise dominance in the \(d = N\) game. When \(d<N\), however,
-each of \(x\) and \(y\) play in \(\binom{N-2}{d-2}\) groups containing both
-considered players, aswell as\(\binom{N-2}{d-1}\) groups containing just one of
-them. In groups which include only one of \(x\) and \(y\), \(x\)'s payoff
-differs from \(y\)'s payoff with the same coplayers by \(\frac{r\alpha_x}{d} -
-\alpha_x\). If \(r < d\), \(x\) makes a lower payoff than \(y\) in both types of
-group, and defection is favoured. The more interesting case is given by \(r >
-d\). In this case, \(x\) has a greater payoff than \(y\) given any set of
-\(d-1\) coplayers, but \(y\) still gains a greater payoff than \(x\) from
-interactions which include both. \(x\) gains a higher payoff than \(y\) if:
+We now consider the public goods game when \(d < N\), with the results of our
+parameter sweep shown in Figure~\ref{fig:d_lt_N}. We first notice in that under
+this formulation of the public goods game purely extrinsic population dynamics
+can exceed the ceiling on the limit of cooperation, unlike in the \(d=N\) game. 
+
+A given cooperator and a given defector play together in \(\binom{N-2}{d-2}\)
+groups. In each of these groups, the defector's payoff is \(\alpha_i\) greater
+than that of the cooperator. However, as shown in Figure~\ref{fig:d_lt_N}(d),
+there are also \(\binom{N-2}{d-1}\) groups which contain either the cooperator
+or the defector, but not both. Considering the group with the same co-players,
+the cooperator's makes an additional \(\frac{r\alpha_x}{d} - \alpha_x\). If
+\(r<d\), this is negative and defection dominates, whereas if \(r>d\), this is
+positive, and intrinsic dynamics have exceed \(p_C > \frac{1}{2}\). The expected
+payoff of a cooperator is greater than that of a defector if:
 
 \begin{equation}
     \binom{N-2}{d-2}\alpha_x < \binom{N-2}{d-1}\left(\frac{r\alpha_x}{d} - \alpha\right)
     \label{eqn:expected_value_condition}
 \end{equation}
 
-Consider the fact that \(\frac{\binom{N-2}{d-2}}{\binom{N-2}{d-1}} =
-\frac{d-1}{N-d}\). We have that as as \(d \to N\), the proportion of groups
-which includes both \(x\) and \(y\) increases. Thus, an increase in group size
-favours defection, whereas smaller group interactions allow cooperation to
-thrive. In the smallest possible game, \(d=2\), each cooperator benefits from
-their own contribution in \(N-1\) different games, whereas defectors only
-successfully extract this benefit from each cooperator once, and then gain a
-lower payoff from each other interaction. We can use this to derive a required
-value of \(r\) for cooperation to be feasible as \(\left(r >
-\frac{d(N-1)}{N-d}\right)\). As \(N \to \infty\), this simplifies to \(r > d\).
-This gives the requirement that given a set of coplayers \(\mathbf{a}_{-i}\), a
-player \(i\) performs better by defecting than cooperating. In a homogeneous
-population, we can see this as the same limit case as \(N \to \infty\)
-in~\cite{kurokawa_emergence_2009, kurokawa_generous_2010}, where only the
-condition \(r>d\) is required for cooperation to be favoured.
+Rearranging this, we get the condition that cooperation always has a higher
+expected payoff than defection if \(\left(r > \frac{d(N-1)}{N-d}\right)\). By
+Theorem~\ref{prop:ceiling}, a purely extrinsic process favours cooperation above
+this ceiling, and defection is favoured below. This can be seen in
+Figure~\ref{fig:d_lt_N}. We can use this ratio to compare extrinsic and
+intrinsic processes in this formulation of the public goods game.
+
+As \(1 < d < N\), we have that \(\frac{d(N-1)}{N-d} > d\). Therefore, a purely
+extrinsic process will always require a greater value of \(r\) to favour
+cooperation than introspection or aspiration dynamics. Additionally, As \(N \to
+\infty\), the extrinsic threshold goes to \(r>d\). This condition is the
+requirement that given a set of coplayers \(\mathbf{a}_{-i}\), a player \(i\)
+performs better by defecting than cooperating. We can see this as the same
+condition found in~\cite{kurokawa_emergence_2009, kurokawa_generous_2010}.
+Therefore, we can conclude that in a finite population, intrinsic processes can
+favour cooperation where extrinsic processes cannot, but in an infinite
+population, the two categories have the same threshold. At no parameter value do
+extrinsic processes favour cooperation when intrinsic processes do not.
+
+Additionally, we can see both from Figure~\ref{fig:d_lt_N}(c) and from the
+threshold itself that an increasing group size favours defection. This is
+beccause as players play in larger groups, a greater number of groups are shared
+between each cooperator and defector. In the smallest group size, \(d=2\),
+defectors only extract the benefit from each cooperator once. On the other hand,
+when \(d = N-1\), there is only one group which is not shared between any pair
+of players, and so a cooperator can only gain a higher payoff than a given
+defector in one set of co-players. For a finite \(N\), the fact that the value
+of \(d\) shifts the emphasis between shared and unshared groups lines up with
+the traditional result for the absorbing form of the Moran
+process~\cite{kurokawa_emergence_2009, kurokawa_generous_2010}
 
 We can take from this that the ability for cooperators to grant themselves a
 benefit alongside the population can promote cooperation if interactions occur

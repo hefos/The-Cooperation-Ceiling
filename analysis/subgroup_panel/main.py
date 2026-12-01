@@ -131,7 +131,7 @@ ax_ceiling.axvline(x=(7*fixed_d)/(8-fixed_d), color=baseline_colour, ls="dashed"
 
 ax_ceiling.set_xlabel("r")
 ax_ceiling.set_ylabel(r"$p_C$")
-ax_ceiling.set_title("A) Small groups break the ceiling")
+ax_ceiling.set_title("a) The ceiling is broken" + "\n" + r"when $r > \frac{d(N-1)}{N-d}$")
 ax_ceiling.legend()
 
 for df, colour, marker, line_style, label in (
@@ -177,7 +177,7 @@ for df, colour, marker, line_style, label in (
 
 ax_intrinsic.set_xlabel("r")
 ax_intrinsic.set_ylabel(r"$p_C$")
-ax_intrinsic.set_title(r"B) The intrinsic crossing is at $r=d$")
+ax_intrinsic.set_title(r"b) The intrinsic crossing is at $r=d$")
 ax_intrinsic.axvline(x=fixed_d, color=baseline_colour, linestyle='dashed')
 ax_intrinsic.legend()
 
@@ -192,7 +192,7 @@ ax = sns.boxplot(
     x="process",
     y="p_C",
     hue="d",
-    palette="tab10",
+    palette="crest",
     width=0.8,
     dodge=True,
     ax=ax_group_size,
@@ -203,11 +203,11 @@ ax = sns.boxplot(
 ax_group_size.set_xlabel("Dynamic")
 ax_group_size.set_ylabel(r"$p_C$")
 ax_group_size.tick_params(axis="x", labelrotation=-30)
-ax_group_size.set_title("C) Increasing group size reduces cooperation")
+ax_group_size.set_title("c) Increasing group size reduces\n cooperation")
 
 legend = ax_group_size.legend(
     title="Left to Right:\nAscending d values",
-    loc="upper right",
+    loc="best",
     frameon=True,
     fontsize=8,
     title_fontsize=9
