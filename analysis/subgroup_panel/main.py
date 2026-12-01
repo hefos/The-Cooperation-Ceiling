@@ -1,9 +1,10 @@
-import numpy as np
 import pathlib
-import seaborn as sns
-import matplotlib.pyplot as plt
-import pandas as pd
+
 import matplotlib.patheffects as path_effects
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+import seaborn as sns
 
 here = pathlib.Path(__file__).resolve()
 
