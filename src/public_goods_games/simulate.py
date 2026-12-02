@@ -6,8 +6,8 @@ import numpy as np
 
 def subgroup_pgg_fitness_function(state, r, contribution_vector, players, **kwargs):
     """
-    Selects d players from a population to play a public goods game. Returns a
-    dictionary player_index:payoff for the players involved.
+    Given a set of players and a state, returns the index and payoff of each
+    player when playing a public goods game between these players.
     
     Parameters
     ----------
@@ -22,7 +22,7 @@ def subgroup_pgg_fitness_function(state, r, contribution_vector, players, **kwar
 
     returns
     -------
-    numpy.array, the payoff of each player in the game
+    dict: index:payoff for each player in the game
     """
 
     total_contribution = r/len(players) * np.sum(np.array([contribution_vector[index]*state[index] for index in players]))
@@ -359,12 +359,6 @@ def markov_chain(
                     state=current_state, number_of_strategies=number_of_strategies, neighbourhood_only=neighbourhood_only
                 )
             )
-
-        kwargs_with_strategies_and_seed = {
-                **kwargs,
-                "number_of_strategies": number_of_strategies,
-                "seed": seed,
-            }
         
         try:
             probs = []
@@ -378,7 +372,7 @@ def markov_chain(
                                                 target=next_state,
                                                 fitness_function=fitness_function,
                                                 players=players,
-                                                **kwargs_with_strategies_and_seed,
+                                                **kwargs,
                                                 ),
                                                 individual_to_action_mutation_probability=individual_to_action_mutation_probability,
                                             ))

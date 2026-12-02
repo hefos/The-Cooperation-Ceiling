@@ -497,3 +497,54 @@ def test_markov_chain_breaks():
         mu=mu,
         contribution_vector=contribution_vector
         )
+
+def test_markov_chain_seeding():
+    """
+    Tests that two different seeds in markov_chain do not produce the same
+    results"""
+
+    compute_transition_probability = simulate.moran_transition_probability
+    initial_state = np.array([1,0,0,1,0,0,1,0])
+    number_of_strategies = 2
+    fitness_function = simulate.subgroup_pgg_fitness_function
+    seed_1 = 7
+    seed_2 = 8
+    iterations = 10
+    warmup = 1
+    selection_intensity=0.2
+    r=2.5
+    d=4
+    contribution_vector=np.array([1,2,3,4,5,6,7,8])
+    individual_to_action_mutation_probability=np.full(shape = (8,2), fill_value=0.1)
+
+    _, state_dict_1 = simulate.markov_chain(
+        initial_state=initial_state,
+        number_of_strategies=number_of_strategies,
+        fitness_function=fitness_function,
+        compute_transition_probability=compute_transition_probability,
+        seed=seed_1,
+        iterations=iterations,
+        warmup=warmup,
+        selection_intensity=selection_intensity,
+        r=r,
+        d=d,
+        individual_to_action_mutation_probability=individual_to_action_mutation_probability,
+        contribution_vector=contribution_vector
+    )
+
+    _, state_dict_2 = simulate.markov_chain(
+            initial_state=initial_state,
+            number_of_strategies=number_of_strategies,
+            fitness_function=fitness_function,
+            compute_transition_probability=compute_transition_probability,
+            seed=seed_2,
+            iterations=iterations,
+            warmup=warmup,
+            selection_intensity=selection_intensity,
+            r=r,
+            d=d,
+            individual_to_action_mutation_probability=individual_to_action_mutation_probability,
+            contribution_vector=contribution_vector
+    )
+
+    assert state_dict_1 != state_dict_2
