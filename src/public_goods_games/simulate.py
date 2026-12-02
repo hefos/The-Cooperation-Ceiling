@@ -4,34 +4,10 @@ import ludics
 import numpy as np
 
 
-def generator_for(seed, stream=1):
+def subgroup_pgg_fitness_function(state, r, contribution_vector, players, **kwargs):
     """
-    Returns a generator for one named stream of a seed.
-
-    Seeding the global generator inside each function makes the draws of
-    different functions share a stream. With the same seed the choice
-    intensities come out as the very same numbers as the first entries of the
-    selection intensities, and the costs are drawn from that stream too. Giving
-    each quantity its own stream keeps them independent of one another while the
-    seed still fixes all of them.
-
-    Parameters
-    ----------
-    seed: int, the seed of the population
-
-    stream: int, which quantity is being drawn
-
-    returns
-    -------
-    numpy.random.Generator: the generator of that quantity"""
-
-    return np.random.default_rng(np.random.SeedSequence([seed, stream]))
-
-def subgroup_pgg_fitness_function(state, r, contribution_vector, d, generator, **kwargs):
-    """
-    Returns a payoff by actually simulating (realising) the subgroup and having
-    players within the subgroup. Sets the fitness of players which do not
-    participate to 0.
+    Selects d players from a population to play a public goods game. Returns a
+    dictionary player_index:payoff for the players involved.
     
     Parameters
     ----------
@@ -42,19 +18,16 @@ def subgroup_pgg_fitness_function(state, r, contribution_vector, d, generator, *
 
     contribution_vector: numpy.array, the contribution of each player
 
-    d: int, the group size. Must be less than or equal to N
-
-    generator: numpy.random.generator, the generator of the random selection
+    players: np.array, the indexes of the players which play in the pgg
 
     returns
     -------
     numpy.array, the payoff of each player in the game
     """
-    game_indices = generator.choice(len(state), d, replace=False)
 
-    total_contribution = r/d * np.sum(np.array([contribution_vector[index]*state[index] for index in game_indices]))
+    total_contribution = r/len(players) * np.sum(np.array([contribution_vector[index]*state[index] for index in players]))
 
-    player_to_fitness = {index:total_contribution - contribution_vector[index]*state[index] for index in game_indices}
+    player_to_fitness = {index:total_contribution - contribution_vector[index]*state[index] for index in players}
 
     return player_to_fitness
 
@@ -182,7 +155,7 @@ def wright_fisher_transition_probability(source, target, selection_intensity, mu
     return transition_prob
 
 @ludics.changes_one_individual
-def introspection_transition_probability(source, target, choice_intensity, d, r, contribution_vector, fitness_function=subgroup_pgg_fitness_function, **kwargs):
+def introspection_transition_probability(source, target, choice_intensity, players, r, contribution_vector, fitness_function=subgroup_pgg_fitness_function, **kwargs):
     """
     Returns the probability of transitioning between two states by introspection
     dynamics in a subgame pgg where only players who play will switch action.
@@ -195,7 +168,7 @@ def introspection_transition_probability(source, target, choice_intensity, d, r,
     
     choice_intensity: float, the choice intensity of the dynamic
 
-    d: int, the group size
+    players:np.array, the group of players playing the pgg
 
     r: float, the return on investment
 
@@ -212,9 +185,10 @@ def introspection_transition_probability(source, target, choice_intensity, d, r,
         return None
 
     index_of_difference = different_indices[0]
-    player_to_fitness = fitness_function(state=source, d=d, r=r, contribution_vector=contribution_vector, **kwargs)
+    player_to_fitness = fitness_function(state=source, players=players, r=r, contribution_vector=contribution_vector, **kwargs)
     if index_of_difference not in player_to_fitness:
         return 0
+    d = len(player_to_fitness)
     transition_difference = contribution_vector[index_of_difference] * (1 - r/d)
     if source[index_of_difference] == 1:
         transition_difference = -1 * transition_difference
@@ -256,12 +230,64 @@ def aspiration_transition_probability(source, target, choice_intensity, aspirati
     return 1/len(player_to_fitness.keys()) * ludics.fermi_imitation_function(delta=(player_to_fitness[index_of_difference] - aspiration), choice_intensity=choice_intensity)
 
 
+def apply_mutation_probability(
+    source, target, players, individual_to_action_mutation_probability, transition_probability
+):
+    """
+    Given two states and the probability of transitioning between them without
+    mutation, returns the probability of transitioning between them under
+    mutation.
+
+    Parameters
+    -----------
+    source: numpy.array, the starting state
+
+    target: numpy.array, the state which the source transitions to
+
+    players: numpy.array, the players which played the pgg to give the
+    transition probability
+
+    individual_to_action_mutation_probability: numpy.array or None: the
+    probability of each player mutating to each action type. Row 0 corresponds
+    to player 0, column 0 corresponds to action type 0. Action types must be
+    written in the form of 0,1,2,etc.
+
+    transition_probability: float - the probability of transitioning between
+    source and target without mutation.
+
+    returns
+    --------
+    float: the transition probability between source and target under mutation
+
+    """
+
+    different_indices = np.where(source != target)[0]
+
+    if len(different_indices) == 1 and different_indices[0] in players:
+        index_of_difference = different_indices[0]
+        new_type = target[index_of_difference]
+
+        return transition_probability * (
+            1
+            - np.sum(individual_to_action_mutation_probability, axis=1)[
+                different_indices
+            ].item()
+        ) + (
+            individual_to_action_mutation_probability[
+                different_indices, new_type
+            ].item()
+            / len(players)
+        )
+    return transition_probability
+
+
 def markov_chain(
     initial_state,
     number_of_strategies,
     fitness_function,
     compute_transition_probability,
     seed,
+    d,
     individual_to_action_mutation_probability=None,
     warmup=0,
     iterations=10000,
@@ -287,6 +313,8 @@ def markov_chain(
 
     seed: int - the seed for the random process.
 
+    d: int - the number of players in each subgroup.
+
     individual_to_action_mutation_probability: numpy.array - an N x (number of
     strategies) array where $\mu_{ik}$ gives the probability of player $i$
     mutating to type $k$. By default, set to None, which gives an array of all
@@ -305,6 +333,8 @@ def markov_chain(
 
     np.random.seed(seed)
 
+    N = len(initial_state)
+
     neighbourhood_only = getattr(
         compute_transition_probability, "changes_one_individual", False
     )
@@ -320,56 +350,49 @@ def markov_chain(
 
     current_state = initial_state
 
-    state_to_neighourhood_and_transition_probabilities = {}
-
     for time_step in range(iterations - 1):
-        current_state_key = tuple(current_state.tolist())
-        try:
-            neighbourhood, transition_probabilities = (
-                state_to_neighourhood_and_transition_probabilities[current_state_key]
-            )
 
-        except KeyError:
-            neighbourhood = list(
+        players = np.random.choice(N, d, replace=False)
+
+        neighbourhood = list(
                 ludics.get_neighbourhood_states(
                     state=current_state, number_of_strategies=number_of_strategies, neighbourhood_only=neighbourhood_only
                 )
             )
 
-            kwargs_with_strategies_and_seed = {
+        kwargs_with_strategies_and_seed = {
                 **kwargs,
                 "number_of_strategies": number_of_strategies,
                 "seed": seed,
             }
-            try:
-                probs = []
-                for next_state in neighbourhood:
-                    probs.append(ludics.apply_mutation_probability(
+        
+        try:
+            probs = []
+            for next_state in neighbourhood:
+                probs.append(apply_mutation_probability(
                                                 source=current_state,
                                                 target=next_state,
+                                                players=players,
                                                 transition_probability=compute_transition_probability(
                                                 source=current_state,
                                                 target=next_state,
                                                 fitness_function=fitness_function,
-                                                generator=generator_for(seed=time_step),
+                                                players=players,
                                                 **kwargs_with_strategies_and_seed,
                                                 ),
                                                 individual_to_action_mutation_probability=individual_to_action_mutation_probability,
                                             ))
-                transition_probabilities = np.array(probs, dtype=float)
-            except TypeError:
+                
+            transition_probabilities = np.array(probs, dtype=float)
+
+        except TypeError:
                 raise TypeError(
                     "Error in calculating transition probability. Check that your fitness function accepts **kwargs"
                 )
 
-            neighbourhood.append(current_state)
-            transition_probabilities = np.append(
+        neighbourhood.append(current_state)
+        transition_probabilities = np.append(
                 transition_probabilities, 1 - transition_probabilities.sum()
-            )
-
-            state_to_neighourhood_and_transition_probabilities[current_state_key] = (
-                neighbourhood,
-                transition_probabilities,
             )
 
         next_state_index = np.random.choice(
