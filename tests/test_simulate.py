@@ -548,3 +548,82 @@ def test_markov_chain_seeding():
     )
 
     assert state_dict_1 != state_dict_2
+
+def record_groups_from_markov_chain(seed):
+    """
+    Runs a Moran markov chain with a fitness function that records the group of
+    players and the state it is given each time it is called. Returns the
+    groups and states for each time step."""
+
+    initial_state = np.array([1, 0, 0, 1, 0, 0, 1, 0])
+    number_of_strategies = 2
+    iterations = 30
+    calls_per_time_step = len(initial_state) * (number_of_strategies - 1)
+
+    recorded_calls = []
+
+    def recording_fitness_function(state, players, **kwargs):
+        recorded_calls.append((tuple(sorted(players)), tuple(state)))
+        return simulate.subgroup_pgg_fitness_function(
+            state=state, players=players, **kwargs
+        )
+
+    simulate.markov_chain(
+        initial_state=initial_state,
+        number_of_strategies=number_of_strategies,
+        fitness_function=recording_fitness_function,
+        compute_transition_probability=simulate.moran_transition_probability,
+        seed=seed,
+        iterations=iterations,
+        warmup=0,
+        selection_intensity=0.2,
+        r=2.5,
+        d=4,
+        individual_to_action_mutation_probability=np.full(
+            shape=(8, 2), fill_value=0.1
+        ),
+        contribution_vector=np.array([1, 2, 3, 4, 5, 6, 7, 8]),
+    )
+
+    assert len(recorded_calls) == (iterations - 1) * calls_per_time_step
+
+    groups_over_time = []
+    states_over_time = []
+    for start in range(0, len(recorded_calls), calls_per_time_step):
+        calls_in_time_step = recorded_calls[start : start + calls_per_time_step]
+        groups_in_time_step = {group for group, _ in calls_in_time_step}
+        states_in_time_step = {state for _, state in calls_in_time_step}
+        assert len(groups_in_time_step) == 1
+        assert len(states_in_time_step) == 1
+        groups_over_time.append(groups_in_time_step.pop())
+        states_over_time.append(states_in_time_step.pop())
+
+    return groups_over_time, states_over_time
+
+
+def test_markov_chain_groups_depend_on_seed():
+    """
+    Tests that the groups drawn in markov_chain are fixed within a time step,
+    are the same for the same seed and differ between seeds"""
+
+    groups_for_seed_7, _ = record_groups_from_markov_chain(seed=7)
+    groups_for_seed_7_again, _ = record_groups_from_markov_chain(seed=7)
+    groups_for_seed_8, _ = record_groups_from_markov_chain(seed=8)
+
+    assert groups_for_seed_7 == groups_for_seed_7_again
+    assert groups_for_seed_7 != groups_for_seed_8
+    assert all(len(group) == 4 for group in groups_for_seed_7)
+
+
+def test_markov_chain_redraws_group_when_state_is_revisited():
+    """
+    Tests that the group is drawn again at every time step, so that returning
+    to a state does not reuse the group drawn the first time"""
+
+    groups_over_time, states_over_time = record_groups_from_markov_chain(seed=7)
+
+    state_to_groups = {}
+    for group, state in zip(groups_over_time, states_over_time, strict=True):
+        state_to_groups.setdefault(state, set()).add(group)
+
+    assert any(len(groups) > 1 for groups in state_to_groups.values())
