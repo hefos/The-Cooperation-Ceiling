@@ -49,7 +49,7 @@ seeds_main = range(15)
 seeds_validation = range(40)
 iterations = 10000
 mutation = 0.05
-selection_intensity = 0.5
+selection_intensity = 0.05
 choice_intensity = 2.0
 aspiration_fraction = 0.7
 
@@ -241,6 +241,7 @@ def main():
                     run_simulation(
                         dynamic=dynamic, N=number_of_players, r_index=r_index, seed=seed
                     )
+                    print(f"dynamic:{dynamic}, N:{number_of_players}, r_index:{r_index}, seed:{seed}")
         for number_of_players in gap_fill_sizes:
             for seed in seeds_main:
                 run_simulation(
@@ -249,6 +250,7 @@ def main():
                     r_index=high_return_index,
                     seed=seed,
                 )
+                print(f"dynamic:{dynamic}, N:{number_of_players}, seed:{seed}")
         for number_of_players in small_population_sizes:
             for seed in seeds_validation:
                 run_simulation(
@@ -257,13 +259,7 @@ def main():
                     r_index=validation_return_index,
                     seed=seed,
                 )
-            run_exact(
-                dynamic=dynamic, N=number_of_players, r_index=validation_return_index
-            )
-    for number_of_players in threshold_betas:
-        for r_index in range(len(returns_over_n)):
-            for seed in threshold_seeds:
-                run_threshold(N=number_of_players, r_index=r_index, seed=seed)
+                print(f"dynamic:{dynamic}, N:{number_of_players}, seed:{seed}")
     print("finished large_n job; rows:", flush=True)
     for path in (simulations_csv, exact_csv, threshold_csv):
         if path.exists():

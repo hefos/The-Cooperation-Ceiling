@@ -67,9 +67,10 @@ conclusion. We have then rederived our results for this framework.
 \end{reviewerquote}
 
 We have introduced a new ``examples'' section, and split this section into the
-discussion of the public goods game where \(N=n\) and where \(N>n\). In doing
+discussion of the public goods game where \(N=d\) and where \(N>d\). In doing
 this, we have explicitly stated the difference between the two, and provide an
-explanation of why the two games have a different result.
+explanation of why the two games have different results. Both formulations of
+the game show our main theorem in practice.
 
 \begin{reviewerquote}
   The public-goods game considered in the manuscript assumes N = n, that is, the population size is equal to
@@ -108,7 +109,19 @@ explanation of why the two games have a different result.
   within this literature and what is genuinely new. 
 \end{reviewerquote}
 
-%TODO: address
+We have included additional discussions of the literature in these areas in the
+text. We mention Nowak (2004) and Kurokawa and Ihara (2009) in our discussion of
+Theorem 4, pointing out that they have shown examples of games in which 
+% TODO Double check that the theorem number has not moved. (Do this last)
+pointwise dominance is enough to ensure the evolutionary stability of a strategy
+despite the absolute payoffs favouring transitioning to the opposite strategy.
+We have also included an introduction to a new examples section which entails
+both \(N=d\) and \(N>d\). We discuss the results where \(N=d\) is necessary for
+the diagonal comparison to be the deciding factor in the favouring of defectors,
+showing how a game where \(N>d\) has a threshold value of \(r\) where pointwise
+domination switches between cooperation and defection.
+
+%TODO: mention negative relatedness and hamilton's rule
 
 \begin{reviewerquote}
   The manuscript also studies the regime r > N. In this regime, the social behaviour is mutually beneficial,
@@ -140,7 +153,15 @@ discussion of intrinsic population dynamics in the public goods game.
   Using these two axes would make both the position of the manuscript and the meaning of its results clearer
 \end{reviewerquote}
 
-%TODO
+We now focus discussions along these axes. We first discuss purely extrinsic
+population dynamics and propose the main theorem. This is followed by the
+introduction and discussion of purely intrinsic population dynamics. Upon moving
+to the parameter sweep and denoting the group size by \(d\), we discuss the
+\(N=d\) case and \(N>d\) cases separately. The \(N=d\) case shows our theorem in
+practice for defection, whereas a threshold value of \(r\) switches whether our
+theorem guarantees defection or cooperation to be propagated by purely extrinsic
+population dynamics. We also note a difference between the case \(N>d\) where
+players use expected payoffs and the case where the game is actually simulated.
 
 \begin{reviewerquote}
   Pointwise dominance is not specific to public-goods games. The same property
@@ -156,8 +177,6 @@ discussion of intrinsic population dynamics in the public goods game.
 We have added references to other examples of games which exhibit pointwise
 dominance. We specifically mention the N-player snowdrift game as recommended,
 alongside the prisoners dilemma as another standard game.
-%TODO: Do I need to cite Santos el al. when it's on a structured population and
-%doesn't admit pointwise dominance
 
 \begin{reviewerquote}
   Extrinsic dynamics are close to update rules commonly used in evolutionary biology. By contrast, intrinsic
@@ -183,10 +202,10 @@ related to human individual learning.
     heterogeneous contribution public goods games.
 \end{reviewerquote}
 
-We have added an explicit formulation of the payoff function of a
-heterogeneous contribution public goods game to section 3.3.1. We specify that
-this formulation admits pointwise domination in all states due to the additional
-cost faced by cooperators. 
+We have added an explicit formulation of the payoff function of a heterogeneous
+contribution public goods game. We specify that this formulation admits
+pointwise domination in all states due to the additional cost faced by
+cooperators. 
 
 \begin{reviewerquote}
     Prior works on aspiration/introspection dynamics (e.g., Ref. [8]) have
