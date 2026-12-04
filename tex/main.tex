@@ -39,7 +39,7 @@
 \begin{document}
 \maketitle
 
-\begin{abstract} %TODO: update with d<N and intrinsic result
+\begin{abstract}
     Evolutionary game theory provides a framework by which to study the
     emergence of cooperation in a population of self-interested actors. In such
     a framework, players' decisions on whether or not to cooperate evolve
@@ -56,7 +56,7 @@
     heterogeneous contributions.
 \end{abstract}
 
-\section{Introduction} %TODO: update with d<N and intrinsic result
+\section{Introduction}
 
 The conditions under which cooperation can emerge among self-interested actors
 is a central question across biology, economics, and the social sciences. Many
@@ -151,20 +151,23 @@ different form to the Markov-chain models considered in this paper.
 We make the following contributions. First, building upon an established general
 framework for evolutionary dynamics in a fully heterogeneous, well-mixed
 population, we establish and formalise a novel classification of population
-dynamics into two categories: ``purely extrinsic population dynamics'', and
-``purely intrinsic population dynamics''. We show that the former classification
-encompasses both the Moran process~\cite{knight2018evolution,Moran_1958} and
-Fermi imitation dynamics~\cite{PhysRevE.58.69}, whereas the latter encompasses
-aspiration dynamics~\cite{du2014aspiration}, and introspection
-dynamics~\cite{Couto2022, Couto2023}. Our second contribution is a novel
-theoretical result showing that a large subset of purely extrinsic population
-dynamics, including the previous examples, admit a ceiling on the abundance of
-cooperation in games where defectors outperform cooperators in each state.
-Finally, we contribute a large parameter sweep for each of these population
-dynamics in a public goods gamee~\cite{ARCHETTI20129, hauert2002volunteering,
-HauertDynamics2004, hauser2019social, calc_of_selfishness}. This demonstrates
-both the ceiling on cooperation in purely extrinsic population dynamics and
-gives an example where purely intrinsic dynamics are able to exceed the ceiling.
+dynamics into two categories: ``purely extrinsic'', and ``purely intrinsic''. We
+show that the former classification encompasses the Moran
+process~\cite{knight2018evolution,Moran_1958}, Fermi imitation
+dynamics~\cite{PhysRevE.58.69}, and the Wright-Fisher process, whereas the
+latter encompasses aspiration dynamics~\cite{du2014aspiration}, and
+introspection dynamics~\cite{Couto2022, Couto2023}. Our second contribution is a
+novel theoretical result showing that any neutrally monotone and purely
+extrinsic population dynamic, including the previous examples, admits a ceiling
+on the abundance of cooperation in games where defectors outperform cooperators
+in each state. Finally, we contribute a large parameter sweep for each of these
+population dynamics in multiple formulations of the public goods
+gamee~\cite{ARCHETTI20129, hauert2002volunteering, HauertDynamics2004,
+hauser2019social, calc_of_selfishness}. These demonstrate the ceiling on
+cooperation in purely extrinsic population dynamics, and give an example where
+purely intrinsic dynamics are able to exceed the ceiling. We also show a
+formulation in which the ceiling limits cooperation for certain parameter
+combinations, and limits defection for others.
 
 The remainder of the paper is organised as follows.
 Section~\ref{sec:the_general_heterogeneous_population_dynamic_model} introduces
@@ -173,14 +176,18 @@ Section~\ref{sec:extrinsic_population_dynamics} introduces a formal definition
 of a \emph{purely extrinsic population dynamic}, gives formulations of the Moran
 process and Fermi imitation dynamics in terms of our population model, proves
 that these satisfy the definition of a purely extrinsic population dynamic, and
-proves the ceiling on the probability of cooperation in such dynamics. We then
-demonstrate this using a heterogeneous public goods game.
+proves the ceiling on the probability of cooperation in such dynamics.
 Section~\ref{sec:intrinsic_population_dynamics} gives formulations of two
-intrinsic population dynamics and shows that they can exceed the ceiling on the
-probability of cooperation, demonstrated using their results in the public goods
-game. Finally, Section~\ref{sec:robustness_to_population_size} confirms through
-direct simulation of the Markov chain that these results persist for large
-populations.
+intrinsic population dynamics and discusses their ability to exceed the ceiling
+on the probability of cooperation. Section~\ref{sec:pgg} shows the ceiling in
+practice. We first perform a parameter sweep across values of the public goods
+game where the entire population plays simultaneously, showing how purely
+extrinsic population dynamics are unable to favour cooperation even when players
+benefit from their own cooperation, but purely intrinsic dynamics are able to
+exceed the ceiling. Finally, Section~\ref{sec:subgroups} shows a formulation of
+the public goods game where a subset of the population is chosen to play at each
+time step, giving a game where the ceiling limits cooperation for certain
+parameter combinations, and limits defection for others.
 
 \section{The general heterogeneous population dynamic model}
 \label{sec:the_general_heterogeneous_population_dynamic_model}
@@ -1223,18 +1230,34 @@ intrinsic population dynamic.
 We have shown in section~\ref{sec:ceiling} that purely extrinsic population
 dynamics are constrained by a ceiling on the abundance of cooperation in games
 where one action type dominates the other in each state. Purely intrinsic
-population dynamics, however, are invariant under this pointwise comparison by
-definition.
+population dynamics, however, are unaffected by the comparison of payoffs within
+the current state. Therefore, the pointwise dominance of defectors over
+cooperators does not ensure that defection is favoured in a purely intrinsic
+population dynamic. We can see this with regards to the proof of
+Theorem~\ref{prop:ceiling} by noting that the neutralised chain
+\(T^{\mathrm{nd}}\) does not necessarily admit \(p_C = \frac{1}{2}\) under a
+purely intrinsic population dynamic.
 
-The ceiling proposed for extrinsic dynamics does not apply to intrinsic dynamcis
-because in purely intrinsic population dynamics because the neutralised chain
-\(T^{\mathrm{nd}}\) does not necessarily admit \(p_C = \frac{1}{2}\). While all
-players would have the same payoffs within a given state, the absolute payoff of
-each player affects their transition probability. Thus, if a \(C \to D\)
-transition reduces a player's payoff, they will transition back to \(C\) with a
-higher probability in the next state. While each transition within a state will
-occur with the same probability, that probability may be lower for more
-cooperative states.
+Purely intrinsic population dynamics have also been observed to exceed the
+ceiling on \(p_C\) across much of the literature. Introspection dynamics has
+been proven to favour cooperation in the public goods game when the return \(r\)
+is high enough for cooperation to be mutually beneficial~\cite{Couto2023,
+foster_knight_2026}. Some formulations of aspiration dynamics have also been
+shown to exceed the ceiling under the same conditions~\cite{Wang2025}.
+Furthermore, aspiration dynamics has been shown to favour a strategy \(A\) in a
+homogeneous if cooperation yields a higher payoff than defection given any set
+of coplayers' actions~\cite{du2014aspiration}. This same condition allows
+\(p_C>\frac{1}{2}\) in introspection dynamics~\cite{foster_knight_2026}.
+
+The ability for purely intrinsic population dynamics to exceed the ceiling shows
+that comparison between players is detrimental to cooperation. Defectors in some
+2-player social dilemmas such as the snowdrift game and stag-hunt game may gain
+a higher payoff by switching to cooperation, which allows introspection dynamics
+to favour cooperation in certain cases of both games~\cite{Couto2022}. Purely
+extrinsic population dynamics, on the other hand, have been shown by
+Theorem~\ref{prop:ceiling} to favour cooperation even in these games, since
+cooperators will still achieve a comparatively lower payoff than defectors due
+to not incurring the cost of cooperation.
 
 \section{Examples}\label{sec:pgg}
 
@@ -1406,31 +1429,6 @@ component of the results of the absorbing case. If players do not compare
 payoffs, then they are not influenced by the payoff-dominance of defectors in
 any given state.
 
-The reason why each intrinsic dynamic is able to exceed the ceiling differs
-between examples. For introspection dynamics, since the public goods game is
-additive, each individual cooperates with a probability greater than
-\(\frac{1}{2}\) if and only if they benefit from their own contribution, or
-equivalently if \(r>N\)~\cite{Couto2023, foster_knight_2026}. When \(r<N\),
-introspection dynamics has been shown previously to behave similarly to
-imitation dynamics~\cite{Couto2023}. Aspiration dynamics, on the other hand,
-considers the fact that when \(r>N\), a player's payoff is greater while
-cooperating, given a set of coplayers. Therefore, players switch action with a
-lower probability when cooperating. Alternative formulations of aspiration
-dynamics have also been shown to exceed the ceiling~\cite{Wang2025}. When
-\(r<N\), the reverse is true, as shown in~\cite{du2014aspiration}. Aspiration
-dynamics also has the lowest minimum value of all population dynamics, since at
-least one player needs to cooperate in order for any player to reach their
-target. These minimum values are reached for an intermediate \(r\), since
-players reach their aspirations with a smaller number of payoffs, without the
-benefit of cooperation for \(r>N\). Aspiration dynamics marks the only
-population dynamic mentioned which admits a \(p_C\) which is non-monotone in the
-value of \(r\), as the aspiration level is the biggest indicator of cooperation
-in certain formulations of public goods game with \(r<N\). It has been shown
-previously that for a high aspiration level, cooperation emerges at a level near
-the neutral-drift baseline, but for a low aspiration level defectors dominate
-the population~\cite{du2014aspiration}. 
-%TODO: put in intrinsic escape discussion section rather than here
-
 The difference in the effect of intensity parameters between each dynamic is
 also of interest, and is shown in Figure~\ref{fig:d_eq_N}c. The traditional
 interpretation of intensity parameters is rationality, with a greater intensity
@@ -1506,7 +1504,7 @@ Figure~\ref{fig:large_n}C takes introspection at a different choice intensity
 steepness, yet every one of them crosses \(\frac{1}{2}\) at exactly \(r = N\),
 so the threshold is robust to both the population size and the choice intensity.
 Figure~\ref{fig:large_n}D validates the simulator against the exact steady state
-for \(2 \leq N \leq 8\): the estimates bracket the exact value for all five
+for \(2 \leq N \leq 8\): the estimates bracket the exact value for all five % TODO Fix "five" depending on what ends up going in.
 dynamics. The extrinsic ceiling is therefore unbroken at every population size,
 and an intrinsic dynamic continues to exceed it for large \(N\).
 
@@ -1573,39 +1571,39 @@ The results of our parameter sweep are shown in Figure~\ref{fig:d_lt_N}.
     extrinsic dynamics. (\textbf{d}) explains how the payoff of cooperators is
     able to exceed that of defectors. Cooperators always benefit from their own
     contribution, whereas each defector only benefits from it in
-    \(\frac{d-1}{N-1}\) of their groups. Thus when \(r>d\), cooperators gain an
-    additional benefit from each set of coplayers than defectors do. However,
-    defectors still win the shared groups, and thus \(r>\frac{d(N-1)}{N-d}\) is
-    required for the benefit to cooperation to outweigh that of defection. Taken
-    with parameters \(N=4, d=2, \alpha=1, r=4\).}
+    \(\frac{d-1}{N-1}\) of their groups. Thus when \(r>d\), cooperators gain
+    more from each set of coplayers than defectors do. However, defectors still
+    win the shared groups, and thus \(r>\frac{d(N-1)}{N-d}\) is required for the
+    benefit to cooperation to outweigh that of defection. Taken with parameters
+    \(N=4, d=2, \alpha=1, r=4\).}
     \label{fig:d_lt_N}
 \end{figure}
 
 We first notice in Figure~\ref{fig:d_lt_N}a that under this formulation of the
 public goods game, purely extrinsic population dynamics can exceed the ceiling
 on the limit of cooperation, unlike in the \(d=N\) game. This is because, as
-shown in Figure~\ref{fig:d_lt_N}d, pointwise dominance is not guarenteed for
+shown in Figure~\ref{fig:d_lt_N}d, pointwise dominance is not guaranteed for
 defectors. A cooperator always benefits from their contribution, whereas each
 defector only benefits from them when chosen to be a part of the cooperator's
 group. Therefore, cooperators achieve a greater payoff when the expected benefit
 of the guarantee of a return from their contribution outweighs the cost of
 contributing. The threshold for when this occurs is given by the inequality
 \(\frac{r}{d}\frac{N-d}{N-1} > 1\), or equivalently when \(r >
-\frac{d(N-1)}{N-d}\). By Theorem~\ref{prop:ceiling}, the action type which
+\frac{d(N-1)}{N-d}\). By Theorem~\ref{prop:ceiling}, whichever action pointwise
 dominates the payoff is favoured by any purely extrinsic process. Thus defection
 dominates when \(r\) is below this threshold, and cooperation dominates when it
 is above.
 
-Figure~\ref{fig:d_lt_N}b shows that the purely intrinsic population dynamics
-considered retain the threshold \(r>d\) for cooperation to be favoured. As \(1 <
-d < N\), we have that \(\frac{d(N-1)}{N-d} > d\), and as such a purely extrinsic
-process will always require a greater value of \(r\) than the given intrinsic
-processes. Furthermore, as \(N \to +\infty\), the extrinsic threshold approaches
-the intrinsic threshold of \(r>d\). This condition is the requirement that given
-a set of coplayers, each player obtains a higher payoff by cooperating than by
-defecting, which is the same condition found in this limit case
-in~\cite{kurokawa_emergence_2009, kurokawa_generous_2010}. From this we can see
-that in a finite population, the intrinsic processes considered can favour
+Figure~\ref{fig:d_lt_N}b shows empirically that the purely intrinsic population
+dynamics considered retain the threshold \(r>d\) for cooperation to be favoured.
+As \(1 < d < N\), we have that \(\frac{d(N-1)}{N-d} > d\), and as such a purely
+extrinsic process will always require a greater value of \(r\) than the given
+intrinsic processes. Furthermore, as \(N \to +\infty\), the extrinsic threshold
+approaches the intrinsic threshold of \(r>d\). This condition is the requirement
+that given a set of coplayers, each player obtains a higher payoff by
+cooperating than by defecting, which is the same condition found in this limit
+case in~\cite{kurokawa_emergence_2009, kurokawa_generous_2010}. From this we can
+see that in a finite population, the intrinsic processes considered can favour
 cooperation where purely extrinsic processes cannot, but in a population of
 infinite size the two categories have the same threshold. At no value of \(r\)
 or \(d\) do extrinsic processes favour cooperation when intrinsic processes do
@@ -1655,7 +1653,7 @@ Figure~\ref{fig:simulated_subgroups}.
 \begin{table}[htbp!]
     \begin{tabular}{|c|c|c|c|}
         \hline
-        Parameter &Minimum & Maximum & Number of Values\\
+        Parameter &Minimum & Maximum & Number of values\\
         \hline
         \(d\) &2 & 7 & 6\\
         \hline
@@ -1670,8 +1668,8 @@ Figure~\ref{fig:simulated_subgroups}.
     \end{tabular}
     \centering
     \caption{The set of measured parameters and boundary values for realisations
-    of the public goods game. Population taken of size \(N=8\) across \(10,000\)
-    iterations, with \(p_C\) measured across the final \(8000\). Values of \(r\)
+    of the public goods game. Population taken of size \(N=8\) across \(10{,}000\)
+    iterations, with \(p_C\) measured across the final \(5{,}000\). Values of \(r\)
     taken above the threshold for cooperation to be favoured, derived in
     Section~\ref{sec:d_lt_N}. Constant values of \(\mu=0.05\), \(\alpha_i = i\)
     are taken. Each parameter combination is run across \(5\) seeds, with a
@@ -1686,10 +1684,10 @@ Figure~\ref{fig:simulated_subgroups}.
         \includegraphics[width=0.85\textwidth]{simulated_subgroups.pdf}
     \end{mdframed}
 \caption{Results from realisations of the public goods game with \(d<N\). In
-both figures, \(r>d\), \(N=8, \varepsilon,\beta > 0\). (\textbf{a}) shows that
-purely extrinsic processes once again favour defection when the public goods
-game is realised, whereas (\textbf{b}) shows that purely intrinsic processes are
-able to exceed the ceiling.}
+both figures, \(r>\frac{d(N-1)}{N-d}\), \(N=8, \varepsilon,\beta > 0\).
+(\textbf{a}) shows that purely extrinsic processes once again favour defection
+when the public goods game is realised, whereas (\textbf{b}) shows that purely
+intrinsic processes are able to exceed the ceiling.}
 \label{fig:simulated_subgroups}
 \end{figure}
 
@@ -1699,7 +1697,7 @@ Cooperators which are chosen to play in each time step have lower payoffs than
 those of defectors in the smaller groups, and thus defection is propagated by
 extrinsic processes. Intrinsic population dynamics are once again able to see
 past this, with the ability to exceed \(p_C = \frac{1}{2}\). The proportion of
-simulations where each dynamic favours cooperation is shown in
+realisations where each dynamic favours cooperation is shown in
 Table~\ref{table:subgroup_table}.
 
 \begin{table}[!htbp]
@@ -1716,7 +1714,7 @@ stochastic. In this case, the ability for cooperation to dominate in a purely
 extrinsic process is simply an artefact of the use of expected payoffs, and the
 results of Figure~\ref{fig:simulated_subgroups} show that defection is favoured
 even when \(r\) is high. However, we can also interpret the expected payoffs to
-be the average payoff over a large number of interactions which occur inbetween
+be the average payoff over a large number of interactions which occur in between
 each update. As the number of interactions grows, players' payoffs converge to
 their expected values. If this interpretation is taken, then we have the results
 of Section~\ref{sec:d_lt_N}. In both interpretations, purely intrinsic dynamics
