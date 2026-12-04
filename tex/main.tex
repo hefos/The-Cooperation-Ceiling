@@ -1156,11 +1156,11 @@ dynamics is a purely intrinsic population dynamic:
 \subsubsection{Introspection dynamics}
 
 Unlike the previous population dynamics we have seen, introspection
-dynamics~\cite{Couto2022, Couto2023} allows players to consider the payoff they
-could have in other states. Under this population dynamic, players compare their
-current payoff with their counterfactual payoff upon changing action type. The
-process, as shown in Figure~\ref{fig:diagrams_of_dynamics}D, is given by the
-algorithm:
+dynamics~\cite{Couto2022, nepomuceno-fernandez_counterfactual_2019} allows
+players to consider the payoff they could have in other states. Under this
+population dynamic, players compare their current payoff with their
+counterfactual payoff upon changing action type. The process, as shown in
+Figure~\ref{fig:diagrams_of_dynamics}D, is given by the algorithm:
 
 \begin{enumerate}
     \item A player \(i\) is chosen with probability \(\frac{1}{N}\) to
@@ -1248,9 +1248,13 @@ is high enough for cooperation to be mutually beneficial~\cite{Couto2023,
 foster_knight_2026}. Some formulations of aspiration dynamics have also been
 shown to exceed the ceiling under the same conditions~\cite{Wang2025}.
 Furthermore, aspiration dynamics has been shown to favour a strategy \(A\) in a
-homogeneous population if cooperation yields a higher payoff than defection
-given any set of coplayers' actions~\cite{du2014aspiration}. This same condition
-allows \(p_C>\frac{1}{2}\) in introspection dynamics~\cite{foster_knight_2026}.
+homogeneous if \(\sum_{k=1}^{N-1} \left(\binom{N-1}{k} (\pi_C(k) -
+\pi_D(k))\right) > 0\), where \(\pi_C(k)\) denotes the payoff of a \(C\) player
+in a homogeneous population with \(k\) individuals playing
+\(C\)~\cite{du2014aspiration}. This condition is clearly satisfied in any game
+where cooperation yields a higher payoff than defection given any set of
+coplayers' actions, a condition under which introspection dynamics also admits
+\(p_C>\frac{1}{2}\) in introspection dynamics~\cite{foster_knight_2026}.
 
 The ability for purely intrinsic population dynamics to exceed the ceiling
 suggests that comparison between players can be detrimental to cooperation.
@@ -1513,7 +1517,8 @@ Figure~\ref{fig:large_n}C takes introspection at a different choice intensity
 steepness, yet every one of them crosses \(\frac{1}{2}\) at exactly \(r = N\),
 so the threshold is robust to both the population size and the choice intensity.
 Figure~\ref{fig:large_n}D validates the simulator against the exact steady state
-for \(2 \leq N \leq 8\): the estimates bracket the exact value for all five % TODO Fix "five" depending on what ends up going in.
+for \(2 \leq N \leq 8\): the estimates bracket the exact value for all five
+% TODO Fix "five" depending on what ends up going in.
 dynamics. The extrinsic ceiling is therefore unbroken at every population size,
 and an intrinsic dynamic continues to exceed it for large \(N\).
 
@@ -1738,53 +1743,63 @@ repeated interactions~\cite{axelrod}.
 We have introduced and analysed a framework for heterogeneous evolutionary games
 under four distinct population dynamics. We have proposed a novel classification
 for population dynamics and categorised these four dynamics accordingly, as
-shown in Figure~\ref{fig:diagrams_of_dynamics}. We have defined the
-categorisation of a \emph{purely extrinsic population dynamic}, and given
-rigorous formulations of two widely used examples: the Moran process and Fermi
-imitation dynamics.  We have shown a novel result that a large subset of
-dynamics under this classification have a hard ceiling on the probability of
-cooperation \(p_C\) in social dilemmas where a defector \emph{always}
+shown in Figure~\ref{fig:diagrams_of_dynamics}. We have defined a \emph{purely
+extrinsic population dynamic}, and given rigorous formulations of three widely
+used examples: the Moran process, Fermi imitation dynamics, and the
+Wright-Fisher process. We have shown a novel result that a large subset of
+dynamics under this classification have a hard ceiling on the proportion of the
+population which cooperates in social dilemmas where a defector \emph{always}
 outperforms a cooperator in a given state. In such games, purely extrinsic
-population dynamics are unable to exceed the neutral-drift baseline. This is
-demonstrated by a parameter sweep of a public goods game with heterogeneous
-contributions, in which no parameter combination can exceed a value of \(p_C =
-\frac{1}{2}\). We then give a definition for a \emph{purely intrinsic population
-dynamic}, and give formulations of two common examples. This categorisation of
-population dynamics does not inherently admit the ceiling on the abundance of
-cooperation, and we demonstrate using the same parameter sweep. The fact that
-certain intrinsic dynamics are able to exceed \(p_C = \frac{1}{2}\) confirms the
-work of~\cite{Couto2023, Wang2025}, and serves to illustrate a fundamental
-difference between the classifications with regards to
-Theorem~\ref{prop:ceiling}.
+population dynamics are unable to exceed the neutral-drift baseline. We then
+give the definition of a \emph{purely intrinsic population dynamic}, and give
+formulations of two common examples, aspiration dynamics and introspection
+dynamics. This categorisation of population dynamics does not inherently admit
+the ceiling on the abundance of cooperation, and we discuss examples from the
+literature where the ceiling is exceeded.
 
-Our discussion of the public goods game provides insight into how cooperation
-may be facilitated in group efforts. Different methods of promoting cooperation
-have been proposed, from the punishment of defectors~\cite{deng_rare_2012} to
-the ability for players to opt-out of the
-game~\cite{g10010001,hauert2002volunteering}. Our results show that if a public
-good is valuable enough, then cooperation is able to evolve under certain
-intrinsic population dynamics, despite the pointwise dominance of defectors.
+We have demonstrated these results across two formulations of the public goods
+game. To do this, we have developed an installable software library
+``\texttt{ludics}'', and performed a parameter sweep of both formulations. The
+public goods game amongst the whole population demonstrates the ceiling, with
+purely extrinsic populations admitting cooperation rates below the neutral drift
+baseline in all cases, while intrinsic population dynamics propagate cooperation
+when it is mutually beneficial. The second formulation has a subset of the
+population chosen to play a public goods game in each time step. When players in
+this formulation consider their expected payoffs, cooperation can be favoured by
+purely extrinsic population dynamics as cooperators may expect a greater payoff
+than defectors when the return is high. In this case, the ceiling limits
+defection rather than cooperation, although the threshold value of \(r\) for
+cooperation to be favoured in purely extrinsic dynamics is always greater than
+in purely intrinsic dynamics when the population is of finite size. Our
+discussion of the public goods game provides insight into how the population
+dynamic affects the facilitation of cooperation in group efforts. Different
+methods of promoting cooperation have also been proposed, for example the
+punishment of defectors~\cite{deng_rare_2012} and the ability for players to
+opt-out of the game~\cite{g10010001,hauert2002volunteering}. The inability for
+cooperation to be favoured in whole-population public goods games under many
+purely extrinsic population dynamics have been observed
+previously~\cite{kurokawa_emergence_2009, kurokawa_generous_2010} - we extend
+this understanding to consider all neutrally monotone purely extrinsic
+population dynamics under the effect of mutation.
 
-Further work may consider populations in which the choice between intrinsic and
-extrinsic update rules is itself a heterogeneous attribute of the players, in
-the spirit of the combination of Moran and Fermi processes in~\cite{LIU2015242}.
-This fits within our framework as \(P_i\) need not be the same function as
-\(P_j\). Indeed, work may also consider not just heterogeneity within types of
-extrinsic or intrinsic dynamics, but also a mixture of the two within a
-population. Figure~\ref{fig:conclusion-fig}(a) illustrates this for a population
-that contains both Moran and introspection players: once the return exceeds the
+Further work may consider population dynamics where the choice between intrinsic
+and extrinsic update rules is itself a heterogeneous attribute of the players,
+in the spirit of~\cite{amaral_heterogeneous_2018}. This fits within our
+framework as \(P_i\) need not be the same function as \(P_j\).
+Figure~\ref{fig:conclusion-fig}(a) illustrates this for a population that
+contains both Moran and introspection players: once the return exceeds the
 threshold \(r = N\) the population can exceed the neutral-drift baseline, though
 the number of intrinsic players required depends on the relative strength of the
 two steps. A stronger extrinsic selection intensity \(\varepsilon\), or a weaker
-choice intensity \(\beta\), demands more intrinsic players before \(p_C\)
-crosses the baseline. For \(r < N\) the same intrinsic players instead suppress
+choice intensity \(\beta\) demands more intrinsic players before \(p_C\) crosses
+the ceiling. For \(r < N\) the same intrinsic players instead suppress
 cooperation. The heterogeneity considered in this paper is also limited to the
 players' contributions, whereas the introspection threshold acts at the level of
-each player's own return. Figure~\ref{fig:conclusion-fig}(b) shows that under a
-heterogeneous return \(r_i\), cooperation crosses the ceiling once enough
-players sit above the \(r = N\) threshold. The interplay between such
-heterogeneous returns, contributions and update rules is a natural direction for
-further study. 
+each player's own return. Figure~\ref{fig:conclusion-fig}(b) shows that for
+introspection dynamics under a heterogeneous return \(r_i\), cooperation crosses
+the ceiling once enough players sit above the \(r = N\) threshold. The interplay
+between such heterogeneous returns, contributions and update rules is a natural
+direction for further study. 
 
 The extension of our classification of population dynamics to describe a larger
 number of dynamics may also be an appropriate direction of further study. While
