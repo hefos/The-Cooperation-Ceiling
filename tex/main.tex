@@ -1248,19 +1248,19 @@ is high enough for cooperation to be mutually beneficial~\cite{Couto2023,
 foster_knight_2026}. Some formulations of aspiration dynamics have also been
 shown to exceed the ceiling under the same conditions~\cite{Wang2025}.
 Furthermore, aspiration dynamics has been shown to favour a strategy \(A\) in a
-homogeneous if cooperation yields a higher payoff than defection given any set
-of coplayers' actions~\cite{du2014aspiration}. This same condition allows
-\(p_C>\frac{1}{2}\) in introspection dynamics~\cite{foster_knight_2026}.
+homogeneous population if cooperation yields a higher payoff than defection
+given any set of coplayers' actions~\cite{du2014aspiration}. This same condition
+allows \(p_C>\frac{1}{2}\) in introspection dynamics~\cite{foster_knight_2026}.
 
-The ability for purely intrinsic population dynamics to exceed the ceiling shows
-that comparison between players is detrimental to cooperation. Defectors in some
-2-player social dilemmas such as the snowdrift game and stag-hunt game may gain
-a higher payoff by switching to cooperation, which allows introspection dynamics
-to favour cooperation in certain cases of both games~\cite{Couto2022}. Purely
-extrinsic population dynamics, on the other hand, have been shown by
-Theorem~\ref{prop:ceiling} to favour cooperation even in these games, since
-cooperators will still achieve a comparatively lower payoff than defectors due
-to not incurring the cost of cooperation.
+The ability for purely intrinsic population dynamics to exceed the ceiling
+suggests that comparison between players can be detrimental to cooperation.
+Defectors in some 2-player social dilemmas such as the snowdrift game and
+stag-hunt game may gain a higher payoff by switching to cooperation, which
+allows introspection dynamics to favour cooperation in certain cases of both
+games~\cite{Couto2022}. Purely extrinsic population dynamics, on the other hand,
+favour defection in these games by Theorem~\ref{prop:ceiling}, since defectors
+do not incur the cost of cooperation and so achieve a higher payoff than
+cooperators in every state.
 
 %TODO: Theorem goes here, if not, examples of intrinsic escape
 \section{Examples}\label{sec:examples}
@@ -1615,8 +1615,8 @@ case in~\cite{kurokawa_emergence_2009, kurokawa_generous_2010}. From this we can
 see that in a finite population, the intrinsic processes considered can favour
 cooperation where purely extrinsic processes cannot, but in a population of
 infinite size the two categories have the same threshold. At no value of \(r\)
-or \(d\) do extrinsic processes favour cooperation when intrinsic processes do
-not.
+or \(d\) do extrinsic processes favour cooperation when the considered intrinsic
+processes do not.
 
 Additionally, we can see from both Figure~\ref{fig:d_lt_N}(c) and the threshold
 itself that an increasing group size favours defection. This is because as
@@ -1677,13 +1677,13 @@ Figure~\ref{fig:simulated_subgroups}.
     \end{tabular}
     \centering
     \caption{The set of measured parameters and boundary values for realisations
-    of the public goods game. Population taken of size \(N=8\) across \(10{,}000\)
-    iterations, with \(p_C\) measured across the final \(5{,}000\). Values of \(r\)
-    taken above the threshold for cooperation to be favoured, derived in
-    Section~\ref{sec:d_lt_N}. Constant values of \(\mu=0.05\), \(\alpha_i = i\)
-    are taken. Each parameter combination is run across \(5\) seeds, with a
-    total of \(750\) data points per process (3750 for aspiration dynamics,
-    which iterates over an extra parameter).}
+    of the public goods game. Population taken of size \(N=8\) across
+    \(10{,}000\) iterations, with \(p_C\) measured across the final \(5{,}000\).
+    Values of \(r\) taken at or above the threshold for cooperation to be
+    favoured, derived in Section~\ref{sec:d_lt_N}. Constant values of
+    \(\mu=0.05\), \(\alpha_i = i\) are taken. Each parameter combination is run
+    across \(5\) seeds, with a total of \(750\) data points per process (3750
+    for aspiration dynamics, which iterates over an extra parameter).}
     \label{table:simulated_subgroups}
 \end{table}
 
