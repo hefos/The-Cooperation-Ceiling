@@ -65,7 +65,7 @@
     \def\pw{\pwT}
     \draw[draw=black!20, fill=white, rounded corners=3pt]
         (-0.3,-0.3) rectangle (\pw+0.3, \ph+0.3);
-    \node[panellabel] at (0, \ph+0.15) {A};
+    \node[panellabel] at (0, \ph+0.15) {a};
     \node[ptitle] at (\pw/2, \ph-0.05) {Moran process};
 
     \node[cnode] (Ai) at (1.7,2.7) {i};
@@ -86,7 +86,7 @@
     \def\pw{\pwT}
     \draw[draw=black!20, fill=white, rounded corners=3pt]
         (-0.3,-0.3) rectangle (\pw+0.3, \ph+0.3);
-    \node[panellabel] at (0, \ph+0.15) {B};
+    \node[panellabel] at (0, \ph+0.15) {b};
     \node[ptitle] at (\pw/2, \ph-0.05) {Fermi imitation dynamics};
 
     \node[cnode] (Bi) at (1.9,1.8) {i};
@@ -121,7 +121,7 @@
     \def\pw{\pwT}
     \draw[draw=black!20, fill=white, rounded corners=3pt]
         (-0.3,-0.3) rectangle (\pw+0.3, \ph+0.3);
-    \node[panellabel] at (0, \ph+0.15) {C};
+    \node[panellabel] at (0, \ph+0.15) {c};
     \node[ptitle] at (\pw/2, \ph-0.05) {Wright-Fisher process};
 
     \node[cnode] (Ei) at (1.7,2.7) {i};
@@ -136,7 +136,7 @@
     \draw[->, accent, line width=0.9pt, out=-20] (Ew) -- (Ej);
 
     \node[note] at (\pw/2,0.55)
-        {Select role model $\propto$ fitness $f_j(\mathbf{a})$};
+        {All players select role model $\propto$ fitness $f_j(\mathbf{a})$};
 \end{scope}
 
 % ======================= BOTTOM ROW (intrinsic) ==========================
@@ -146,7 +146,7 @@
     \def\pw{\pwB}
     \draw[draw=black!20, fill=white, rounded corners=3pt]
         (-0.3,-0.3) rectangle (\pw+0.3, \ph+0.3);
-    \node[panellabel] at (0, \ph+0.15) {D};
+    \node[panellabel] at (0, \ph+0.15) {d};
     \node[ptitle] at (\pw/2, \ph-0.05) {Aspiration dynamics};
 
     \begin{scope}[shift={(\dxB,0)}]
@@ -202,7 +202,7 @@
     \def\pw{\pwB}
     \draw[draw=black!20, fill=white, rounded corners=3pt]
         (-0.3,-0.3) rectangle (\pw+0.3, \ph+0.3);
-    \node[panellabel] at (0, \ph+0.15) {E};
+    \node[panellabel] at (0, \ph+0.15) {e};
     \node[ptitle] at (\pw/2, \ph-0.05) {Introspection dynamics};
 
     \begin{scope}[shift={(\dxB,0)}]
