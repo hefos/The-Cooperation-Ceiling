@@ -1,0 +1,93 @@
+\documentclass{article}
+\usepackage[paperwidth=590.4bp,paperheight=460.8bp,margin=0pt]{geometry}
+\usepackage{tikz}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\usepackage{graphicx}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{sfmath}
+\usepackage{xcolor}
+\usetikzlibrary{arrows.meta, calc, positioning, decorations.pathreplacing}
+\definecolor{coop}{HTML}{009E73}
+\definecolor{defect}{HTML}{D55E00}
+
+% ---- geometry of the matplotlib page (pt) and of panel D ----
+\newcommand{\figW}{590.4bp}
+\newcommand{\figH}{460.8bp}
+\newcommand{\Dcx}{453bp}    % horizontal centre of panel D
+\newcommand{\Dcy}{148bp}    % vertical centre of panel D's axes area
+\newcommand{\Dscale}{0.78}  % size of the TikZ drawing
+
+\begin{document}\noindent
+\begin{tikzpicture}
+\useasboundingbox (0,0) rectangle (\figW,\figH);
+
+% 1) the matplotlib figure
+\node[anchor=south west, inner sep=0] at (0,0.15) {\includegraphics[width=\figW]{subgroup_panel_figure_without_diagram.pdf}};
+
+% 2) blank out the old bottom-right axes (x >= 300pt, below the panel title)
+\fill[white] (300bp,0) rectangle (\figW,230bp);
+
+% 3) panel title, same look as the others
+\node[font=\fontsize{12}{14}\selectfont, anchor=base] at (\Dcx,233.5bp) {d) Cooperators can have higher payoffs};
+
+% 4) the TikZ drawing
+\begin{scope}[
+    shift={(\Dcx,\Dcy)}, scale=\Dscale, transform shape, shift={(-5.15cm,2.97cm)},
+    cell/.style={draw=black, minimum width=1.1cm, minimum height=0.7cm, font=\large},
+    value/.style={font=\large, anchor=west},
+    heading/.style={font=\normalsize\bfseries},
+    flow/.style={-{Stealth[length=2.5mm]}, thick, line cap=round}
+]
+
+\foreach \i/\letter/\colour in {0/C/coop!70, 1/D/defect!70, 2/D/defect!70, 3/D/defect!70} {
+    \pgfmathsetmacro{\x}{5.1+1.1*(\i-1.5)}
+    \node[cell, fill={\colour}] at (\x,0) {\letter};
+}
+
+% left table
+\node[heading] at (1.6,-2.55) {State};
+\node[heading] at (3.3,-2.55) {$\pi_i(\mathbf{a})$};
+\draw[gray,thin] (0.4,-2.8) -- (3.9,-2.8);
+\draw[gray,thin] (2.8,-2.25) -- (2.8,-6.3);
+\foreach \y in {-3.35,-4.2,-5.05} {
+    \node[cell, fill=coop!70] at (1.0,\y) {C};
+    \node[cell, fill=defect!70] at (2.1,\y) {D};
+    \node[value] at (3.0,\y) {1};
+}
+\draw[gray,thin] (2.8,-5.6) -- (3.9,-5.6);
+\node[value] at (3.0,-6.05) {\textbf{3}};
+
+% right table
+\node[heading] at (7.6,-2.55) {State};
+\node[heading] at (9.3,-2.55) {$\pi_i(\mathbf{a})$};
+\draw[gray,thin] (6.4,-2.8) -- (9.9,-2.8);
+\draw[gray,thin] (8.8,-2.25) -- (8.8,-6.3);
+\node[cell, fill=coop!70] at (7.0,-3.35) {C};
+\node[cell, fill=defect!70] at (8.1,-3.35) {D};
+\node[value] at (9.0,-3.35) {2};
+\foreach \y in {-4.2,-5.05} {
+    \node[cell, fill=defect!70] at (7.0,\y) {D};
+    \node[cell, fill=defect!70] at (8.1,\y) {D};
+    \node[value] at (9.0,\y) {0};
+}
+\draw[gray,thin] (8.8,-5.6) -- (9.9,-5.6);
+\node[value] at (9.0,-6.05) {\textbf{2}};
+
+\draw[gray,thin] (5.1,-2.25) -- (5.1,-5.6);
+
+% arrows
+\draw[flow] (3.45,-0.85) to[out=-90,in=90] (2.15,-2.15);
+\draw[flow] (5.65,-0.85) to[out=-90,in=90] (8.15,-2.15);
+
+% parameter note, bottom centre of the drawing
+\node[anchor=north, text=black!60, font=\normalsize] at (5.15,-7) {$N=4,\; d=2,\; \alpha_i=1,\; r=4$};
+
+% braces
+\draw[decorate, decoration={brace, mirror, amplitude=5pt}] (2.9,-0.65) -- (4.0,-0.65);
+\draw[decorate, decoration={brace, mirror, amplitude=5pt}] (4.0,-0.65) -- (7.3,-0.65);
+\end{scope}
+\end{tikzpicture}
+\end{document}
