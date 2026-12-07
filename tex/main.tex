@@ -198,8 +198,8 @@ Section~\ref{sec:robustness_to_population_size}.
 As in~\cite{Couto2022, Couto2023}, we define a general framework for
 evolutionary dynamics on a fully heterogeneous, well-mixed population.
 
-We model a population consisting of \(N\) \textbf{ordered} individuals. Each
-individual selects an action from a common action set \(\mathcal{A} =
+We model a finite population consisting of \(N\) \textbf{ordered} individuals.
+Each individual selects an action from a common action set \(\mathcal{A} =
 (\mathcal{A}_1, \mathcal{A}_2, \ldots,\mathcal{A}_k)\) of size \(k\). A
 \emph{state} of the population is an ordered \(N\)-tuple \(\mathbf{a} = (a_1,
 a_2, \ldots, a_N) \in \mathcal{A}^N\), and the \emph{state space} \(S\) is the
@@ -1011,21 +1011,23 @@ mutually beneficial (that is, a player will increase their payoff by a switch
 to its pointwise dominance. It has been shown previously that certain strategies
 can become evolutionarily stable based on pointwise domination in spite of the
 absolute payoff favouring the opposite strategy (~\cite{kurokawa_emergence_2009,
-Nowak2004Emergence} show this for example). The present result extends the
+Nowak2004Emergence} show this for example). This is because evolutionarily
+stable players may engage in spiteful behaviour in a finite population,
+obtaining a greater relative payoff than their
+coplayers~\cite{schaffer1988evolutionarily}. The present result extends the
 understanding of this behaviour to all purely extrinsic population dynamics, to
 heterogeneous populations, and to games under the effect of mutation. The idea
 that an extended number of dynamics could satisfy this interpretation is
 mentioned in~\cite{Nowak2004Emergence}.
 
-An example of this is the public goods game with \(r > N\). This satisfies both
-pointwise dominance and the mutual benefit of \(C\). In such a game, there is no
-temptation to free ride; players will obtain a greater payoff by cooperating
-regardless of the population structure. However, under
-Theorem~\ref{prop:ceiling}, defection will still dominate the population.
-Threshold values of \(r\) in a homogeneous public goods game are considered
-in~\cite{g10010001}, where a subset of the population play a game at each time
-step and players opt out of the game with a certain probability. We consider the
-public goods game as an example in section~\ref{sec:pgg}.
+We can take an example of this in the public goods game with \(r > N\). In this
+game, full cooperation is the Nash equilibrium of the \(N\)-player game, and
+there is no temptation to free ride; players will obtain a greater payoff by
+cooperating regardless of the population structure. However, under
+Theorem~\ref{prop:ceiling}, we see that defection will still dominate the
+population. In such a game, defection \emph{is}, however, an
+\(ESS_N\)~\cite{schaffer1988evolutionarily}. We consider the public goods game
+as an example in section~\ref{sec:pgg}.
 
 \section{Intrinsic population dynamics}
 \label{sec:intrinsic_population_dynamics}
@@ -1269,7 +1271,7 @@ cooperators in every state.
 In this section, we will illustrate the results of
 sections~\ref{sec:extrinsic_population_dynamics} and
 ~\ref{sec:intrinsic_population_dynamics} in the context of the public goods
-game~\cite{ARCHETTI20129, hauert2002volunteering, HauertDynamics2004,
+game~\cite{ARCHETTI20129, g10010001, hauert2002volunteering, HauertDynamics2004,
 hauser2019social, calc_of_selfishness}. In this game, players choose whether or
 not to contribute some amount \(\alpha_i > 0\) to the group. The total
 contribution is multiplied by some factor \(r > 0\) and split between all
@@ -1420,8 +1422,31 @@ the threshold \(r=N\). This effect shows that the purely intrinsic population
 dynamics discussed favour cooperation when it is mutually beneficial, but not
 when it is purely altruistic. 
 
-This difference between the two classifications of population dynamics links to
-the well-studied absorbing case of the public goods game. When \(d=N\),
+We can see from the inability for cooperation to fix even in the \(r>N\) case
+that cooperators and defectors are negatively related~\cite{grafen1985geometric,
+hamilton_genetical_1964}. Taking \(R\) to be the relatedness between a
+cooperator and a defector, cooperation is propagated if \(bR > c\). We can
+substitute the benefit and cost to players from a cooperator and obtain
+\(\frac{r\alpha_i}{N}R > \alpha_i - \frac{r\alpha_i}{N}\). When \(r>N\),
+cooperation is mutually beneficial, and thus the right hand side of this
+inequality is negative. Because cooperation remains less abundant than defection
+in purely extrinsic population dynamics in this case, we can conclude that \(R\)
+is negative. The fact that cooperators grant a benefit to defectors alongside
+themselves stifles their own propagation, and thus we conclude that cooperation
+must be negatively related to defection. Cooperators must therefore be
+spiteful~\cite{knowlton_evolutionarily_1979} to defectors in order for
+cooperation to emerge under a purely extrinsic population dynamic, incurring a
+cost to themselves in order to harm defectors even more. Spite has been shown to
+be an effective method for a strategy to become an
+\(ESS_N\)~\cite{schaffer1988evolutionarily}, and the ability for punishment to
+promote cooperation in public goods games is well studied~\cite{deng_rare_2012}.
+Defectors can also be considered to be spiteful towards cooperation when
+\(r>d\), obtaining a lower payoff from each interaction in order to increase
+their relative fitness when compared to cooperators.
+%TODO: read last 2 to cite (Schaffer, Riley)
+
+This difference between the two classifications of population dynamics also
+links to the well-studied absorbing case of the public goods game. When \(d=N\),
 defection is the only evolutionary stable strategy, since the requirement for
 cooperation to be favoured is impossible under the pointwise dominance of
 defectors~\cite{kurokawa_emergence_2009, kurokawa_generous_2010}. We have seen
@@ -1598,7 +1623,9 @@ contributing. The threshold for when this occurs is given by the inequality
 \frac{d(N-1)}{N-d}\). By Theorem~\ref{prop:ceiling}, whichever action pointwise
 dominates the payoff is favoured by any purely extrinsic process. Thus defection
 dominates when \(r\) is below this threshold, and cooperation dominates when it
-is above.
+is above. Since this dominance occurs in every state, this result is equivalent
+to purely extrinsic processes favouring the strategy which is an
+\(ESS_N\)~\cite{schaffer1988evolutionarily}.
 
 Figure~\ref{fig:d_lt_N}b shows empirically that the purely intrinsic population
 dynamics considered retain the threshold \(r>d\) for cooperation to be favoured.
