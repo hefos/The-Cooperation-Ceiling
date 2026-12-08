@@ -57,6 +57,7 @@ plt.rcParams.update(
 )
 
 simulations = pd.read_csv(data_path / "simulations.csv")
+simulations = simulations[simulations["dynamic"]!="wf"]
 exact = (
     pd.read_csv(data_path / "exact.csv")
     if (data_path / "exact.csv").exists()
