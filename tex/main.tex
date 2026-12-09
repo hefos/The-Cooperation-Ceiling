@@ -553,12 +553,12 @@ and is shown in Figure~\ref{fig:diagrams_of_dynamics}b. The update rules are
 given by:
 
 \begin{equation}
-    P_i(\mathbf{a}, c) = \frac{1}{N-1}\sum_{j:a_j = c}\phi(\pi_{i}(\mathbf{a}) - \pi_{j}(\mathbf{a}))\text{ for all }i\in[1,\dots,N]
+    P_i(\mathbf{a}, c) = \begin{cases}
+        \frac{1}{N-1}\sum_{j:a_j = c}\phi(\pi_{i}(\mathbf{a}) - \pi_{j}(\mathbf{a}))&\text{ if }c \neq a_i\\
+        1 - \sum_{c' \neq a_i}P_i(\mathbf{a}, c') & \text{ if }c = a_i
+    \end{cases}\text{ for all }i\in[1,\dots,N]
     \label{eqn:fermi_update}
 \end{equation}
-
-where \(c \neq a_i\), and \(P_i(\mathbf{a}, a_i) = 1 - \sum_{c \neq a_i}
-P_i(\mathbf{a}, c)\). 
 
 Unlike the Moran process, Fermi Imitation Dynamics selects a pair of players and
 compares their payoffs directly, giving players the option not to accept a
@@ -746,11 +746,11 @@ previously mentioned population dynamics:
     by \((i, k, m)\), applying the same draw to both. Coordinate \(i\) in the
     successor of \(\mathbf{a}\) is \(a_k\) (or \(a_m\)); coordinate \(i\) in the
     successor of \(\mathbf{a}'\) is \(a'_k\) (or the same \(a_m\)). Since
-    \(\mathbf{a} \leq \mathbf{a}'\) componentwise, we have that \(n_C \leq
-    n'_C\), and thus \(a_k \leq a'_k\). Every other coordinate \(j\) is left
-    unchanged. Therefore the two successors \(\mathbf{X}\) and \(\mathbf{X}'\)
-    satisfy \(\mathbf{X} \leq \mathbf{X}'\) pointwise on this probability space,
-    so condition (3) holds for the Moran process.
+    \(\mathbf{a} \leq \mathbf{a}'\) componentwise, \(a_k \leq a'_k\). Every
+    other coordinate \(j\) is left unchanged. Therefore the two successors
+    \(\mathbf{X}\) and \(\mathbf{X}'\) satisfy \(\mathbf{X} \leq \mathbf{X}'\)
+    pointwise on this probability space, so condition (3) holds for the Moran
+    process.
 
     For Fermi imitation dynamics, if \(\pi_i(\mathbf{a}) = v\) for every player
     \(i\), then every payoff difference appearing in the Fermi formula is zero,
@@ -1065,7 +1065,7 @@ We give the definition of a purely intrinsic population dynamic as follows:
         \item \(P_i(\mathbf{a}, c)\) is decreasing in the payoff of the focal
         player \(\pi_i(\mathbf{a})\).
         \item \(P_i(\mathbf{a}, c)\) and \(\lambda(J)\) contain no terms
-        dependent on \(a_i\) or \(c\) for any \(j \in \{1, \dots, N\}\), except
+        dependent on \(a_j\) or \(c\) for any \(j \in \{1, \dots, N\}\), except
         in the payoff function \(\pi_j\) and mutation parameters \(\mu_{ij}\).
     \end{enumerate}
 \end{definition}
@@ -1116,8 +1116,8 @@ aspiration dynamics are given by:
 
 \begin{equation}
     P_i(\mathbf{a}, c) = \begin{cases}
-    \frac{1}{k-1}\phi(\pi_i(\mathbf{a} - A_i)) & \text{ if } c \neq a_i\\
-    0 & \text{ if } c = a_i
+    \frac{1}{k-1}\phi(\pi_i(\mathbf{a}) - A_i) & \text{ if } c \neq a_i\\
+    1 - \phi(\pi_i(\mathbf{a}) - A_i) & \text{ if } c = a_i
     \end{cases}\text{ for all }i\in[1,\dots,N]
     \label{eqn:asp_update_rule}
 \end{equation}
@@ -1194,7 +1194,7 @@ The update rules of introspection dynamics are given by:
 \begin{equation}
     P_i(\mathbf{a}, c) = \begin{cases}
         \frac{1}{k-1}\cdot \phi(\Delta \pi_{I(\mathbf{a}, \mathbf{b})}) & \text{ if } c \neq a_i\\
-        0 & \text{ if } c = a_I
+        1 - \sum_{c' \neq a_i} P_i(\mathbf{a}, c') & \text{ if } c = a_i
     \end{cases} \text{ for all }i\in[1,\dots,N]
     \label{eqn:intro_update_rule}
 \end{equation}
@@ -1431,31 +1431,31 @@ effect shows that the purely intrinsic population dynamics discussed favour
 cooperation when it is mutually beneficial, but not when it is entirely
 altruistic. 
 
-We also see from the inability for cooperation to be favoured in the \(r>N\)
-case that cooperators and defectors are negatively
-related~\cite{grafen1985geometric} under purely extrinsic population dynamics.
-Hamilton's rule gives us that cooperation is propagated if \(bR >
-c\)~\cite{hamilton_genetical_1964}, where \(R\) is the relatedness between a
-cooperator and a defector. We can substitute the benefit and cost of a given
-contribution to obtain \(\frac{r\alpha_i}{N}R > \alpha_i -
-\frac{r\alpha_i}{N}\). Because cooperation remains no more abundant than
-defection when the right hand side of this inequality is negative, we can
-conclude that \(R \leq 0\). Cooperators must therefore be
-spiteful~\cite{knowlton_evolutionarily_1979} to defectors in order for
-cooperation to emerge under a purely extrinsic population dynamic. This would
-involve a willingness for cooperators to incur a cost to themselves in order to
-harm defectors, breaking the pointwise domination and removing the ceiling.
-Spite has been shown to be an effective method for a strategy to become
-evolutionarily stable~\cite{schaffer1988evolutionarily}, and the ability for
+We can also understand the inability for cooperation to be favoured when \(r>N\)
+in terms of negative relatedness~\cite{grafen1985geometric}. In a well-mixed
+population of size \(N\), with relatedness measured relative to the whole
+population, a focal player and a randomly chosen other player have relatedness
+\(R = -\frac{1}{N-1}\). A contribution \(\alpha_i\) costs the cooperator \(c =
+\alpha_i - \frac{r\alpha_i}{N}\), and gives a benefit \(b = \frac{r\alpha_i}{N}\)
+to each of the other \(N-1\) players. Hamilton's
+rule~\cite{hamilton_genetical_1964}, \((N-1)bR > c\), then becomes
+\(-\frac{r\alpha_i}{N} > \alpha_i - \frac{r\alpha_i}{N}\), or equivalently
+\(\alpha_i < 0\), which never holds. Cooperation is therefore not favoured for
+any value of \(r\), in agreement with Theorem~\ref{prop:ceiling}: the benefit a
+cooperator gives to others counts against them, since it raises the payoffs of
+the players they are compared with. Removing the ceiling under a purely
+extrinsic population dynamic requires a change to the game itself, such as
+cooperators being willing to incur a cost in order to harm
+defectors~\cite{knowlton_evolutionarily_1979}, which breaks the pointwise
+dominance. Spite has been shown to be an effective way for a strategy to become
+evolutionarily stable~\cite{schaffer1988evolutionarily}, and the ability of
 punishment to promote cooperation in public goods games is well
-studied~\cite{deng_rare_2012}. Interestingly, the same conclusion cannot be
-drawn for purely intrinsic population dynamics. Cooperation is propagated when
-the right hand side of the inequality \(\frac{r\alpha_i}{N}R > \alpha_i -
-\frac{r\alpha_i}{N}\) is negative, but not when it is positive. Therefore under
-the considered purely intrinsic population dynamics, the relatedness of any two
-individuals is not negative, but zero. One immediate result of this is that
-unlike in extrinsic population dynamics, intrinsic dynamics do not require spite
-as a mechanism for the propagation of cooperation.
+studied~\cite{deng_rare_2012}. Under purely intrinsic population dynamics,
+players do not compare their payoff with those of others, and so the payoffs of
+other players play no part. Under introspection dynamics, a player compares
+their payoff with their own counterfactual payoff, and cooperation is favoured
+when \(\frac{r\alpha_i}{N} - \alpha_i > 0\), that is when \(r > N\). Intrinsic
+dynamics therefore do not require spite for cooperation to be propagated.
 
 The difference between the two classifications also links to the well-studied
 absorbing case of the public goods game. When \(d=N\), defection is the only
@@ -1648,7 +1648,7 @@ kurokawa_generous_2010}. From this we can see that in a finite population, the
 intrinsic processes considered can favour cooperation where purely extrinsic
 processes cannot, but in a population of infinite size the two categories have
 the same threshold. At no values of \(r, N\), or \(d\) do extrinsic processes
-favour cooperation when the considered intrinsic processes do not.
+favour cooperation when the intrinsic processes in the sweep do not.
 
 Additionally, we can see from both Figure~\ref{fig:d_lt_N}(c) and the threshold
 itself that an increasing group size favours defection. This is because as
@@ -1702,11 +1702,11 @@ public goods game provides insight into how the population dynamic affects the
 facilitation of cooperation in group efforts. The population dynamic is not,
 however, the only means of promoting cooperation in the public goods game, and
 other methods include the punishment of defectors~\cite{deng_rare_2012} and the
-ability for players to opt-out of the
+ability for players to opt out of the
 game~\cite{g10010001,hauert2002volunteering}. The inability for cooperation to
 be favoured in whole-population public goods games under many purely extrinsic
-population dynamics have been observed previously~\cite{kurokawa_emergence_2009,
-kurokawa_generous_2010} - we extend this understanding to consider all neutrally
+population dynamics has been observed previously~\cite{kurokawa_emergence_2009,
+kurokawa_generous_2010}; we extend this understanding to consider all neutrally
 monotone purely extrinsic population dynamics under the effect of mutation.
 
 The extension of our classification of population dynamics to describe a larger
@@ -1718,10 +1718,10 @@ longer than 1 step~\cite{bergin_comparative_2004, PhysRevE.74.056113}. Further
 work may wish to extend our classification to a wider class of population
 dynamics which do not form Markov chains, and discuss under which conditions the
 result of Theorem~\ref{prop:ceiling} holds for games with a long memory.
-~\cite{bergin_comparative_2004} makes a distinction and classification between
+In~\cite{bergin_comparative_2004} a distinction and classification between
 introspective and imitative learning rules which have a memory of more than 1
-time step, and as such future research may seek to form a classification which
-marries our work with theirs. 
+time step is made, and as such future research may seek to form a classification
+which marries our work with theirs. 
 
 Further research may also aim to derive a theoretical condition under which all
 purely intrinsic population dynamics are able to break the ceiling proposed by
