@@ -46,14 +46,16 @@
     according to decision rules called population dynamics. However, often games
     are studied under the assumption that all individuals play under the same
     conditions, and many common choices of update rule are not well suited for a
-    heterogeneous population. In this paper, we categorise and compare four
-    different population dynamics in such a population as ``extrinsic'', where
-    players learn by looking outward at the payoffs of other players, and
-    ``intrinsic'', where players look inwardly at their own attributes or
-    potential payoffs. We show that extrinsic population dynamics admit a
-    ceiling on the rate of cooperation which can be exceeded by intrinsic
-    population dynamics, and demonstrate this using the public goods game with
-    heterogeneous contributions.
+    heterogeneous population. Population dynamics also model different methods
+    of decision making, with some dynamics modelling biological evolution, and
+    others being more closely related to human decision-making. In this paper,
+    we categorise and compare five different population dynamics in such a
+    population as ``extrinsic'', where players learn by looking outward at the
+    payoffs of other players, and ``intrinsic'', where players look inwardly at
+    their own attributes or potential payoffs. We show that extrinsic population
+    dynamics admit a ceiling on the rate of cooperation which can be exceeded by
+    intrinsic population dynamics, and demonstrate this using the public goods
+    game with heterogeneous contributions.
 \end{abstract}
 
 \section{Introduction}
@@ -101,18 +103,16 @@ dynamics~\cite{LIU2017336}. For symmetric \(2\times2\) games, the condition
 \(a(N-2) + bN > cN + d(N-2)\)~\cite{Kandori, tarnita_strategy_2009} on the
 payoff entries leads to the abundance of a given strategy in a wide range of
 evolutionary processes and for arbitrary mutation and selection
-intensity~\cite{ANTAL2009340}. These results, however, concern a symmetric game
-played pairwise between identical members of a population. We instead consider
-all \(N\)-player games in which a defector outperforms a cooperator in a given
-state, amongst a fully heterogeneous population.
+intensity~\cite{ANTAL2009340}.
 
-A feature of real-world collective action that standard models typically set
-aside is that actors are not identical. Players differ in wealth, productive
-capacity, and the costs they face, and this inequality can reshape the dynamics
-of cooperation~\cite{hauser2019social}. One commonly studied heterogeneous
-population is one in a spatial setting, where players are placed on a network
-and participate simultaneously in multiple games with their
-neighbours~\cite{nowak1992evolutionary,
+These results, however, only concern a symmetric game played pairwise between
+identical members of a population. A feature of real-world collective action
+that standard models typically set aside is that actors are not identical.
+Players differ in wealth, productive capacity, and the costs they face, and this
+inequality can reshape the dynamics of cooperation~\cite{hauser2019social}. One
+commonly studied heterogeneous population is one in a spatial setting, where
+players are placed on a network and participate simultaneously in multiple games
+with their neighbours~\cite{nowak1992evolutionary,
 perc2013evolutionary,szabo2007evolutionary}. In~\cite{santos2008social} it is
 shown that social diversity in endowments promotes the emergence of cooperation
 in the public goods game: heterogeneous populations outperform their homogeneous
@@ -120,7 +120,7 @@ counterparts over a wide range of parameters. This echoes earlier work showing
 that scale-free network topology, a form of structural heterogeneity, provides a
 unifying framework for the emergence of cooperation~\cite{santos2005scale}. When
 contributions depend on dynamically accumulated reputation~\cite{MA2021111353},
-high-reputation defectors receive reduced transfers, weakening defection's
+low-reputation players receive reduced transfers, weakening defection's
 advantage. When heterogeneity arises from differences in network degree so that
 players allocate contributions according to the difference in the number of
 connections~\cite{LEI20104708}, the payoff structure either penalises
@@ -137,60 +137,66 @@ the emergence of high-value cooperation.
 
 How the choice of update rule interacts with population heterogeneity is also
 poorly understood. The Moran process~\cite{knight2018evolution,Moran_1958},
-Fermi imitation dynamics~\cite{PhysRevE.58.69}, aspiration
+Fermi imitation dynamics~\cite{PhysRevE.58.69}, Wright-Fisher
+process~\cite{Fisher_1923, wright1931evolution}, aspiration
 dynamics~\cite{du2014aspiration}, and introspection dynamics~\cite{Couto2022,
 Couto2023} all model strategy revision in distinct ways, and each may respond
 differently to player-specific payoffs. In particular, there is a distinction
 between dynamics under which a player evaluates a prospective strategy change
 based on their payoff in comparison with their own internal metrics, and
-dynamics, in which a player considers the success of other players in the
-population in a given state. A similar distinction is given in the economics
-literature~\cite{bergin_comparative_2004}, though the models discussed take a
-different form to the Markov-chain models considered in this paper.
+dynamics in which a player considers the success of other players in the
+population in a given state. The former type models human individual decision
+making~\cite{RogersCulture}, whereas the latter is more closely linked to
+biological evolution and social learning~\cite{bandura1977social}. A similar
+distinction is given in the economics literature~\cite{bergin_comparative_2004},
+though the models discussed take a different form to the Markov-chain models
+considered in much of modern evolutionary game theory.
 
 We make the following contributions. First, building upon an established general
 framework for evolutionary dynamics in a fully heterogeneous, well-mixed
 population, we establish and formalise a novel classification of population
 dynamics into two categories: ``purely extrinsic'' and ``purely intrinsic''. We
-show that the former classification encompasses the Moran
-process~\cite{knight2018evolution,Moran_1958}, Fermi imitation
-dynamics~\cite{PhysRevE.58.69}, and the Wright-Fisher process~\cite{Fisher_1923,
-wright1931evolution}, whereas the latter encompasses aspiration
-dynamics~\cite{du2014aspiration}, and introspection dynamics~\cite{Couto2022,
-Couto2023}. Our second contribution is a novel theoretical result showing that
-any neutrally monotone and purely extrinsic population dynamic, including the
-previous examples, admits a ceiling on the abundance of cooperation in games
-where defectors outperform cooperators in each state. Finally, we contribute a
-large parameter sweep for each of these population dynamics in multiple
-formulations of the public goods game~\cite{ARCHETTI20129,
-hauert2002volunteering, HauertDynamics2004, hauser2019social,
-calc_of_selfishness}. These demonstrate the ceiling on cooperation in purely
-extrinsic population dynamics, and give an example where purely intrinsic
-dynamics are able to exceed the ceiling. We also show a formulation in which the
-ceiling limits cooperation for certain parameter combinations, and limits
-defection for others.
+show that the former classification encompasses multiple well-studied population
+dynamics in the Moran process~\cite{knight2018evolution,Moran_1958}, Fermi
+imitation dynamics~\cite{PhysRevE.58.69}, and the Wright-Fisher
+process~\cite{Fisher_1923, wright1931evolution}, whereas the latter includes
+many modern update rules, such as aspiration dynamics~\cite{du2014aspiration},
+and introspection dynamics~\cite{amaral_heterogeneous_2018, Couto2022,
+Couto2023, nepomuceno-fernandez_counterfactual_2019}. Our second contribution is
+a novel theoretical result showing that any neutrally monotone and purely
+extrinsic population dynamic, including the afforementioned examples, admits a
+ceiling on the abundance of cooperation in games where defectors outperform
+cooperators in each state, even if cooperation is mutually beneficial in all
+states. Finally, we contribute a large parameter sweep for each of these
+population dynamics in multiple formulations of the public goods game. These
+demonstrate the ceiling on cooperation in purely extrinsic population dynamics
+empirically, and give an example where purely intrinsic dynamics are able to
+exceed the ceiling. We also show a formulation in which the ceiling limits
+cooperation for certain parameter combinations, and limits defection for others.
 
 The remainder of the paper is organised as follows.
 Section~\ref{sec:the_general_heterogeneous_population_dynamic_model} introduces
-the population model and the public goods game.
-Section~\ref{sec:extrinsic_population_dynamics} introduces a formal definition
-of a \emph{purely extrinsic population dynamic}, gives formulations of the Moran
-process and Fermi imitation dynamics in terms of our population model, proves
-that these satisfy the definition of a purely extrinsic population dynamic, and
-proves the ceiling on the probability of cooperation in such dynamics.
-Section~\ref{sec:intrinsic_population_dynamics} gives formulations of two
-intrinsic population dynamics and discusses their ability to exceed the ceiling
-on the probability of cooperation. Section~\ref{sec:pgg} shows the ceiling in
-practice. We first perform a parameter sweep across values of the public goods
-game where the entire population plays simultaneously, showing how purely
-extrinsic population dynamics are unable to favour cooperation even when players
-benefit from their own cooperation, but purely intrinsic dynamics are able to
-exceed the ceiling. Finally, Section~\ref{sec:subgroups} shows a formulation of
-the public goods game where a subset of the population is chosen to play at each
-time step, giving a game where the ceiling limits cooperation for certain
-parameter combinations, and limits defection for others. We validate this
-through simulations for a large population in
-Section~\ref{sec:robustness_to_population_size}.
+the population model. Section~\ref{sec:extrinsic_population_dynamics} introduces
+a formal definition of a \emph{purely extrinsic population dynamic}.
+Section~\ref{sec:pe_examples} gives formulations of the Moran process, Fermi
+imitation dynamics, and the Wright-Fisher process in terms of our population
+model, proving that these satisfy the definition of a purely extrinsic
+population dynamic. Section~\ref{sec:ceiling} proves the ceiling on the
+probability of cooperation in such dynamics.
+Section~\ref{sec:intrinsic_population_dynamics} gives the definition of a purely
+intrinsic population dynamic and gives formulations of two such dynamics,
+discussing their ability to exceed the ceiling exhibited by purely extrinsic
+dynamics. Section~\ref{sec:pgg} shows the ceiling in practice. We first perform
+a parameter sweep across values of the public goods game where the entire
+population plays simultaneously, showing how purely extrinsic population
+dynamics are unable to favour cooperation even when players benefit from their
+own cooperation, but purely intrinsic dynamics are able to exceed the ceiling.
+We validate this through simulations for a large population in
+Section~\ref{sec:robustness_to_population_size}. Finally,
+Section~\ref{sec:subgroups} shows a formulation of the public goods game where a
+subset of the population is chosen to play at each time step, giving a game
+where the ceiling limits cooperation for certain parameter combinations, and
+limits defection for others. 
 
 \section{The general heterogeneous population dynamic model}
 \label{sec:the_general_heterogeneous_population_dynamic_model}
@@ -198,8 +204,8 @@ Section~\ref{sec:robustness_to_population_size}.
 As in~\cite{Couto2022, Couto2023}, we define a general framework for
 evolutionary dynamics on a fully heterogeneous, well-mixed population.
 
-We model a population consisting of \(N\) \textbf{ordered} individuals. Each
-individual selects an action from a common action set \(\mathcal{A} =
+We model a finite population consisting of \(N\) ordered individuals.
+Each individual selects an action from a common action set \(\mathcal{A} =
 (\mathcal{A}_1, \mathcal{A}_2, \ldots,\mathcal{A}_k)\) of size \(k\). A
 \emph{state} of the population is an ordered \(N\)-tuple \(\mathbf{a} = (a_1,
 a_2, \ldots, a_N) \in \mathcal{A}^N\), and the \emph{state space} \(S\) is the
@@ -224,28 +230,42 @@ transition matrix is given as follows:
     \prod_{i \in J} P_i(\mathbf{a}, b_i) \prod_{w \notin J} \delta_{a_wb_w}
     \label{eqn:general_transition}
 \end{equation}
+where \(\delta_{a_wb_w}\) is the Kronecker delta, so that unselected players
+remain unchanged. The update rules \(P_i: i \in [1, \dots, N]\), together with
+\(\lambda\), are called a \emph{population dynamic}, denoted \((P_i, \lambda)\)
+(note that the \(P_i\)s may differ depending on \(i\)). We shall discuss five
+population dynamics in this paper, and classify them as shown in
+Figure~\ref{fig:diagrams_of_dynamics}. Purely extrinsic population dynamics only
+consider the success of a strategy in the current population when updating a
+player's action type, whereas purely intrinsic population dynamics model a
+player who compares their current payoff to some value which does not depend on
+the payoffs of an action type in the current population.
 
-where \(\delta_{a_wb_w}\) is the Kronecker delta, so that players not selected
-remain unchanged. The update rules \(P_i\), together with \(\lambda\), are
-called a \emph{population dynamic}. We shall discuss five population dynamics in
-this paper, and classify them as shown in Figure~\ref{fig:diagrams_of_dynamics}.
-Purely extrinsic population dynamics only consider the success of a strategy in
-the current population when updating a player's action type. This models a
-behaviour where players look outwardly to attempt to improve their payoff.
-Purely intrinsic population dynamics model a player who looks inwardly to
-improve their payoff, comparing their current payoff to some value which does
-not depend on the payoffs of an action type in the current population.
+\begin{figure}[!htbp]
+    \centering
+    \begin{mdframed}
+    \centering
+    \includegraphics[width=\linewidth]{dynamics_panels.pdf}
+    \end{mdframed}
+    \caption{\textbf{The five population dynamics.} \textbf{a,} the Moran
+    process, \textbf{b,} Fermi imitation dynamics, and \textbf{c,} the Wright
+    Fisher process are purely extrinsic. \textbf{d,} aspiration dynamics and
+    \textbf{e,} introspection dynamics are purely intrinsic. For introspection
+    dynamics the candidate action is chosen with probability \(\frac{1}{k-1}\),
+    and for aspiration dynamics there is only one other action to accept.}
+    \label{fig:diagrams_of_dynamics}
+\end{figure}
 
 For a large number of population dynamics, only a single player updates their
-action type in a given step. In this case, \(T_{\mathbf{ab}}\) is nonzero only
-if \(\mathbf{a}\) and \(\mathbf{b}\) differ in exactly one position, denoted
-\(I(\mathbf{a}, \mathbf{b})\). If this holds, we say that \(\mathbf{b} \in
-\text{Neb}(\mathbf{a})\). The examples of such dynamics in this paper select a
-focal player uniformly, giving \(\lambda(\{I(\mathbf{a}, \mathbf{b})\}) =
-\frac{1}{N}\) for all states \(\mathbf{b} \in \text{Neb}(\mathbf{a})\). The
-structure of the Markov chain in such cases is shown in Figure~\ref{fig:4-cube}.
-Under these dynamics, equation~\eqref{eqn:general_transition} reduces to the
-following:
+action type in any given step. In this case, \(T_{\mathbf{ab}}\) is nonzero only
+if \(\mathbf{a}\) and \(\mathbf{b}\) differ in exactly one position. If this
+holds, we say that \(\mathbf{b} \in \text{Neb}(\mathbf{a})\) and denote the
+index of difference by \(I(\mathbf{a}, \mathbf{b})\). The examples of such
+dynamics in this paper select a focal player uniformly, giving
+\(\lambda(\{I(\mathbf{a}, \mathbf{b})\}) = \frac{1}{N}\) for all states
+\(\mathbf{b} \in \text{Neb}(\mathbf{a})\). The structure of the Markov chain in
+such cases is shown in Figure~\ref{fig:4-cube}. Under these dynamics,
+Equation~\eqref{eqn:general_transition} reduces to the following:
 
 \begin{equation}
     T_{\mathbf{ab}} =
@@ -260,39 +280,23 @@ following:
     \label{eqn:single_update_transition}
 \end{equation}
 
-\begin{figure}[!htbp]
-    \centering
-    \begin{mdframed}
-    \centering
-    \includegraphics[width=0.8\linewidth]{dynamics_panels.pdf}
-    \end{mdframed}
-    \caption{\textbf{The four population dynamics.} \textbf{A,} the Moran
-    process and \textbf{C,} Fermi imitation dynamics are purely extrinsic.
-    \textbf{B,} aspiration dynamics and \textbf{D,} introspection dynamics are
-    purely intrinsic. For introspection dynamics the candidate action is chosen
-    with probability \(\frac{1}{k-1}\), and for aspiration dynamics there is
-    only one other action to accept.}
-    \label{fig:diagrams_of_dynamics}
-\end{figure}
-%TODO: add WF and redo caption. Squish extrinsic so they're the same length
-%vertically as intrinsic
+The purely extrinsic dynamics discussed in this paper correspond to absorbing
+Markov chains, where the measurable outcome is the probability of absorption
+into a given absorbing state. On the other hand, the purely intrinsic dynamics
+discussed are ergodic chains, for which we can compute the long-run abundance of
+a given strategy in the population. To enable meaningful comparison across all
+models, we introduce mutation. Mutation ensures that all processes become
+ergodic, while also introducing a controlled amount of noise: at any moment
+individuals may switch to a different strategy~\cite{FUDENBERG2006352}.
+Consequently, we no longer obtain absorption probabilities for any model with
+mutation; instead, we derive a unique steady state that is independent of the
+initial state.
 
-The extrinsic dynamics discussed in this paper correspond to absorbing Markov
-chains, where the measurable outcome is the probability of absorption into a
-given absorbing state. The intrinsic dynamics discussed are ergodic chains, for
-which we can compute the long-run abundance of a given strategy in the
-population. To enable meaningful comparison across all models, we introduce
-mutation. Mutation ensures that all processes become ergodic, while also
-introducing a controlled amount of noise: at any moment individuals may switch
-to a different strategy~\cite{FUDENBERG2006352}. Consequently, we no longer
-obtain absorption matrices for any model with mutation; instead, we derive a
-unique steady state that is independent of the initial state.
-
-We assume a mutation parameter \(\mu \in [0, 1]_{\mathbb{R}}^{N \times k}\),
-where \(\mu_{ij}\) denotes the probability that individual \(i\) adopts strategy
-\(j\) via mutation regardless of the outcome of their update rule. Therefore,
-each player's marginal transition probability upon being selected to update
-their action type is given as follows:
+We assume a mutation parameter \(\mu \in [0, \frac{1}{k}]_{\mathbb{R}}^{N \times
+k}\), where \(\mu_{ij}\) denotes the probability that individual \(i\) adopts
+strategy \(j\) via mutation regardless of the outcome of their update rule.
+Therefore, each player's marginal transition probability upon being selected to
+update their action type is given as follows:
 
 \begin{equation}
     P^{(\mu)}_i(\mathbf{a}, b_i) = P_i(\mathbf{a}, b_i)\left(1 - \sum_{j=1}^k \mu_{ij}\right)
@@ -303,7 +307,8 @@ their action type is given as follows:
 The transition matrix \(T^{(\mu)}\) of a population dynamic with mutation is
 given by Equation~\eqref{eqn:general_transition} with \(P_i\) replaced by
 \(P^{(\mu)}_i\). For a population dynamic where one player updates at a time, as
-in \eqref{eqn:single_update_transition}, this can be written as follows:
+in Equation~\eqref{eqn:single_update_transition}, this can be written as
+follows:
 
 \begin{equation}
     T^{(\mu)}_{\mathbf{ab}} =
@@ -318,18 +323,15 @@ in \eqref{eqn:single_update_transition}, this can be written as follows:
     \label{eqn:mutation_transition}
 \end{equation}
 
-This behaviour is shown in figure~\ref{fig:4-cube}(d). Note that if
-\(\sum_{j=1}^k \mu_{ij} = 1\), mutation fully determines the behaviour of
-individual \(i\). All processes in this paper are considered
-under the effect of action-invariant mutation, where \(\mu_{iw} = \mu_{il}\) for
-all action types \(w,l\). This ensures that mutation does not cause an inherent
-bias towards a given action type.
-
-The stationary abundance of a strategy \(C\), denoted \(p_C\), is well defined
-only with mutation for the purely extrinsic dynamics discussed in this paper,
-and so we report these for \(\mu > 0\); the introspection and aspiration
-dynamics are ergodic for every \(\mu \geq 0\). The figures throughout use the
-mutation rates \(\mu \in \{0.001, 0.005, 0.05, 0.1\}\).
+This behaviour is shown in figure~\ref{fig:4-cube}d. Note that if \(\sum_{j=1}^k
+\mu_{ij} = 1\), mutation fully determines the behaviour of individual \(i\). All
+processes in this paper are considered under the effect of action-invariant
+mutation, where \(\mu_{iw} = \mu_{il}\) for all action types \(w,l\). This
+ensures that mutation does not cause an inherent bias towards a given action
+type. Henceforth we denote the shared mutation value for all pairs \((i,w)\) by
+\(\mu\). The stationary abundance of a strategy \(C\), denoted \(p_C\), is well
+defined only with mutation for the purely extrinsic dynamics discussed in this
+paper, and so we report all figures for \(\mu > 0\).
 
 \begin{figure}[!htbp]
     \begin{mdframed}
@@ -337,12 +339,14 @@ mutation rates \(\mu \in \{0.001, 0.005, 0.05, 0.1\}\).
     \includegraphics[width=0.9\linewidth]{state_space_panels.pdf}
     \end{mdframed}
     \caption{\textbf{The heterogeneous population as a Markov chain when one player changes at a time.}
-    \textbf{A,} A heterogeneous population with action set \(\mathcal{A} = \{C,
-    D\}\), in which each player has its own payoff function. \textbf{B,} A
-    single transition between neighbouring states. \textbf{C,} Each state is a
-    vertex of \(S = A^N\), so the state space is an \(N\)-dimensional
-    hypercube~\cite{HARARY1988277}. \textbf{D,} Mutation connects the chain and
-    makes it ergodic.}
+    \textbf{a)} A heterogeneous population with action set \(\mathcal{A} = \{C,
+    D\}\), in which each player has its own payoff function. \textbf{b)} A
+    single transition between neighbouring states. In this example, only one
+    player changes at a time, however multiple players could transition
+    depending on the choice of \(\lambda\). \textbf{c)} Each state is a vertex
+    of \(S = A^N\). When only one player changes at a time, the state space is
+    an \(N\)-dimensional hypercube~\cite{HARARY1988277}. \textbf{d)} Mutation
+    connects the chain and makes it ergodic.}
     \label{fig:4-cube}
 \end{figure}
 
@@ -351,31 +355,30 @@ mutation rates \(\mu \in \{0.001, 0.005, 0.05, 0.1\}\).
 We begin by defining a \emph{purely extrinsic population dynamic}. Intuitively,
 a purely extrinsic process revises strategies through payoff comparison between
 members of a population. We can think of purely extrinsic processes in either
-the context of biological evolution~\cite{Moran_1958}, or as human social
-learning~\cite{bandura1977social}. In each case, individuals learn by the
-success of existing strategies: the passing on of successful genes in the former
-case, or reinforcement based on observed behaviour in the latter. Different
-forms of purely extrinsic population dynamic are better suited for the modelling
-of each of these interpretations. Fermi imitation dynamics contains a decision
-step which lends itself to human decision making, whereas the Moran and
+the context of biological evolution~\cite{Moran_1958} or as human social
+learning~\cite{bandura1977social}. In each case, individuals adopt action types
+through their success in the current state: the passing on of successful genes
+in the former case, or reinforcement based on observed behaviour in the latter.
+Different forms of purely extrinsic population dynamic are better suited for the
+modelling of each of these interpretations. Fermi imitation dynamics contains a
+decision step which lends itself to human decision making, whereas the Moran and
 Wright-Fisher processes are designed to model biological evolution.
 
 We now give the formal definition of a purely extrinsic population dynamic as
 follows:
 
 \begin{definition}[Purely extrinsic population dynamic]
-    Let \(\{P_i: i \in [1, \dots, N]\},\lambda\) define a population dynamic on
-    a state space \(S\) with transition matrix \(T\). We say that the population
-    dynamic is purely extrinsic if for every player \(i\), every state
-    \(\mathbf{a} \in S\) and every action \(c \in \mathcal{A}\), the following
-    holds:
+    Let \((P_i,\lambda)\) define a population dynamic on a state space \(S\). We
+    say that the population dynamic is purely extrinsic if for every player \(i
+    \in {1, \dots, N}\), every state \(\mathbf{a} \in S\) and every action \(c
+    \in \mathcal{A}\), the following holds:
 
     \begin{enumerate}
         \item \(P_i(\mathbf{a}, c), \lambda(J)\) are functions of payoffs
         evaluated in no state other than \(\mathbf{a}\). 
         \item Let \(\mathcal{R}_c(\mathbf{a})\) denote the set of players \(j\)
         such that \(a_j = c\). Then \(P_i(\mathbf{a}, c)\) is non-decreasing in
-        the payoffs \(\pi_j(\mathbf{a})\) for all \(j \in
+        the payoffs \(\pi_j(\mathbf{a})\) of all \(j \in
         \mathcal{R}_c(\mathbf{a})\) (and, when \(c \neq a_i\), strictly
         increasing in at least one such \(j\) if one exists), and non-increasing
         in the payoffs \(\pi_j(\mathbf{a})\) for all \(j \notin
@@ -396,12 +399,14 @@ more likely to be copied, and a higher payoff for a non-role-model pulls the
 other way. Player \(i\) is treated like all other players in the state, and as
 such an increased payoff of a player \(i\) who is playing an action \(d \neq c\)
 should not increase their probability of switching. Additionally, the strictness
-clause applies if and only if \(c \neq a_i\), as the payoffs of other players of
-the new type may only draw players to new actions, rather than impacting the
-probability of retaining the same action (for example, Fermi imitation
-dynamics). Condition (3) rules out an inherent bias towards
-either action. Without (3), we must consider population dynamics which
-explicitly favour a certain action type, for example:
+clause applies if and only if \(c \neq a_i\), as in some cases the payoffs of
+other players of the new type may only draw players to new actions, rather than
+impacting the probability of retaining the same action (for example, Fermi
+imitation dynamics). In other dynamics (such as the Moran process), the
+probability of retaining an action may increase with the payoffs of other
+players of the same type. Condition (3) rules out an inherent bias towards
+either action. Without this condition, we must consider population dynamics
+which explicitly favour a certain action type, for example:
 
 \[
 \bar{P}_i(\mathbf{a}, c) =
@@ -411,8 +416,8 @@ w_c \cdot P_i(\mathbf{a}, c) & \text{if } c \neq a_i, \\
 \end{cases}
 \]
 
-where \(P_i\) is the update rule of some purely extrinsic dynamic, and
-\(w_c\) takes the value 1 if \(c = C\) and \(\frac{1}{2}\) if not. Without
+where \(P_i\) is the update rule of some purely extrinsic dynamic, and \(w_c\)
+takes the value 1 if \(a_i = c\) and \(\frac{1}{2}\) if not. Without condition
 (3), \(\bar{P}_i\) would define a purely extrinsic population dynamic, but would
 be tailored to favour a particular action type. We exclude cases such as this,
 as they do not conform to the framework in which fitness is the single measure
@@ -420,7 +425,7 @@ of the success, and thus the propagation, of action types in the population.
 While process-specific parameters may affect the update rule \(P_i(\mathbf{a},
 c)\), they should not inherently favour any specific action type.
 
-\subsection{Examples of purely extrinsic population dynamics}
+\subsection{Examples of purely extrinsic population dynamics}\label{sec:pe_examples}
 
 We now show three classical examples of purely extrinsic population dynamics.
 The first two are the Moran process, in which a player is chosen to be
@@ -444,22 +449,22 @@ It is defined by the following algorithm:
     their fitness in the population
 \end{enumerate}
 
-This is shown in Figure~\ref{fig:diagrams_of_dynamics}A, and the update rule is
-given by:
+This is shown in Figure~\ref{fig:diagrams_of_dynamics}a, and the update rules
+are given by:
 
 \begin{equation}
-    P_i(\mathbf{a}, c) = \dfrac{\sum_{j: a_j = c} f_j(\mathbf{a})}{\sum_{w=1}^N f_w(\mathbf{a})}
+    P_i(\mathbf{a}, c) = \dfrac{\sum_{j: a_j = c} f_j(\mathbf{a})}{\sum_{w=1}^N f_w(\mathbf{a})}\text{ for all }i\in[1,\dots,N]
     \label{eqn:moran_update}
 \end{equation}
 
 Where \(f_i(\mathbf{a}) = 1 - \varepsilon + \varepsilon\pi_i(\mathbf{a})\) is
 the fitness of a player \(i\) in state \(\mathbf{a}\) scaled with selection
-intensity \(\varepsilon\in [0,1]\). The value of \(\varepsilon\) is chosen to ensure a
-positive fitness for all players in order that the probability
-\(T_{\mathbf{ab}}\) is always well defined. This parameter controls the
-rationality with which players choose which strategy to adopt in each time step:
-a larger \(\varepsilon\) indicates that a player will choose a higher fitness
-strategy with a greater probability.
+intensity \(\varepsilon\in [0,1]\). The value of \(\varepsilon\) is chosen to
+ensure a positive fitness for all players in order that the probability
+\(T_{\mathbf{ab}}\) is always well defined. It also controls the rationality
+with which players choose which strategy to adopt in each time step: a larger
+\(\varepsilon\) indicates that a player will choose a higher fitness strategy
+with a greater probability.
 
 Since the Moran process only updates one player in each step, when mutation is
 applied the transition matrix is given by:
@@ -479,18 +484,19 @@ individual in the population dying and being removed from the population, while
 another individual would reproduce with a probability proportional to their
 fitness. As a result of this original purpose, the Moran process contains no
 decision step where a player chooses whether or not to accept a considered
-strategy. Instead, at each time step, a player \emph{must} accept another
-player's action, and we remain in the same state when a player accepts the same
-action as they currently play.
+strategy. Instead, at each time step, a player \emph{must} accept an action from
+the current population, and we remain in the same state when a player accepts
+the same action as they currently play.
 
 One implication of this is that in a heterogeneous population, worsening moves
 may be taken with a high probability. This is because an action that provides a
-high payoff for one player in a population may not provide the same return for
-another. In nature, an offspring is unable to choose its parents, and thus
-cannot choose which attributes it is born with, and so the Moran process does
-not model the decision which players have regarding whether or not to play a
-certain strategy. When modelling the adoption of behaviours, these assumptions
-may lead to players making decisions which are harmful for their own payoff.
+high payoff for one player in a population may not do the same for another
+player. In nature, an offspring is unable to choose its parents, and thus cannot
+choose which attributes it is born with, and so the Moran process does not model
+the decision which players have regarding whether or not to play a certain
+strategy, and so these limitations are an accurate part of the model. When
+modelling the adoption of behaviours, however, these assumptions may lead to
+players making decisions which are harmful to their own payoff.
 
 We now show that the Moran process satisfies the conditions of
 Definition~\ref{def:purely_extrinsic}.
@@ -503,13 +509,13 @@ Definition~\ref{def:purely_extrinsic}.
 \end{theorem}
 
 \begin{proof}
-By definition the Moran process satisfies conditions (1) and (3). It remains to
-be shown that \(P_i(\mathbf{a}, c)\) is non-decreasing in
+The Moran process satisfies conditions (1) and (3) by definition. It remains
+only to be shown that \(P_i(\mathbf{a}, c)\) is non-decreasing in
 \(\pi_j(\mathbf{a})\) for \(j \in \mathcal{R}_c\) (strictly increasing for at
 least one such \(j\) if \(c \neq a_i\)) and non-increasing in
-\(\pi_j(\mathbf{a})\) for \(j \notin \mathcal{R}_c\). Recall \(f_i(\mathbf{a}) = 1
-- \varepsilon + \varepsilon \pi_i(\mathbf{a})\) for a given selection intensity
-\(\varepsilon > 0\). Then we have:
+\(\pi_j(\mathbf{a})\) for \(j \notin \mathcal{R}_c\). Recall \(f_i(\mathbf{a}) =
+1 - \varepsilon + \varepsilon \pi_i(\mathbf{a})\) for a given selection
+intensity \(\varepsilon > 0\). Then we have:
 
 \[P_i(\mathbf{a}, c) = \frac{\sum_{j \in \mathcal{R}_c}
 f_j(\mathbf{a})}{\sum_{w=1}^N f_w(\mathbf{a})}\]
@@ -518,12 +524,12 @@ f_j(\mathbf{a})}{\sum_{w=1}^N f_w(\mathbf{a})}\]
 f_x(\mathbf{a})}{\left(\sum_{l=1}^N f_l(\mathbf{a})\right)^2}
 \quad\text{for } j \in \mathcal{R}_c\]
 
-For \(j \in \mathcal{R}_c\), as \(\varepsilon\) is chosen such that
-\(f_j(\mathbf{a}) \gt 0\) for all \(j \in \mathbf{a}\), this derivative is
-strictly positive. For \(j \notin \mathcal{R}_c\), the analogous computation
-yields \(\frac{dP_i(\mathbf{a}, c)}{d\pi_j(\mathbf{a})} = -\frac{\varepsilon \sum_{x
-\in \mathcal{R}_c} f_x(\mathbf{a})}{(\sum_{l=1}^N f_l(\mathbf{a}))^2} \leq 0\),
-so condition (2) holds, and the Moran process is a purely extrinsic population dynamic. 
+As \(\varepsilon\) is chosen such that \(f_j(\mathbf{a}) \gt 0\) for all \(j \in
+\mathbf{a}\), this derivative is strictly positive. For \(j \notin
+\mathcal{R}_c\), the analogous computation yields \(\frac{dP_i(\mathbf{a},
+c)}{d\pi_j(\mathbf{a})} = -\frac{\varepsilon \sum_{x \in \mathcal{R}_c}
+f_x(\mathbf{a})}{(\sum_{l=1}^N f_l(\mathbf{a}))^2} \leq 0\), so condition (2)
+holds, and the Moran process is a purely extrinsic population dynamic. 
 \end{proof}
 
 \subsubsection{Fermi imitation dynamics}
@@ -543,27 +549,28 @@ Where \(\beta\) is the \emph{choice} intensity of the system, representing how
 sensitive our players' choice is to the difference between their current payoff
 and the payoff which they are considering. This method has been commonly used in
 studies of evolutionary games~\cite{LEI20104708,MA2021111353,PhysRevE.58.69},
-and is shown in Figure~\ref{fig:diagrams_of_dynamics}C. The update rule is given
-by:
+and is shown in Figure~\ref{fig:diagrams_of_dynamics}b. The update rules are
+given by:
 
 \begin{equation}
-    P_i(\mathbf{a}, c) = \frac{1}{N-1}\sum_{j:a_j = c}\phi(\pi_{i}(\mathbf{a}) - \pi_{j}(\mathbf{a}))
+    P_i(\mathbf{a}, c) = \begin{cases}
+        \frac{1}{N-1}\sum_{j:a_j = c}\phi(\pi_{i}(\mathbf{a}) - \pi_{j}(\mathbf{a}))&\text{ if }c \neq a_i\\
+        1 - \sum_{c' \neq a_i}P_i(\mathbf{a}, c') & \text{ if }c = a_i
+    \end{cases}\text{ for all }i\in[1,\dots,N]
     \label{eqn:fermi_update}
 \end{equation}
 
-where \(c \neq a_i\), and \(P_i(\mathbf{a}, a_i) = 1 - \sum_{c \neq a_i}
-P_i(\mathbf{a}, c)\). Unlike a Moran Process, we can see that the players are
-not selected with a probability proportional to their fitness. Instead, Fermi
-Imitation Dynamics selects a pair of players and compares their payoffs
-directly, giving players the option not to accept a strategy at a given time
-step. However, similarly to the Moran process, in a heterogeneous population the
-method of adopting a new strategy based entirely on the payoff of another
-individual may lead to worsening moves in which players adopt strategies which
-currently admit a higher fitness, but which will not improve their own fitness.
+Unlike the Moran process, Fermi imitation Dynamics selects a pair of players and
+compares their payoffs directly, giving players the option not to accept a
+strategy at a given time step. However, similarly to the Moran process, in a
+heterogeneous population the method of adopting a new strategy based entirely on
+the payoff of another individual may lead to worsening moves in which players
+adopt strategies which currently admit a higher fitness in the current state,
+but which will not improve their own fitness.
 
 Since Fermi imitation dynamics only updates one individual in each step, we define
 the transition matrix according to the update rule of
-equation~\eqref{eqn:fermi_update} as follows:
+Equation~\eqref{eqn:fermi_update} as follows:
 
 \begin{equation}
     T_{\mathbf{ab}} =
@@ -574,14 +581,6 @@ equation~\eqref{eqn:fermi_update} as follows:
     \end{cases}
 \label{eqn:imitation_prob}
 \end{equation}
-
-Due to the formulation of the logit function \(\phi\), Fermi imitation dynamics
-can become invariant under certain parameters. This occurs in any game in which
-one action type's payoff in any given state can be expressed as another action
-type's payoff up to the addition of some parameter \(\gamma\), which depends
-only on a subset of the game's parameters. In that case, \(\Delta(\pi) =
-\pm\gamma\), and is therefore invariant to any parameters of the game of which
-\(\gamma\) is not a function.
 
 We now show that Fermi imitation dynamics satisfies the definition of a purely
 extrinsic population dynamic.
@@ -595,7 +594,7 @@ extrinsic population dynamic.
 \begin{proof}
 By definition, Fermi imitation dynamics satisfies conditions (1) and (3). It
 remains to show that it satisfies condition (2). Consider the update rule as
-given in equation~\eqref{eqn:fermi_update}. As \(\phi\) is strictly decreasing,
+given in Equation~\eqref{eqn:fermi_update}. As \(\phi\) is strictly decreasing,
 every term in the sum is strictly increasing in \(\pi_j(\mathbf{a})\) for \(j
 \in \mathcal{R}_c\). For \(j \notin \mathcal{R}_c\) with \(j \neq i\),
 \(\pi_j(\mathbf{a})\) does not appear in the formula at all. For \(j = i\) (when
@@ -606,23 +605,23 @@ is a purely extrinsic population dynamic.
 
 \subsubsection{The Wright-Fisher process}
 
-The previous two population dynamics which we have discussed each only update
-one member of the population in a given step. We now explore a population
-dynamic in which each player updates at once. The Wright-Fisher
-process~\cite{Fisher_1923, wright1931evolution} has each player perform an
-independent binomial trial to select their action from the previous generation.
-The probability of selecting an action type is given by the proportion of the
-total fitness of the state given by players with that action. 
+The previous two population dynamics each only update one member of the
+population in a given step. We now explore a population dynamic in which all
+players update simultaneously. The Wright-Fisher process~\cite{Fisher_1923,
+wright1931evolution} has each player perform an independent binomial trial to
+select their action from the previous generation. The probability of selecting
+an action type is given by the proportion of the total fitness of the state
+given by players with that action. This dynamic is shown in
+Figure~\ref{fig:diagrams_of_dynamics}c.
 
-While traditionally defined for two-action populations, it can be simply
-extended to \(k\) actions in our framework. Here, instead of binomial trials,
-all players perform an independent categorical trial to select an action from
-within the population. The probability of choosing a particular action is given
-by fitness-proportional selection from the population, as in
-equation~\eqref{eqn:moran_update}. Hence, the update rule \(P_i(\mathbf{a}, c)\)
-is given by the same function as that of the Moran
-process~\cite{imhof_evolutionary_2006}, and \(\lambda(J) = 1\) if \(J = \{1,
-\dots, N\}\), and \(0\) if not.
+While traditionally defined for two-action populations, it can be extended to
+\(k\) actions in our framework by employing categorical trials rather than
+binomial trials. The probability of choosing a particular action is given by
+fitness-proportional selection from the population, as in
+Equation~\eqref{eqn:moran_update}. Hence, the update rules \(P_i(\mathbf{a},
+c)\) are given by the same function as that of the Moran
+process~\cite{imhof_evolutionary_2006}, and the selection probability takes the
+value \(\lambda(J) = 1\) if \(J = \{1, \dots, N\}\), and \(0\) if not.
 
 The transition matrix of a process in which multiple players change action type
 is no longer defined by Neb\((\textbf{a})\). Instead, the transition matrix with
@@ -635,15 +634,15 @@ mutation is given as follows:
 
 The Wright-Fisher process, like the Moran process, was originally used for the
 purpose of modelling biological evolution. At each step, the population would be
-replaced entirely. As \(N \to \infty\), the proportion of individuals of type
-\(c\) in a generation \(t+1\) can be given as the proportion of the global
-fitness at time \(t\) given by individuals of type \(c\). This admits the same
-issues as the other purely extrinsic dynamics when it comes to modelling a
-heterogeneous population, as players may accept worsening moves with a high
-probability.
+replaced entirely by a new generation of individuals. As \(N \to \infty\), the
+proportion of individuals of type \(c\) in a generation \(t+1\) can be given as
+the proportion of the global fitness at time \(t\) given by individuals of type
+\(c\). This admits the same issues as the previous examples of purely extrinsic
+dynamics when it comes to modelling a heterogeneous population, as players may
+accept worsening moves with a high probability.
 
 \begin{corollary}[The Wright-Fisher process is a purely extrinsic population dynamic]
-    The Wright-Fisher process, as defined in equation~\eqref{eqn:wf_tm}, is a
+    The Wright-Fisher process, as defined in Equation~\eqref{eqn:wf_tm}, is a
     purely extrinsic population dynamic.
 \end{corollary}
 \begin{proof}
@@ -658,22 +657,23 @@ probability.
 \subsection{The cooperation ceiling}\label{sec:ceiling}
 
 We now consider purely extrinsic population dynamics in games with two actions,
-\(C\) and \(D\). Figure~\ref{fig:ceiling_argument} sketches the argument that
-follows: in a social dilemma a defector pointwise dominates a cooperator, a
-relabelling of the two actions fixes a symmetric point at neutral payoffs, and
-together these bound the cooperation probability at one half. We first define a
-further classification for population dynamics:
+\(C\) and \(D\), and show that there is a ceiling on the proportion of \(C\)
+players in certain games. Figure~\ref{fig:ceiling_argument} sketches the
+argument that follows: in a social dilemma, a defector pointwise dominates a
+cooperator. A relabelling of the two actions fixes a symmetric point at neutral
+payoffs, and together these bound the cooperation probability at one half. We
+first define a further classification for population dynamics:
 
 \begin{figure}[!htbp]
     \centering
     \begin{mdframed}
     \includegraphics[width=\linewidth]{ceiling_panels.pdf}
     \end{mdframed}
-    \caption{\textbf{Why purely extrinsic dynamics cannot exceed \(p_C =
-    \frac{1}{2}\).} \textbf{A,} In a social dilemma, every defector has a higher
-    payoff than every cooperator. \textbf{B,} At neutral payoffs the dynamic is
+    \caption{\textbf{Why purely extrinsic dynamics cannot exceed \(\mathbf{p_C =
+    \frac{1}{2}}\).} \textbf{a)} In a social dilemma, every defector has a higher
+    payoff than every cooperator. \textbf{b)} At neutral payoffs the dynamic is
     unchanged by the label swap \(\sigma\) that exchanges \(C\) and \(D\),
-    fixing the symmetric point. \textbf{C,} Stochastic monotonicity then bounds
+    fixing the symmetric point. \textbf{c)} Stochastic monotonicity then bounds
     the stationary cooperation probability at the neutral-drift baseline \(p_C =
     \frac{1}{2}\).}
     \label{fig:ceiling_argument}
@@ -682,13 +682,13 @@ further classification for population dynamics:
 \begin{definition}[Neutrally monotone population dynamic]
     Let \(T\) be the transition matrix for a population dynamic (\(P_i,
     \lambda\)) on a game with two actions, \(\{C, D\}\). Additionally, equip the
-    state space \(S =\{C, D\}^N\) with the componentwise partial ordering with
-    \(D < C\). Let \(T^{\mathrm{nd}}\) denotes the transition matrix of this
+    state space \(S =\{C, D\}^N\) with the componentwise partial ordering \(D <
+    C\). Let \(T^{\mathrm{nd}}\) denote the transition matrix of this
     population dynamic in the same game but where all payoffs are set to a
     common value (we denote by \(v_{\mathbf{a}}\) the common value in state
     \textbf{a}, and (\(P^{\mathrm{nd}}_i, \lambda^{\mathrm{nd}}\)) denotes the
     population dynamic under this system). We say that \(T\) defines a
-    \emph{neutrally monotone} population dynamic if:
+    neutrally monotone population dynamic if:
     
     \begin{enumerate}
     \item \(T_{\mathbf{ab}}^{nd}\) is independent of \(v_{\mathbf{a}}\).
@@ -710,12 +710,12 @@ cooperative profile cannot make the next state any less cooperative, and the
 chosen common value does not impact this neutrality. In a process which is not
 neutrally monotone, there could be a configuration-dependent pull toward a given
 action type at neutral payoffs, which is an inherent bias rather than truly
-neutral behaviour. It can be shown that this definition holds for all previously
-mentioned population dynamics:
+neutral behaviour. We will now show that this definition holds for all
+previously mentioned population dynamics:
 
 \begin{theorem}
-    The Moran process, Fermi imitation dynamics, and Wright-Fisher process are
-    neutrally monotone under action-invariant mutation.
+    The Moran process, Fermi imitation dynamics, and the Wright-Fisher process
+    are all neutrally monotone under action-invariant mutation.
 \end{theorem}
 
 \begin{proof}
@@ -724,7 +724,7 @@ mentioned population dynamics:
     the payoffs of all players, and thus condition (2) holds for all examples.
     It remains to show that conditions (1) and (3) hold for all dynamics.
 
-    We begin with the Moran process. Set \(\pi_i(\mathbf{a}) = v\) for every
+    We begin with the Moran process. Setting \(\pi_i(\mathbf{a}) = v\) for every
     player \(i\) gives \(f_i(\mathbf{a}) = 1 -\varepsilon + \varepsilon v\) for
     every \(i\), whence \(T_{\mathbf{ab}}^{\mathrm{nd}} =
     \frac{|\mathcal{R}|(1-\varepsilon+\varepsilon v)}{N\cdot N
@@ -746,18 +746,19 @@ mentioned population dynamics:
     by \((i, k, m)\), applying the same draw to both. Coordinate \(i\) in the
     successor of \(\mathbf{a}\) is \(a_k\) (or \(a_m\)); coordinate \(i\) in the
     successor of \(\mathbf{a}'\) is \(a'_k\) (or the same \(a_m\)). Since
-    \(\mathbf{a} \leq \mathbf{a}'\) componentwise, \(a_k \leq a'_k\).
-    Every other coordinate \(j\) is left unchanged. Therefore the two successors
+    \(\mathbf{a} \leq \mathbf{a}'\) componentwise, \(a_k \leq a'_k\). Every
+    other coordinate \(j\) is left unchanged. Therefore the two successors
     \(\mathbf{X}\) and \(\mathbf{X}'\) satisfy \(\mathbf{X} \leq \mathbf{X}'\)
-    pointwise on this probability space, so condition (3) holds.
+    pointwise on this probability space, so condition (3) holds for the Moran
+    process.
 
     For Fermi imitation dynamics, if \(\pi_i(\mathbf{a}) = v\) for every player
-    \(i\), then every payoff difference appearing in the Fermi formula is zero, so
-    \(\phi(\pi_I(\mathbf{a}) - \pi_j(\mathbf{a})) = \phi(0) = \frac{1}{2}\) in
-    each summand, and \(T_{\mathbf{ab}}^{\mathrm{nd}} = \frac{|\mathcal{R}|}{2N(N-1)}(1 -
-    \sum_i \mu_{I(\mathbf{a,b}), i}) + \frac{\mu_{I(\mathbf{a,b}),
-    b_{I(\mathbf{a,b})}}}{N}\), independent of \(v\). Therefore, condition (1)
-    holds.
+    \(i\), then every payoff difference appearing in the Fermi formula is zero,
+    so \(\phi(\pi_I(\mathbf{a}) - \pi_j(\mathbf{a})) = \phi(0) = \frac{1}{2}\)
+    in each summand, and \(T_{\mathbf{ab}}^{\mathrm{nd}} =
+    \frac{|\mathcal{R}|}{2N(N-1)}(1 - \sum_i \mu_{I(\mathbf{a,b}), i}) +
+    \frac{\mu_{I(\mathbf{a,b}), b_{I(\mathbf{a,b})}}}{N}\), which is independent
+    of \(v\). Therefore, condition (1) holds.
 
     Under \(T^{\mathrm{nd}}\), the dynamic samples a focal player \(i\)
     uniformly, a role model \(k\) uniformly from the remaining \(N - 1\)
@@ -769,10 +770,13 @@ mentioned population dynamics:
     by \((i, k, \text{Bernoulli}, m)\), applying the same draw to both. On a
     mutation step, both successors set coordinate \(i\) to the same \(m\). On a
     successful imitation step, they set coordinate \(i\) to \(a_k\) and \(a'_k\)
-    respectively, with \(a_k \leq a'_k\). On a no-update step, coordinate \(i\)
-    retains \(a_i \leq a'_i\). Every other coordinate is unchanged, so the two
-    successors \(\mathbf{X}\) and \(\mathbf{X}'\) satisfy \(\mathbf{X} \leq
-    \mathbf{X}'\) pointwise on this probability space, and condition (3) holds.
+    respectively. Since the only outcome which differs between states is the
+    role model \(k\), and \(\mathbf{a} \leq \mathbf{a}'\), we have that \(a_k
+    \leq a'_k\). On a no-update step, coordinate \(i\) retains \(a_i \leq
+    a'_i\). Every other coordinate is unchanged, so the two successors
+    \(\mathbf{X}\) and \(\mathbf{X}'\) satisfy \(\mathbf{X} \leq \mathbf{X}'\)
+    pointwise on this probability space, and condition (3) holds for Fermi
+    imitation dynamics.
 
     Finally, we consider the Wright-Fisher process. Setting \(\pi_i(\mathbf{a})
     = v\) for all \(i\) gives:
@@ -791,9 +795,9 @@ mentioned population dynamics:
 
     The Wright-Fisher no longer uniformly selects a player, but instead all
     players reconsider their action type. Each player has a randomly chosen
-    outcome of their update rule \(P_i\), denoted \(k_i\), given by
-    \(\frac{n_C}{N}\) for type \(C\) (equivalently, \(\frac{N-n_C}{N}\) for type
-    \(D\)). A mutation outcome \(m_i\) is also selected from the
+    outcome of their update rule \(P_i\), denoted \(k_i\), which is type \(C\)
+    with probability \(\frac{n_C}{N}\) (equivalently, \(\frac{N-n_C}{N}\) for
+    type \(D\)). A mutation outcome \(m_i\) is also selected from the
     action-invariant mutation distribution. Each player updates their action
     type independently, adopting action \(a_{k_i}\), or \(a_{m_i}\) if a
     mutation occurs. Couple the chains at \(\mathbf{a} \leq \mathbf{a'}\) on the
@@ -802,19 +806,19 @@ mentioned population dynamics:
     the same \(m_i\), and so for these players their successors satisfy
     \(\mathbf{X}_i \leq \mathbf{X}_i'\). Otherwise, each player draws the same
     uniform index \(k_i\) in both chains, and since \(\mathbf{a} \leq
-    \mathbf{a'}\) componentwise, \(a_{k_i} \leq a'_{k_i}\). Therefore,
-    for all players \(i \in \{1, \dots, N\}\), their successors satisfy
-    \(\mathbf{X}_i \leq \mathbf{X}_i'\) pointwise on this probability space.
-    Thus, the total succession population satisfies \(\mathbf{X} \leq
-    \mathbf{X}'\), and condition (3) holds.
+    \mathbf{a'}\) componentwise, we get that\(a_{k_i} \leq a'_{k_i}\).
+    Therefore, for all players \(i \in \{1, \dots, N\}\), their successors
+    satisfy \(\mathbf{X}_i \leq \mathbf{X}_i'\) pointwise on this probability
+    space, and the total succession population satisfies \(\mathbf{X} \leq
+    \mathbf{X}'\). Thus condition (3) holds for the Wright-Fisher process.
 \end{proof}
 
-We will now show that there is a theoretic limit on the abundance of cooperators
-in any neutrally monotone purely extrinsic population dynamic. Before stating the
-theorem we record a comparison result for Markov chains on partially ordered
-spaces. The result is classical and we claim no novelty; we include a short
-proof for the reader's convenience, since its use in the proof of the theorem
-below may not be familiar to the reader.
+We will now show that there is a theoretic limit on the abundance of a given
+action type in any neutrally monotone and purely extrinsic population dynamic.
+Before stating the theorem we record a comparison result for Markov chains on
+partially ordered spaces. The result is classical and we claim no novelty; we
+include a short proof for the reader's convenience, since its use in the proof
+of the theorem below may not be familiar to the reader.
 
 \begin{lemma}\label{lem:stationary-dominance}
     Let \(P\) and \(Q\) be irreducible, aperiodic transition matrices on a
@@ -862,22 +866,22 @@ B & c & d
 \end{array}
 \label{eq:abcd}
 \end{equation}
-and showed that, for a wide range of evolutionary processes with mutation, the
-condition \(a(N-2) + bN > cN + d(N-2)\) makes strategy \(A\) more abundant than
-\(B\) at any mutation rate. This builds upon the work of~\cite{Kandori,
-Nowak2004Emergence}, generalising results to arbitrary mutation rates and
-selection intensity. The impact of mutation on the abundance of a given strategy
-in such a game is discussed by Fudenberg~et~al~\cite{FUDENBERG2006352}. We now
-show that for neutrally monotone purely extrinsic population dynamics, pointwise
+and showed that the condition \(a(N-2) + bN > cN + d(N-2)\) makes strategy \(A\)
+more abundant than \(B\) at any mutation rate for a wide range of evolutionary
+processes. This builds upon the work of~\cite{Kandori, Nowak2004Emergence},
+generalising results to arbitrary mutation rates and selection intensity. The
+impact of mutation on the abundance of a given strategy in such a game is
+discussed by Fudenberg~et~al~\cite{FUDENBERG2006352}. We now show that pointwise
 domination of defection over cooperation is sufficient for defection to dominate
-cooperation in a heterogeneous population.
+cooperation for \emph{any} neutrally monotone and purely extrinsic population
+dynamic on a heterogeneous population.
 
 \begin{framed}
 \begin{theorem}[Extrinsic Ceiling]
 
-    Let \(T\) be the transition matrix of a neutrally monotone purely extrinsic
-    population dynamic (\(P_i, \lambda\)) on an \(N\)-player game with 2
-    actions, \(C\) and \(D\), such that in any given state \(\mathbf{a}\),
+    Let \(T\) be the transition matrix of a neutrally monotone and purely
+    extrinsic population dynamic (\(P_i, \lambda\)) on an \(N\)-player game with
+    2 actions, \(C\) and \(D\), such that in any given state \(\mathbf{a}\),
     \(\min_{j: a_j = D} \pi_j(\mathbf{a}) > \max_{i: a_i = C}
     \pi_i(\mathbf{a})\) (that is, any defector has greater payoff than any
     cooperator; equivalently, since fitness \(f_i = 1 - \varepsilon +
@@ -891,8 +895,8 @@ cooperation in a heterogeneous population.
 \end{framed}
 \begin{proof}
 
-    Equip \(S = \{C, D\}^N\) with the componentwise partial order, declaring \(D
-    < C\). For a transition matrix \(Y\), write \(Y(\mathbf{a}, \cdot)
+    Equip \(S = \{C, D\}^N\) with a componentwise partial order, declaring \(D <
+    C\). For a transition matrix \(Y\), write \(Y(\mathbf{a}, \cdot)
     \preceq_{st} Y(\mathbf{a}', \cdot)\) to mean that the one-step distribution
     from \(\mathbf{a}\) under \(Y\) is stochastically dominated by the one-step
     distribution from \(\mathbf{a}'\) under \(Y\) in this order. Let
@@ -905,14 +909,15 @@ cooperation in a heterogeneous population.
     \noindent\textit{Step 1: \(T(\mathbf{a}, \cdot) \preceq_{st}
     T^{\mathrm{nd}}(\mathbf{a}, \cdot)\) for every \(\mathbf{a} \in S\).}
 
-    Set \(v(\mathbf{a}) := \min_{j|a_j = D} \pi_j(\mathbf{a})\) (and 0 in the
-    all-\(C\) state). In every mixed state \(\mathbf{a}\), the payoff-dominance
-    hypothesis implies \(\pi_i(\mathbf{a}) < v(\mathbf{a})\) for every \(C\)
-    player \(i\) and \(\pi_j(\mathbf{a}) \geq v(\mathbf{a})\) for every \(D\)
-    player \(j\). For a \(C\)-gaining update \(P_i(\mathbf{a}, C)\), replacing
-    every \(\pi_i(\mathbf{a})\) with \(v(\mathbf{a})\) raises all role-model
-    payoffs and lowers all non-role-model payoffs. For a \(D\)-gaining update
-    the reverse is true. Therefore, by purely-extrinsic condition (2):
+    Set \(v(\mathbf{a}) := \min_{j|a_j = D} \pi_j(\mathbf{a})\) (and
+    \(\max_{j}\pi_j(\mathbf{a})\) in the all-\(C\) state). In every mixed state
+    \(\mathbf{a}\), the payoff-dominance hypothesis implies \(\pi_i(\mathbf{a})
+    < v(\mathbf{a})\) for every \(C\) player \(i\) and \(\pi_j(\mathbf{a}) \geq
+    v(\mathbf{a})\) for every \(D\) player \(j\). For a \(C\)-gaining update
+    \(P_i(\mathbf{a}, C)\), replacing every \(\pi_i(\mathbf{a})\) with
+    \(v(\mathbf{a})\) raises all role-model payoffs and lowers all
+    non-role-model payoffs. For a \(D\)-gaining update the reverse is true.
+    Therefore, by purely-extrinsic condition (2):
     \[
         P_i(\mathbf{a}, C) \leq P_i(\mathbf{a}, C) \big|_{\pi_j(\mathbf{a}) = v(\mathbf{a})\text{ for all } j} \text{ for all }i \in \{1, \dots, N\}
     \]
@@ -931,7 +936,7 @@ cooperation in a heterogeneous population.
     probability as in \(T\), and \(D\) with no greater probability.
 
     Mutation preserves this comparison. By
-    equation~\eqref{eqn:mutation_update_rule}, a selected player \(i\) moves to
+    Equation~\eqref{eqn:mutation_update_rule}, a selected player \(i\) moves to
     \(C\) with probability
     \[
         P^{(\mu)}_i(\mathbf{a}, C) = P_i(\mathbf{a}, C)\left(1 - \sum_{l=1}^k
@@ -950,27 +955,28 @@ cooperation in a heterogeneous population.
     P^{(\mu)}_i(\mathbf{a}, C)\), and in the successor under \(T^{\mathrm{nd}}\)
     if \(U_i < P^{\mathrm{nd}, (\mu)}_i(\mathbf{a}, C)\), and plays \(D\)
     otherwise. Every player \(j \notin J\) keeps \(a_j\) in both chains. By
-    equation~\eqref{eqn:general_transition}, the two successors \(\mathbf{X}\)
+    Equation~\eqref{eqn:general_transition}, the two successors \(\mathbf{X}\)
     and \(\mathbf{X}^{\mathrm{nd}}\) have distributions \(T(\mathbf{a}, \cdot)\)
-    and \(T^{\mathrm{nd}}(\mathbf{a}, \cdot)\) respectively. Since the first
-    threshold is no greater than the second, whenever player \(i\) plays \(C\)
-    under \(T\) it also plays \(C\) under \(T^{\mathrm{nd}}\). Hence
-    \(\mathbf{X} \leq \mathbf{X}^{\mathrm{nd}}\) pointwise, and therefore
-    \(T(\mathbf{a}, \cdot) \preceq_{st} T^{\mathrm{nd}}(\mathbf{a}, \cdot)\).
+    and \(T^{\mathrm{nd}}(\mathbf{a}, \cdot)\) respectively. Since the threshold
+    for a player to play \(C\) in \(T\) is no greater than in
+    \(T^{\mathrm{nd}}\), whenever player \(i\) plays \(C\) under \(T\) it also
+    plays \(C\) under \(T^{\mathrm{nd}}\). Hence \(\mathbf{X} \leq
+    \mathbf{X}^{\mathrm{nd}}\) pointwise, and therefore \(T(\mathbf{a}, \cdot)
+    \preceq_{st} T^{\mathrm{nd}}(\mathbf{a}, \cdot)\).
 
     \medskip
     \noindent\textit{Step 2: \(T^{\mathrm{nd}}\) is invariant under the \(C \leftrightarrow D\) label swap.}
 
-    Let \(\sigma : S \to S\) be the map that swaps every \(C\) and \(D\). By
-    purely-extrinsic condition (3) and neutral-monotonicity condition (1), with
-    common payoff \(v\), the only features of \((\mathbf{a}, \mathbf{b})\) that
-    enter \(T^{\mathrm{nd}}_{\mathbf{ab}}\) are the mutation matrix and the set
+    Let \(\sigma : S \to S\) be the map that swaps every player's action type
+    from \(C\) to \(D\) and vice versa. By purely-extrinsic condition (3) and
+    neutral-monotonicity condition (1), with common payoff \(v\), the only
+    features of \((\mathbf{a}, \mathbf{b})\) that enter
+    \(T^{\mathrm{nd}}_{\mathbf{ab}}\) are the mutation matrix and the set
     \(\mathcal{R}\). Under action-invariant mutation the mutation matrix is
     \(\sigma\)-invariant, and \(|\mathcal{R}|\) is \(\sigma\)-invariant because
     the set of players currently playing \(C\) in \(\mathbf{a}\) has the same
     size as the set of players currently playing \(D\) in
-    \(\sigma(\mathbf{a})\), and vice versa. Hence
-    \(T^{\mathrm{nd}}_{\mathbf{ab}} =
+    \(\sigma(\mathbf{a})\). Hence \(T^{\mathrm{nd}}_{\mathbf{ab}} =
     T^{\mathrm{nd}}_{\sigma(\mathbf{a})\sigma(\mathbf{b})}\) for every
     transition, so the stationary distribution of \(T^{\mathrm{nd}}\) is
     \(\sigma\)-invariant, giving \(p_C^{(T^{\mathrm{nd}})} =
@@ -1000,58 +1006,66 @@ cooperation in a heterogeneous population.
     \]
 \end{proof}
 
+Theorem~\ref{prop:ceiling} has the following interpretation. If, in a game with
+two action types \(C\) and \(D\), a player with action type \(D\) always has a
+greater payoff than any \(C\) player, then \(D\) will be the most abundant
+strategy in the steady state of a purely extrinsic population dynamic. It has
+been noted previously that every ``unbeatable'' strategy is an
+ESS~\cite{hamilton_extraordinary_1967, Nowak2004Emergence}, and this result
+extends this understanding to apply under any neutrally monotone and purely
+extrinsic population dynamic acting upon a well-mixed, heterogeneous population
+under the effect of mutation.
+
+Crucially, Theorem~\ref{prop:ceiling} shows that even if the action \(C\) is
+mutually beneficial (that is, a player will always increase their payoff by a
+switch \(D \to C\)), purely extrinsic population dynamics will still favour
+\(D\) due to its pointwise dominance. It has been shown that certain strategies
+can become evolutionarily stable based on pointwise domination in spite of the
+absolute payoff favouring the opposite strategy~\cite{kurokawa_emergence_2009,
+Nowak2004Emergence}. In some cases, this is because evolutionarily stable
+players may engage in spiteful behaviour in a finite population, obtaining a
+greater payoff relative to coplayers, rather than a greater absolute
+payoff~\cite{schaffer1988evolutionarily}.
+
 A multitude of games satisfy the pointwise-dominance condition of
 Theorem~\ref{prop:ceiling}. Pairwise interaction prisoner's
 dilemmas~\cite{traulsen_pairwise_2007} exhibit this behaviour, alongside certain
-types of \(N-\)player snowdrift games~\cite{souza_evolution_2009}. In the
-remainder of this paper, we consider the public goods game as our example.
-
-Crucially, Theorem~\ref{prop:ceiling} shows that even if the action \(C\) is
-mutually beneficial (that is, a player will increase their payoff by a switch
-\(D \to C\)), purely extrinsic population dynamics will still favour \(D\) due
-to its pointwise dominance. It has been shown previously that certain strategies
-can become evolutionarily stable based on pointwise domination in spite of the
-absolute payoff favouring the opposite strategy (~\cite{kurokawa_emergence_2009,
-Nowak2004Emergence} show this for example). The present result extends the
-understanding of this behaviour to all purely extrinsic population dynamics, to
-heterogeneous populations, and to games under the effect of mutation. The idea
-that an extended number of dynamics could satisfy this interpretation is
-mentioned in~\cite{Nowak2004Emergence}.
-
-An example of this is the public goods game with \(r > N\). This satisfies both
-pointwise dominance and the mutual benefit of \(C\). In such a game, there is no
-temptation to free ride; players will obtain a greater payoff by cooperating
-regardless of the population structure. However, under
-Theorem~\ref{prop:ceiling}, defection will still dominate the population.
-Threshold values of \(r\) in a homogeneous public goods game are considered
-in~\cite{g10010001}, where a subset of the population play a game at each time
-step and players opt out of the game with a certain probability. We consider the
-public goods game as an example in section~\ref{sec:pgg}.
+types of \(N-\)player snowdrift games~\cite{souza_evolution_2009}. In any
+two-player game, an action type which is the best response to any strategy
+also satisfies this condition. We can see an example of a game where a
+cooperation is mutually beneficial in the public goods game with \(r > N\). In
+this game, full cooperation is the Nash equilibrium of the \(N\)-player game,
+and there is no temptation to free ride; players will obtain a greater payoff by
+cooperating than by defecting, regardless of the population structure. However,
+by Theorem~\ref{prop:ceiling}, defection will still dominate the population. We
+consider the public goods game as an example in section~\ref{sec:pgg}.
 
 \section{Intrinsic population dynamics}
 \label{sec:intrinsic_population_dynamics}
 
-We have seen how purely extrinsic population dynamics only compare a player's
-payoffs to the payoff in the current state. We now see a classification of
-population dynamic where players instead compare their own payoff to the payoff
-in the current state. We define a \emph{purely intrinsic population dynamic}.
-Dynamics under this classification have players compare their payoff with some
-internal metric, such as counterfactual payoffs or aspirations. These models
-lend themselves more closely to the concept of ``individual learning'' in human
-behaviour~\cite{RogersCulture} than to traditional biological evolution. 
+We have seen purely extrinsic population dynamics, which only compare a player's
+payoffs to the payoff in the current state. We now define a \emph{purely
+intrinsic population dynamic}. Dynamics under this classification have players
+compare their payoff with some metric other than the payoffs of other players,
+such as their own aspirations or counterfactual payoffs. These models lend
+themselves more closely to the concept of ``individual learning'' in human
+behaviour~\cite{molleman_consistent_2014, RogersCulture} than to traditional
+biological evolution. 
 
 We give the definition of a purely intrinsic population dynamic as follows:
 
 \begin{definition}[Purely intrinsic population dynamic]
-    A population dynamic defined by a transition matrix \(T\) 
-    is said to be \emph{purely intrinsic} if it satisfies the following conditions:
+    A population dynamic \((P_i, \lambda)\) is said to be \emph{purely
+    intrinsic} if, for every player \(i \in {1, \dots, N}\), every state
+    \(\mathbf{a} \in S\) and every action \(c \in \mathcal{A}\), it satisfies
+    the following conditions:
     \begin{enumerate}
         \item \(P_i(\mathbf{a}, c)\) and \(\lambda(J)\) are functions of the
         payoffs of no player other than \(i\). 
         \item \(P_i(\mathbf{a}, c)\) is decreasing in the payoff of the focal
         player \(\pi_i(\mathbf{a})\).
         \item \(P_i(\mathbf{a}, c)\) and \(\lambda(J)\) contain no terms
-        dependent on \(a_i\) or \(c\) for any \(j \in \{1, \dots, N\}\), except
+        dependent on \(a_j\) or \(c\) for any \(j \in \{1, \dots, N\}\), except
         in the payoff function \(\pi_j\) and mutation parameters \(\mu_{ij}\).
     \end{enumerate}
 \end{definition}
@@ -1063,28 +1077,19 @@ rationality of this comparison; players switch less often when they perform well
 with their current strategy. Condition (3) gives the equivalent restrictions as
 condition (3) of a purely extrinsic population dynamic.
 
-Purely intrinsic population dynamics model strategy update through one's
-consideration of their own payoff. These dynamics are linked closely with human
-cognitive decision making, and specifically with \emph{individual
-learning}~\cite{molleman_consistent_2014, RogersCulture}. In purely intrinsic
-models, players are not influenced by the behaviours of other players, but
-instead consider the impact of their own actions in relation to some personal
-characteristic. 
-
-In the following section, we consider two such population
-dynamics. In the first, aspiration dynamics, a player compares their payoffs to
-their individual target payoff. In the second, introspection dynamics, players
-compare their payoffs with their counterfactual payoff which they will obtain
-upon switching their action type.
+In the following section, we consider two such population dynamics. In the
+first, aspiration dynamics, a player compares their payoffs to their individual
+target payoff. In the second, introspection dynamics, players compare their
+payoffs with their counterfactual payoff which they will obtain upon switching
+their action type.
 
 \subsection{Examples of purely intrinsic population dynamics}
 
 \subsubsection{Aspiration dynamics}
 
-Under aspiration dynamics, players choose to change action based on how far away
-their current payoff is from a target payoff, as shown in
-Figure~\ref{fig:diagrams_of_dynamics}B. It
-follows the algorithm:
+Under aspiration dynamics, players change action with a probability proportional
+to the difference between their current payoff and a target payoff, as shown in
+Figure~\ref{fig:diagrams_of_dynamics}d. It follows the algorithm:
 
 \begin{enumerate}
        \item A player \(i\) is chosen uniformly from the population to
@@ -1095,8 +1100,8 @@ follows the algorithm:
 
 Here, the constant \(A_i\) is player \(i\)'s \textit{aspiration}, the payoff
 which they desire to make from a given game. A player will accept a new strategy
-with a higher than random probability if their current payoff is lower than
-their aspired payoff. This dynamic is traditionally paired with two action
+with a probability greater than random chance if their current payoff is lower
+than their aspiration. This dynamic is traditionally paired with two action
 games~\cite{Du2015AspirationDynamics,du2014aspiration,Zhou2021AspirationDynamics},
 though it can be defined for games with 3 or more
 actions~\cite{Aspiration3Types}. Aspiration dynamics has also often been
@@ -1106,13 +1111,14 @@ either as a heterogeneous attribute of the population, or to form new population
 dynamics. In the following formulation, we allow for more than 2 action types,
 however in the given examples we only consider 2-action games.
 
-The update rule of aspiration dynamics is given by:
+Let \(k\) be the number of action types in \(\mathcal{A}\). The update rules of
+aspiration dynamics are given by:
 
 \begin{equation}
     P_i(\mathbf{a}, c) = \begin{cases}
-    \frac{1}{k-1}\phi(\pi_i(\mathbf{a} - A_i)) & \text{ if } c \neq a_i\\
-    0 & \text{ if } c = a_i
-    \end{cases}
+    \frac{1}{k-1}\phi(\pi_i(\mathbf{a}) - A_i) & \text{ if } c \neq a_i\\
+    1 - \phi(\pi_i(\mathbf{a}) - A_i) & \text{ if } c = a_i
+    \end{cases}\text{ for all }i\in[1,\dots,N]
     \label{eqn:asp_update_rule}
 \end{equation}
 
@@ -1122,7 +1128,7 @@ As the focal player is selected uniformly from the population, \(\lambda(J) =
 \begin{equation}
 T_{\mathbf{ab}} =
 \begin{cases}
-\dfrac{1}{N} \, \phi(\pi_{I(\mathbf{a}, \mathbf{b})}(\mathbf{a}) - A_{I(\mathbf{a}, \mathbf{b})})\left(1 - \sum_{j=1}^k \mu_{I(\mathbf{a}, \mathbf{b}), j}\right)+ \frac{\mu_{I(\mathbf{a}, \mathbf{b}), \mathbf{b}_{I(\mathbf{a}, \mathbf{b})}}}{N}
+\dfrac{1}{N(k-1)} \phi(\pi_{I(\mathbf{a}, \mathbf{b})}(\mathbf{a}) - A_{I(\mathbf{a}, \mathbf{b})})\left(1 - \sum_{j=1}^k \mu_{I(\mathbf{a}, \mathbf{b}), j}\right)+ \frac{\mu_{I(\mathbf{a}, \mathbf{b}), \mathbf{b}_{I(\mathbf{a}, \mathbf{b})}}}{N}
     & \text{if } \mathbf{b} \in \mathrm{Neb}(\mathbf{a}),\\[1.2em]
 0
     & \text{if } \mathbf{b} \notin \mathrm{Neb}(\mathbf{a}) \text{ and } \mathbf{a} \neq \mathbf{b},\\[0.8em]
@@ -1133,9 +1139,9 @@ T_{\mathbf{ab}} =
 
 This population dynamic spends a large amount of time in states where most
 players achieve their aspired payoffs. In this case, players will have a lower
-probability of switching strategy, compared to a state where players are
-underperforming in comparison to their target \(A\). We now show that Aspiration
-dynamics is a purely intrinsic population dynamic:
+probability of switching strategy compared to a state where players are
+underperforming. We now show that Aspiration dynamics is a purely intrinsic
+population dynamic:
 
 \begin{theorem}[Aspiration dynamics is a purely intrinsic population dynamic]
     Aspiration dynamics, as defined by
@@ -1145,28 +1151,29 @@ dynamics is a purely intrinsic population dynamic:
 \begin{proof}
     As \(A_i\) is a constant, aspiration dynamics satisfies conditions (1) and
     (3) by definition. It remains to show that \(P_i(\mathbf{a}, c)\) is
-    decreasing in the payoff \(\pi_i(\mathbf{a})\). We have that \(\phi(x)\) is
-    decreasing, and \(\pi_i(\mathbf{a})\) appears only in the value
-    \(\pi_i(\mathbf{a}) - A_i\). Therefore, setting \(x = \pi_i(\mathbf{a}) -
-    A_i\), since \(x\) is increasing in \(\pi_i(\mathbf{a})\), we get that
-    \(\phi\) is decreasing in \(\pi_i(\mathbf{a})\), and therefore so is
+    decreasing in the payoff \(\pi_i(\mathbf{a})\). The value
+    \(\pi_i(\mathbf{a})\) appears only in the value \(\phi(\pi_i(\mathbf{a}) -
+    A_i)\). Setting \(x = \pi_i(\mathbf{a}) - A_i\), since \(x\) is increasing
+    in \(\pi_i(\mathbf{a})\) and \(\phi(x)\) is decreasing, we get that \(\phi\)
+    is decreasing in \(\pi_i(\mathbf{a})\), and therefore so is
     \(P_i(\mathbf{a}, c)\). Thus, condition (2) holds.
 \end{proof}
 
 \subsubsection{Introspection dynamics}
 
 Unlike the previous population dynamics we have seen, introspection
-dynamics~\cite{Couto2022, Couto2023} allows players to consider the payoff they
-could have in other states. Under this population dynamic, players compare their
-current payoff with their counterfactual payoff upon changing action type. The
-process, as shown in Figure~\ref{fig:diagrams_of_dynamics}D, is given by the
+dynamics~\cite{amaral_heterogeneous_2018, Couto2022, Couto2023,
+nepomuceno-fernandez_counterfactual_2019} allows players to consider the payoff
+they could have in other states. Under this population dynamic, players compare
+their current payoff with their counterfactual payoff upon changing action type.
+The process, as shown in Figure~\ref{fig:diagrams_of_dynamics}e, is given by the
 algorithm:
 
 \begin{enumerate}
-    \item A player \(i\) is chosen with probability \(\frac{1}{N}\) to
-    reconsider their strategy
-    \item Player \(i\) randomly chooses another possible strategy, \(l\),
-    from the set of all possible strategies. 
+    \item A player \(i\) is chosen uniformly from the population to reconsider
+    their strategy
+    \item Player \(i\) uniformly selects another possible strategy, \(l\), from
+    the set of all possible strategies to consider. 
     \item The chosen player replaces their strategy with probability \(\phi
     (\Delta \pi_{I(\mathbf{a}, \mathbf{b})})\), where \(\Delta
     \pi_{I(\mathbf{a}, \mathbf{b})} = \pi_{I(\mathbf{a},
@@ -1175,29 +1182,30 @@ algorithm:
     payoff of the new strategy if they played it in the current state.
 \end{enumerate}
 
-Introspection dynamics is well suited to a heterogeneous population, as players
-are able to consider whether a strategy will work for them, rather than for
-another player. As players check the payoff of a strategy in the next state,
-they never favour worsening moves in the one-step case, as the value \(\phi
-(\Delta \pi_{I(\mathbf{a}, \mathbf{b})})\) is greater than \(\frac{1}{2}\) if
-and only if the change in a player's strategy increases their payoff. The update
-rules of the population are given by:
+Players never favour worsening moves in a given transition, as the value
+\(\phi(\Delta \pi_{I(\mathbf{a}, \mathbf{b})})\) is greater than \(\frac{1}{2}\)
+if and only if the change in a player's strategy increases their payoff. This
+makes introspection dynamics an extremely well-suited population dynamic for
+heterogeneous populations, as players can check whether or not adopting a
+strategy will be beneficial to them in the next step. 
+
+The update rules of introspection dynamics are given by:
 
 \begin{equation}
     P_i(\mathbf{a}, c) = \begin{cases}
         \frac{1}{k-1}\cdot \phi(\Delta \pi_{I(\mathbf{a}, \mathbf{b})}) & \text{ if } c \neq a_i\\
-        0 & \text{ if } c = a_I
-    \end{cases}
+        1 - \sum_{c' \neq a_i} P_i(\mathbf{a}, c') & \text{ if } c = a_i
+    \end{cases} \text{ for all }i\in[1,\dots,N]
     \label{eqn:intro_update_rule}
 \end{equation}
 
-Since the focal player is chosen unformly from the population, the transition
+Since the focal player is chosen uniformly from the population, the transition
 matrix with mutation is given as follows:
 
 \begin{equation}
 T_{\mathbf{ab}} =
 \begin{cases}
-\dfrac{1}{N(k - 1)} \, \phi (\Delta (\pi_{I(\mathbf{a}, \mathbf{b})}))\left(1 - \sum_{j=1}^k \mu_{I(\mathbf{a}, \mathbf{b}), j}\right)+ \frac{\mu_{I(\mathbf{a}, \mathbf{b}), \mathbf{b}_{I(\mathbf{a}, \mathbf{b})}}}{N}
+\dfrac{1}{N(k - 1)} \, \phi (\Delta \pi_{I(\mathbf{a}, \mathbf{b})})\left(1 - \sum_{j=1}^k \mu_{I(\mathbf{a}, \mathbf{b}), j}\right)+ \frac{\mu_{I(\mathbf{a}, \mathbf{b}), \mathbf{b}_{I(\mathbf{a}, \mathbf{b})}}}{N}
     & \text{if } \mathbf{b} \in \mathrm{Neb}(\mathbf{a}),\\[1.2em]
 0
     & \text{if } \mathbf{b} \notin \mathrm{Neb}(\mathbf{a}) \text{ and } \mathbf{a} \neq \mathbf{b},\\[0.8em]
@@ -1210,10 +1218,10 @@ Introspection dynamics is aligned with classic static game theory, where a well
 informed and rational actor maximises their own payoff. We can contrast this
 with purely extrinsic population dynamics, which are the traditional method of
 modelling populations in evolutionary games, where actors are not typically
-well-informed and choose their next strategy according to fitnesses in the
-current population, without knowledge of the impact of their transition.
+well-informed and choose their next strategy without knowledge of the impact of
+their transition.
 
-We now show that introspection dynamics is satisfies the definition of a purely
+We now show that introspection dynamics satisfies the definition of a purely
 intrinsic population dynamic.
 
 \begin{theorem}[Introspection dynamics is a purely intrinsic population dynamic]
@@ -1222,10 +1230,12 @@ intrinsic population dynamic.
     intrinsic population dynamic.
 \end{theorem}
 \begin{proof}
-    It is once again clear that introspection dynamics satisfies conditions (1)
-    and (3). For condition (2), consider that \(\phi(x)\) is decreasing. Setting
-    \(x = \pi_{I(\mathbf{a,b})}(\mathbf{a})-
-    \pi_{I(\mathbf{a,b})}(\mathbf{b})\), we have that condition (2) holds.
+    Introspection dynamics satisfies conditions (1) and (3) by definition, since
+    \(\pi_i(\mathbf{b})\) is a payoff function, and therefore permitted under
+    condition (3) to consider the target action type. For condition (2),
+    consider that \(\phi(x)\) is decreasing. Setting \(x =
+    \pi_{I(\mathbf{a,b})}(\mathbf{a})- \pi_{I(\mathbf{a,b})}(\mathbf{b})\), we
+    have that condition (2) holds.
 \end{proof}
 
 \subsection{The intrinsic escape}
@@ -1245,83 +1255,88 @@ Purely intrinsic population dynamics have also been observed to exceed the
 ceiling on \(p_C\) across much of the literature. Introspection dynamics has
 been proven to favour cooperation in the public goods game when the return \(r\)
 is high enough for cooperation to be mutually beneficial~\cite{Couto2023,
-foster_knight_2026}. Some formulations of aspiration dynamics have also been
-shown to exceed the ceiling under the same conditions~\cite{Wang2025}.
-Furthermore, aspiration dynamics has been shown to favour a strategy \(A\) in a
-homogeneous population if cooperation yields a higher payoff than defection
-given any set of coplayers' actions~\cite{du2014aspiration}. This same condition
-allows \(p_C>\frac{1}{2}\) in introspection dynamics~\cite{foster_knight_2026}.
+foster_knight_2026}, while some formulations of aspiration dynamics have been
+found to exceed the ceiling in the prisoner's dilemma~\cite{Wang2025}.
+Furthermore, aspiration dynamics has been shown to favour a strategy \(C\) in a
+homogeneous population if \(\sum_{t=1}^{N-1} \left(\binom{N-1}{t} (\pi_C(t) -
+\pi_D(t))\right) > 0\), where \(\pi_C(t)\) denotes the payoff of a \(C\) player
+in a homogeneous population with \(t\) individuals playing
+\(C\)~\cite{du2014aspiration}. This condition is clearly satisfied in any game
+where cooperation yields a higher payoff than defection given any set of
+coplayers' actions; introspection dynamics also admits \(p_C>\frac{1}{2}\) under
+this condition~\cite{foster_knight_2026}. Examples of such games include a
+number of 2-player social dilemmas, such as the snowdrift game and stag-hunt
+game~\cite{Couto2022}.
 
-The ability for purely intrinsic population dynamics to exceed the ceiling
-suggests that comparison between players can be detrimental to cooperation.
-Defectors in some 2-player social dilemmas such as the snowdrift game and
-stag-hunt game may gain a higher payoff by switching to cooperation, which
-allows introspection dynamics to favour cooperation in certain cases of both
-games~\cite{Couto2022}. Purely extrinsic population dynamics, on the other hand,
-favour defection in these games by Theorem~\ref{prop:ceiling}, since defectors
-do not incur the cost of cooperation and so achieve a higher payoff than
-cooperators in every state.
+This gives us the distinction that when defection pointwise dominates
+cooperation, but a transition \(D \to C\) is beneficial to the focal player, the
+purely intrinsic dynamics considered in this paper favour cooperation, while all
+purely extrinsic population dynamics favour defection by
+Theorem~\ref{prop:ceiling}. This suggests that comparison between players and a
+focus on relative gains can be detrimental to cooperation, whereas individual
+learning and a focus on absolute gains can lead to greater cooperation rates.
 
 \section{Examples}\label{sec:pgg}
+\subsection{The public goods game}
 
 In this section, we will illustrate the results of
 sections~\ref{sec:extrinsic_population_dynamics} and
 ~\ref{sec:intrinsic_population_dynamics} in the context of the public goods
-game~\cite{ARCHETTI20129, hauert2002volunteering, HauertDynamics2004,
+game~\cite{ARCHETTI20129, g10010001, hauert2002volunteering, HauertDynamics2004,
 hauser2019social, calc_of_selfishness}. In this game, players choose whether or
-not to contribute some amount \(\alpha_i > 0\) to the group. The total
-contribution is multiplied by some factor \(r > 0\) and split between all
-players within a group of size \(d\). We consider heterogeneous contributions
-and a homogeneous return, with a payoff function given as follows:
+not to incur a personal cost to contribute \(\alpha_i > 0\) towards a common
+goal. The total contribution is multiplied by the rate of return \(r > 0\) and
+split between all players within a group of size \(d\). We consider
+heterogeneous contributions and a homogeneous return, with a payoff function
+given as follows:
 
 \begin{equation}
-    \pi_i(\mathbf{a}) = \frac{r}{d}\left(\sum_{j:a_j=C} \alpha_j\right) - \alpha_i\delta_{a_i C}
+    \pi_i(\mathbf{a}) = \frac{r}{d}\left(\sum_{j=1}^N \alpha_j\delta_{a_j C}\right) - \alpha_i\delta_{a_i C}
     \label{eq:pgg_payoff}
 \end{equation}
 
 As \(\alpha_i > 0\), we see that pointwise dominance holds for this formulation
-of the public goods game, as in any state, a cooperator has an additional cost
-which defectors do not bear. When \(r<d\), cooperation is purely altruistic,
-incurring a cost to the contributing player in order to benefit the population.
+of the public goods game, as in any state a cooperator has an additional cost
+which defectors do not bear. When \(r<d\), cooperation is purely altruistic.
 However, if \(r>d\), it is beneficial to all players to cooperate. In this case,
 a player profits from their own contribution alongside the rest of the
-population. In both cases, the cooperator still gains exactly \(\alpha_i\) less
-payoff from their own contribution than their co-players.
+population. Despite this, in both cases the cooperator still gains exactly
+\(\alpha_i\) less payoff from their own contribution than their co-players, and
+so pointwise dominance remains.
 
 We consider two formulations of the public goods game. In the first, all players
 in the population participate in the same public goods game (\(d = N\)). Here,
 players ``play the field''~\cite{smith_evolution_1982}, with their strategies
-depending on the composition of the population rather than on smaller group
-interactions. In the second formulation, we consider games where a subset of
-\(d\) players are chosen uniformly from the population to participate in a game
-at a given time~\cite{multiverse}. In this formulation, a player's payoff is
-given by their expected payoff across all possible groups which they could be
+depending on the composition of the population as a whole rather than on smaller
+group interactions. In the second formulation, we consider games where a subset
+of \(d\) players are chosen uniformly from the population to participate in a
+game at a given time~\cite{multiverse}. In this formulation, a player's payoff
+is given by their expected payoff across all possible groups which they could be
 selected to play in.
 
-We perform parameter sweeps on each formulation of this game in order to provide
-a discussion of the impact of update rule, as well as when
-Theorem~\ref{prop:ceiling} applies in each case.
+We perform parameter sweeps of each formulation of this game in order to provide
+a discussion of the impact of the choice of update rule on the emergence of
+cooperation, showing Theorem~\ref{prop:ceiling} empirically.
 
 \subsection{The parameter sweep}
 
-The parameter sweep is done to the highest standards of
+The parameter sweeps are done to the highest standards of
 reproducibility~\cite{wilson2017, stodden2016, turingway2022, Wilson2014,
 sandve2013}. All data has been archived at~\cite{data_archive} and is a further
 contribution of the work. The source code and development process can be seen at
-~\cite{paper_repo}. In order to perform this sweep, the authors have developed
-an installable software library \texttt{ludics} (written in python). The archive
-of \texttt{ludics} is at~\cite{ludics_archive} and the documentation can be
-found
+~\cite{paper_repo}. In order to perform this sweep, we have developed an
+installable software library \texttt{ludics} (written in python). The archive of
+\texttt{ludics} is at~\cite{ludics_archive} and the documentation can be found
 %TODO: Update data/ludics archive links for 2nd revision
 at~\cite{ludics_docs}. The full development of the software can be found
-at~\cite{ludics}. The parameters considered, alongside their meanings in
+at~\cite{ludics}. The parameters considered, alongside their definitions in
 reference to the public goods game, are shown in
 Table~\ref{fig:parameter_sweep_table}.
 
 \begin{table}[htbp!]
     \begin{tabular}{|c|c|c|c|c|}
         \hline
-        Parameter & Meaning &Minimum & Maximum & Number of Values per \(N\)\\
+        Parameter & Definition &Minimum & Maximum & Number of Values per \(N\)\\
         \hline
         \(N\) & Number of players &2 & 8 & N/A\\
         \hline
@@ -1343,24 +1358,22 @@ Table~\ref{fig:parameter_sweep_table}.
     \centering
     \caption{The set of measured parameters and boundary values for the public
     goods game. Some parameters are only applicable to certain processes.
-    \(\alpha_i\) is entirely controlled by the value \(M\), which controls the
-    maximum total contribution. The distribution of wealth remains the same for
-    a given \(N\), however as \(M\) increases, so too does the size of each
-    player's contribution \(\alpha_i\). The value \(A\) is the \emph{aspiration}
-    considered in aspiration dynamics, in
+    Contributions are taken on a linear scale with \(\alpha_i =
+    \frac{2Mi}{N(N+1)}\), so that \(\sum_{i=1}^N \alpha_i = M\), where \(M\)
+    denotes the maximum total contribution. The distribution of wealth remains
+    the same for a given \(N\), however as \(M\) increases, so too does the size
+    of each player's contribution \(\alpha_i\). The value \(A\) is the
+    \emph{aspiration} considered in aspiration dynamics, in
     Section~\ref{sec:intrinsic_population_dynamics}. We consider a homogeneous
     return \(r\). The aspiration \(A\) depends on \(M\), and the selection
-    intensity \(\varepsilon\) on both \(M\) and \(r\) in addition to \(N\) than
-    on \(N\), and as such there are a large number of values per \(N\) for these
-    parameters. For games with \(d < N\), we take a constant value of
-    \(\mu=0.05\).}
+    intensity \(\varepsilon\) on both \(M\) and \(r\) in addition to \(N\), and
+    as such there are a large number of values per \(N\) for these parameters.
+    For games with \(d < N\), we take a constant value of \(\mu=0.05\).}
     \label{fig:parameter_sweep_table}
 \end{table}
 
-Contributions are taken on a linear scale with \(\alpha_i =
-\frac{2Mi}{N(N+1)}\), so that \(\sum_{i=1}^N \alpha_i = M\). Additionally, in
-order to ensure positive fitnesses, the selection intensity is restricted to the
-interval \([0, \varepsilon_{\max}]\), where the upper bound depends on the
+In order to ensure positive fitnesses, the selection intensity is restricted to
+the interval \([0, \varepsilon_{\max}]\), where the upper bound depends on the
 return \(r\) and the largest contribution \(\alpha_{\max} = \max_i \alpha_i\):
 \begin{equation}
     \label{eq:epsilon_bound}
@@ -1400,53 +1413,72 @@ members of the population, and then consider the \(d < N\) case.
     \label{fig:d_eq_N}
 \end{figure}
 
-Figure~\ref{fig:d_eq_N} shows the game between players when \(d = N\). In this
-formulation of the game, all players interact with all other players in a given
-time step. Figure~\ref{fig:d_eq_N}a shows the ceiling in action, with no purely
+Figure~\ref{fig:d_eq_N} presents the results of the parameter sweep when \(d =
+N\). Figure~\ref{fig:d_eq_N}a shows the ceiling in action, with no purely
 extrinsic dynamic able to exceed \(p_C = \frac{1}{2}\). Defection being the
 dominant strategy for \(r<N\) has historically been taken as
 self-evident~\cite{deng_rare_2012}, however we find that this dominance extends
-to parameter combinations where cooperation is mutually beneficial. This shows
-that in spite of full cooperation being the Nash equilibrium and Pareto optimal
-state of the one shot game, players will still prefer to defect when making
-decisions under a purely extrinsic population dynamic. We also see the
-invariance of Fermi imitation dynamics to \(r\), and so the incentive for
-cooperation is not only ineffective, but outright ignored by some purely
-extrinsic population dynamics. Intrinsic population dynamics are able to escape
-this ceiling, with Figure~\ref{fig:d_eq_N}b showing this behaviour occurring at
-the threshold \(r=N\). This effect shows that the purely intrinsic population
-dynamics discussed favour cooperation when it is mutually beneficial, but not
-when it is purely altruistic. 
+to parameter combinations where cooperation is mutually beneficial. In spite of
+full cooperation being the Nash equilibrium and Pareto optimal state of the one
+shot game, players will still prefer to defect when making decisions under a
+purely extrinsic population dynamic by Theorem~\ref{prop:ceiling}. Intrinsic
+population dynamics are shown to be able to escape this ceiling in
+Figure~\ref{fig:d_eq_N}b, with this occurring at the threshold \(r=N\). This
+effect shows that the purely intrinsic population dynamics discussed favour
+cooperation when it is mutually beneficial, but not when it is entirely
+altruistic. 
 
-This difference between the two classifications of population dynamics links to
-the well-studied absorbing case of the public goods game. When \(d=N\),
-defection is the only evolutionary stable strategy, since the requirement for
-cooperation to be favoured is impossible under the pointwise dominance of
-defectors~\cite{kurokawa_emergence_2009, kurokawa_generous_2010}. We have seen
-in section~\ref{sec:extrinsic_population_dynamics} that the propagation of
-defection remains for any purely extrinsic population dynamic under the effects
-of mutation, and Figure~\ref{fig:d_eq_N} has demonstrated this in a
-heterogeneous population. The ability for intrinsic population dynamics to
-exceed the ceiling shows that the comparison between players is a crucial
-component of the results of the absorbing case. If players do not compare
-payoffs, then they are not influenced by the payoff-dominance of defectors in
-any given state.
+We can also understand the inability for cooperation to be favoured when \(r>N\)
+in terms of negative relatedness~\cite{grafen1985geometric}. In a well-mixed
+population of size \(N\), with relatedness measured relative to the whole
+population, a focal player and a randomly chosen other player have relatedness
+\(R = -\frac{1}{N-1}\). A contribution \(\alpha_i\) costs the cooperator \(c =
+\alpha_i - \frac{r\alpha_i}{N}\), and gives a benefit \(b = \frac{r\alpha_i}{N}\)
+to each of the other \(N-1\) players. Hamilton's
+rule~\cite{hamilton_genetical_1964}, \((N-1)bR > c\), then becomes
+\(-\frac{r\alpha_i}{N} > \alpha_i - \frac{r\alpha_i}{N}\), or equivalently
+\(\alpha_i < 0\), which never holds. Cooperation is therefore not favoured for
+any value of \(r\), in agreement with Theorem~\ref{prop:ceiling}: the benefit a
+cooperator gives to others counts against them, since it raises the payoffs of
+the players they are compared with. Removing the ceiling under a purely
+extrinsic population dynamic requires a change to the game itself, such as
+cooperators being willing to incur a cost in order to harm
+defectors~\cite{knowlton_evolutionarily_1979}, which breaks the pointwise
+dominance. Spite has been shown to be an effective way for a strategy to become
+evolutionarily stable~\cite{schaffer1988evolutionarily}, and the ability of
+punishment to promote cooperation in public goods games is well
+studied~\cite{deng_rare_2012}. Under purely intrinsic population dynamics,
+players do not compare their payoff with those of others, and so the payoffs of
+other players play no part. Under introspection dynamics, a player compares
+their payoff with their own counterfactual payoff, and cooperation is favoured
+when \(\frac{r\alpha_i}{N} - \alpha_i > 0\), that is when \(r > N\). Intrinsic
+dynamics therefore do not require spite for cooperation to be propagated.
 
-The difference in the effect of intensity parameters between each dynamic is
-also of interest, and is shown in Figure~\ref{fig:d_eq_N}c. The traditional
-interpretation of intensity parameters is rationality, with a greater intensity
-meaning that a smaller increase in payoff has a greater impact on the process.
+The difference between the two classifications also links to the well-studied
+absorbing case of the public goods game. When \(d=N\), defection is the only
+evolutionarily stable strategy, since the requirement for cooperation to be
+favoured is impossible due to the pointwise dominance of
+defectors~\cite{kurokawa_emergence_2009, kurokawa_generous_2010}.
+Theorem~\ref{prop:ceiling} and Figure~\ref{fig:d_eq_N} show this for
+heterogeneous populations under the effects of mutation. The ability for
+intrinsic population dynamics to exceed the ceiling shows that the comparison
+between players is a crucial component of the results of the absorbing case.
+
+The effect of intensity parameters between each dynamic is also of interest, and
+is shown in Figure~\ref{fig:d_eq_N}c. One traditional interpretation of the
+intensity of a system is rationality, with large intensities meaning that a
+small increase in payoff has a greater impact on the transition probability.
 However, we see that purely extrinsic population dynamics actually decrease the
-frequency of cooperation when the intensity increases, even when \(r>N\). This
-is because players place more emphasis on each unit of payoff \emph{difference}
-in these dynamics, and so a higher intensity weights the payoff dominance of
-defectors even higher, while still remaining unable to see the benefit of a
-transition from \(D\) to \(C\).
+frequency of cooperation when the intensity increases, despite it being mutually
+beneficial. This is because for an increased intensity, players place more
+emphasis on each unit of payoff \emph{difference} in these dynamics. Thus, a
+higher intensity weights the payoff dominance of defectors even higher, while
+still remaining unable to see the benefit of a transition from \(D\) to \(C\).
 
 Pooling the entire parameter sweep makes the contrast between intrinsic and
-extrinsic dynamics explicit. Figure~\ref{fig:ceiling_overview} collects every
-parameter combination with \(\mu > 0\) and \(d=N\). No purely extrinsic
-parameter set anywhere in the sweep exceeds the neutral-drift baseline \(p_C =
+extrinsic dynamics even more explicit. Figure~\ref{fig:ceiling_overview}
+collects every parameter combination with \(d=N\). No purely extrinsic parameter
+set anywhere in the sweep exceeds the neutral-drift baseline \(p_C =
 \frac{1}{2}\), and the largest \(p_C\) attained is pinned at exactly
 \(\frac{1}{2}\) for every \(N\). The intrinsic dynamics, by contrast, place a
 substantial fraction of their mass above the ceiling, and this fraction switches
@@ -1454,10 +1486,10 @@ on precisely at \(r = N\) (Table~\ref{tab:ceiling_crossing}).
 
 \begin{table}[!htbp]
     \centering
+    \input{ceiling_crossing_table.tex}
     \caption{Percentage of parameter sets whose steady state crosses the
     cooperation ceiling, \(p_C > \frac{1}{2}\), by dynamic and return regime,
-    over the full sweep with \(\mu > 0\).}
-    \input{ceiling_crossing_table.tex}
+    over the full sweep with \(\mu > 0\) and \(d=N\).}
     \label{tab:ceiling_crossing}
 \end{table}
 
@@ -1485,31 +1517,31 @@ on precisely at \(r = N\) (Table~\ref{tab:ceiling_crossing}).
 
 The exact steady-state analysis and the parameter sweep so far have used small
 populations, for which the transition matrix can be formed explicitly. Since the
-size of the state space grows as \(2^N\), this is infeasible for large \(N\). To
-confirm that the cooperation ceiling and its breaking are not artefacts of small
-populations, we estimate \(p_C\) for populations as large as \(N = 100\) by
-simulating a realisation of the Markov chain directly with~\cite{ludics} and
-averaging the cooperator fraction over an ergodic run with mutation \(\mu =
-0.05\).
+size of the state space is \(2^N\), this is infeasible for large population
+sizes. To confirm that the cooperation ceiling and its breaking are not
+artefacts of small populations, we estimate \(p_C\) for populations as large as
+\(N = 200\) by simulating realisations of the Markov chain directly
+with~\cite{ludics} and averaging the cooperator fraction over an ergodic run
+with mutation \(\mu = 0.05\).
 
 Figure~\ref{fig:large_n} shows that the conclusions for the public goods game
-with \(d=N\) survive at \(N = 100\). Figure~\ref{fig:large_n}a shows that the
+with \(d=N\) survive at \(N = 200\). Figure~\ref{fig:large_n}a shows that the
 purely extrinsic dynamics remain at or below the neutral-drift baseline \(p_C =
 \frac{1}{2}\) for all returns; introspection dynamics rises clearly through
 \(\frac{1}{2}\) at \(r = N\), while aspiration dynamics stays close to it.
 Figure~\ref{fig:large_n}b shows the cooperation probability at a high return
 (\(r / N = 1.3\)) for each population size: the extrinsic dynamics stay well
-below \(\frac{1}{2}\) across the whole range \(10 \leq N \leq 100\),
+below \(\frac{1}{2}\) across the whole range \(10 \leq N \leq 200\),
 introspection lies clearly above it, and aspiration sits just above
 \(\frac{1}{2}\) with a margin that narrows as \(N\) grows.
-Figure~\ref{fig:large_n}C takes introspection at a different choice intensity
+Figure~\ref{fig:large_n}c takes introspection at a different choice intensity
 \(\beta\) for each of \(N \in \{10, 50, 100, 200\}\): the curves differ in
 steepness, yet every one of them crosses \(\frac{1}{2}\) at exactly \(r = N\),
 so the threshold is robust to both the population size and the choice intensity.
-Figure~\ref{fig:large_n}D validates the simulator against the exact steady state
-for \(2 \leq N \leq 8\): the estimates bracket the exact value for all five % TODO Fix "five" depending on what ends up going in.
-dynamics. The extrinsic ceiling is therefore unbroken at every population size,
-and an intrinsic dynamic continues to exceed it for large \(N\).
+Figure~\ref{fig:large_n}d validates the simulator against the exact steady state
+for \(2 \leq N \leq 8\): the estimates bracket the exact value for four
+dynamics. The Wright-Fisher process is omitted from Figure~\ref{fig:large_n} due
+to the time complexity of simulations for this dynamic.
 
 \begin{figure}[!htbp]
     \centering
@@ -1523,22 +1555,22 @@ and an intrinsic dynamic continues to exceed it for large \(N\).
     selection intensity \(\varepsilon = 0.5\) for the Moran process, choice
     intensity \(\beta = 2\) for Fermi, introspection and aspiration dynamics,
     and aspiration level \(A = 0.7\,M\); bands, error bars and boxes show the
-    variation over independent seeds. (\textbf{a}) shows \(p_C\) against \(r /
-    N\) at \(N = 100\): the extrinsic dynamics (Moran, Fermi) stay at or below
-    \(\frac{1}{2}\); introspection crosses it at \(r = N\), while aspiration
-    only marginally exceeds it. (\textbf{b}) shows \(p_C\) at a high return (\(r
-    / N = 1.3\)), against the population size \(N\): below \(\frac{1}{2}\) for
-    the extrinsic dynamics at every \(N\), clearly above it for introspection,
-    and just above it for aspiration. Each point carries a 95\% error bar over
-    seeds; for Fermi, introspection and aspiration the variation is so small
-    that the bars are smaller than the markers, while the Moran process shows
-    visible sampling noise that shrinks as \(N\) grows. (\textbf{c}) shows
-    introspection \(p_C\) against \(r / N\), each \(N\) at a different choice
-    intensity \(\beta\): the curves differ in shape but all cross
-    \(\frac{1}{2}\) at \(r = N\). (\textbf{d}) validates against the exact
-    steady state for \(2 \leq N \leq 8\) at \(r / N = 1.2\): the boxes show the
-    estimates over seeds and the markers the exact values, for all five
-    dynamics.}
+    variation over independent seeds. The Wright-Fisher process is omitted
+     (\textbf{a}) shows \(p_C\) against \(r / N\) at \(N = 100\): the extrinsic
+    dynamics (Moran, Fermi) stay at or below \(\frac{1}{2}\); introspection
+    crosses it at \(r = N\), while aspiration only marginally exceeds it.
+    (\textbf{b}) shows \(p_C\) at a high return (\(r / N = 1.3\)), against the
+    population size \(N\): below \(\frac{1}{2}\) for the extrinsic dynamics at
+    every \(N\), clearly above it for introspection, and just above it for
+    aspiration. Each point carries a 95\% error bar over seeds; for Fermi,
+    introspection and aspiration the variation is so small that the bars are
+    smaller than the markers, while the Moran process shows visible sampling
+    noise that shrinks as \(N\) grows. (\textbf{c}) shows introspection \(p_C\)
+    against \(r / N\), each \(N\) at a different choice intensity \(\beta\): the
+    curves differ in shape but all cross \(\frac{1}{2}\) at \(r = N\).
+    (\textbf{d}) validates against the exact steady state for \(2 \leq N \leq
+    8\) at \(r / N = 1.2\): the boxes show the estimates over seeds and the
+    markers the exact values, for all four dynamics.}
     \label{fig:large_n}
 \end{figure}
 
@@ -1563,241 +1595,175 @@ The results of our parameter sweep are shown in Figure~\ref{fig:d_lt_N}.
     \includegraphics[width=\linewidth]{d_lt_N.pdf}
     \end{mdframed}
     \caption{Results from the parameter sweep on populations where \(1<d<N\).
-    All figures are taken for a population of size \(N=8\). Figures \textbf{a}
-    and \textbf{b} are taken for \(d=2, \mu=0.05\). (\textbf{a}) shows that the
-    ceiling can be exceeded by extrinsic dynamics when \(r >
-    \frac{d(N-1)}{N-d}\). When the return exceeds this value, cooperators expect
-    to gain a higher payoff than defectors, and thus dominate the population.
-    (\textbf{b}) shows that for intrinsic dynamics, the barrier for cooperation
-    to be favoured remains at \(r>d\). (\textbf{c}) shows that an increase in
-    group size decreases \(p_C\), with a much more stark effect occurring in
-    extrinsic dynamics. (\textbf{d}) explains how the payoff of cooperators is
-    able to exceed that of defectors. Cooperators always benefit from their own
-    contribution, whereas each defector only benefits from it in
-    \(\frac{d-1}{N-1}\) of their groups. Thus when \(r>d\), cooperators gain
-    more from each set of coplayers than defectors do. However, defectors still
-    win the shared groups, and thus \(r>\frac{d(N-1)}{N-d}\) is required for the
-    benefit to cooperation to outweigh that of defection. Taken with parameters
-    \(N=4, d=2, \alpha=1, r=4\).}
+    All figures are taken for a population of size \(N=8\), and panels
+    \textbf{a} and \textbf{b} are taken for \(d=2, \mu=0.05\). (\textbf{a})
+    shows that the ceiling can be exceeded by purely extrinsic dynamics when \(r
+    > \frac{d(N-1)}{N-d}\). When the return exceeds this value, cooperators
+    expect to gain a higher payoff than defectors, and thus dominate the
+    population. (\textbf{b}) shows that for intrinsic dynamics, the barrier for
+    cooperation to be favoured remains at \(r>d\). (\textbf{c}) shows that an
+    increase in group size decreases \(p_C\), with the effect seen much more
+    starkly in purely extrinsic dynamics. (\textbf{d}) explains how the payoff
+    of cooperators is able to exceed that of defectors. Cooperators always
+    benefit from their own contribution, whereas each defector only benefits
+    from it in \(\frac{d-1}{N-1}\) of their groups. Thus when \(r>d\),
+    cooperators gain more from each set of coplayers than defectors do. However,
+    defectors still win the shared groups, and thus \(r>\frac{d(N-1)}{N-d}\) is
+    required for the expected benefit to cooperation to outweigh that of
+    defection. Taken with parameters \(N=4, d=2, \alpha=1, r=4\).}
     \label{fig:d_lt_N}
 \end{figure}
 
 We first notice in Figure~\ref{fig:d_lt_N}a that under this formulation of the
-public goods game, purely extrinsic population dynamics can exceed the ceiling
-on the limit of cooperation, unlike in the \(d=N\) game. This is because, as
-shown in Figure~\ref{fig:d_lt_N}d, pointwise dominance is not guaranteed for
-defectors. A cooperator always benefits from their contribution, whereas each
-defector only benefits from them when chosen to be a part of the cooperator's
-group. Therefore, cooperators achieve a greater payoff when the expected benefit
-of the guarantee of a return from their contribution outweighs the cost of
-contributing. The threshold for when this occurs is given by the inequality
-\(\frac{r}{d}\frac{N-d}{N-1} > 1\), or equivalently when \(r >
-\frac{d(N-1)}{N-d}\). By Theorem~\ref{prop:ceiling}, whichever action pointwise
-dominates the payoff is favoured by any purely extrinsic process. Thus defection
-dominates when \(r\) is below this threshold, and cooperation dominates when it
-is above.
+public goods game, purely extrinsic population dynamics can exceed \(p_C =
+\frac{1}{2}\), unlike in the \(d=N\) game. This is because, as shown in
+Figure~\ref{fig:d_lt_N}d, pointwise dominance is not guaranteed for defectors. A
+cooperator always benefits from their contribution, whereas each defector only
+benefits from it with probability \(\frac{d-1}{N-1}\). Therefore, cooperators
+achieve a greater payoff than defectors when the expected benefit of the
+guarantee of the return from their contribution outweighs the cost of
+contributing (in other words, cooperation is favoured when the benefit it
+provides is too great to risk not obtaining). The threshold for when this occurs
+is given by the inequality \(\frac{r}{d}\frac{N-d}{N-1} > 1\), or equivalently
+when \(r > \frac{d(N-1)}{N-d}\). By Theorem~\ref{prop:ceiling}, whichever action
+pointwise dominates the payoff is favoured by any purely extrinsic process. Thus
+defection dominates when \(r\) is below this threshold, and cooperation
+dominates when it is above. Since this dominance occurs in every state, this
+result is equivalent to purely extrinsic processes favouring the strategy which
+is an \(ESS_N\)~\cite{schaffer1988evolutionarily}.
 
 Figure~\ref{fig:d_lt_N}b shows empirically that the purely intrinsic population
 dynamics considered retain the threshold \(r>d\) for cooperation to be favoured.
 As \(1 < d < N\), we have that \(\frac{d(N-1)}{N-d} > d\), and as such a purely
 extrinsic process will always require a greater value of \(r\) than the given
-intrinsic processes. Furthermore, as \(N \to +\infty\), the extrinsic threshold
-approaches the intrinsic threshold of \(r>d\). This condition is the requirement
-that given a set of coplayers, each player obtains a higher payoff by
-cooperating than by defecting, which is the same condition found in this limit
-case in~\cite{kurokawa_emergence_2009, kurokawa_generous_2010}. From this we can
-see that in a finite population, the intrinsic processes considered can favour
-cooperation where purely extrinsic processes cannot, but in a population of
-infinite size the two categories have the same threshold. At no value of \(r\)
-or \(d\) do extrinsic processes favour cooperation when the considered intrinsic
-processes do not.
+intrinsic processes in a population of finite size. As \(N \to +\infty\), the
+extrinsic threshold approaches the intrinsic threshold of \(r>d\). This
+condition is the requirement that given a set of coplayers, each player obtains
+a higher payoff by cooperating than by defecting, which is the same condition
+found for this limit case in~\cite{kurokawa_emergence_2009,
+kurokawa_generous_2010}. From this we can see that in a finite population, the
+intrinsic processes considered can favour cooperation where purely extrinsic
+processes cannot, but in a population of infinite size the two categories have
+the same threshold. At no values of \(r, N\), or \(d\) do extrinsic processes
+favour cooperation when the intrinsic processes in the sweep do not.
 
 Additionally, we can see from both Figure~\ref{fig:d_lt_N}(c) and the threshold
 itself that an increasing group size favours defection. This is because as
-players play in larger groups, the probability that a given defector is chosen
-to play alongside a chosen cooperator increases. In the smallest group size,
-\(d=2\), there is only one possible group such that a given defector extracts
-the benefit from a given cooperator, whereas when \(d = N-1\), there is only one
-group which is not shared between any pair of players, so the advantage of
-cooperation is diminished. For a finite \(N\), the fact that the value of \(d\)
-shifts the emphasis between shared and unshared groups lines up with the
-traditional result for the absorbing form of the Moran
-process~\cite{kurokawa_emergence_2009, kurokawa_generous_2010}. The effect of
-group size is also much more pronounced in purely extrinsic processes than in
-the purely intrinsic processes which we have shown. This is because the
-comparison between payoffs leads to the importance of whether or not a
-cooperator and defector are chosen to play in the same group, rather than
-whether a cooperator benefits from their own contribution in each group.
+players play in larger groups, the probability that a given defector obtains the
+benefit of the contribution of a given cooperator increases. In the smallest
+group size, \(d=2\), there is only one possible group where a given defector
+extracts the benefit from a given cooperator, and so they only obtain
+cooperation's benefit with a probability \(\frac{n_C}{N-1}\). On the other hand
+when \(d = N-1\), there is only one group which is not shared between any pair
+of players, so the advantage of cooperation is diminished. For a finite \(N\),
+this effect of \(d\) lines up with the traditional result for the absorbing form
+of the Moran process~\cite{kurokawa_emergence_2009, kurokawa_generous_2010}. The
+effect of group size is also much more pronounced in purely extrinsic processes
+than in the purely intrinsic processes which we have shown, as the comparison
+between payoffs leads to the importance of the possible groups, rather than the
+impact of one's own choice in any given group.
 
-\subsubsection{Realisations of the public goods game}
+\section{Conclusion}
 
-While traditional studies of public goods games where \(d<N\) consider the
-expected payoffs of players, we can also simulate realisations of an evolving
-population directly. In this formulation, each time step has the following
-steps:
-
-\begin{enumerate}
-    \item A group of \(d\) players are chosen from a heterogeneous population of
-    size \(N\) to play a public goods game.
-    \item Players from the \(d\) chosen update according to a given population
-    dynamic. Unchosen players retain their actions.
-\end{enumerate}
-
-Since a public goods game is now played at each time step, players are able to
-compare realised payoffs rather than expected payoffs. Thus, when any of the
-\(d\) chosen players update their action type, they do so by considering only
-the realised payoffs of players in the current playing group. Under Fermi
-imitation dynamics, for instance, payoff comparisons are made solely within the
-group, and under the Moran process, fitness is only considered relative to that
-of group members. The values of parameters taken are shown in
-Table~\ref{table:simulated_subgroups} and results are shown in
-Figure~\ref{fig:simulated_subgroups}.
-
-\begin{table}[htbp!]
-    \begin{tabular}{|c|c|c|c|}
-        \hline
-        Parameter &Minimum & Maximum & Number of values\\
-        \hline
-        \(d\) &2 & 7 & 6\\
-        \hline
-        \(r\) & \(\frac{d(N-1)}{N-d}\) & \(\frac{2d(N-1)}{N-d}\) & 5\\
-        \hline
-        \(\varepsilon\) &  0.1 & 0.9 & 5\\
-        \hline
-        \(\beta\) & 0.1 & 0.9 & 5\\
-        \hline
-        \(A\) & 1 & 10 & 5\\
-        \hline
-    \end{tabular}
-    \centering
-    \caption{The set of measured parameters and boundary values for realisations
-    of the public goods game. Population taken of size \(N=8\) across
-    \(10{,}000\) iterations, with \(p_C\) measured across the final \(5{,}000\).
-    Values of \(r\) taken at or above the threshold for cooperation to be
-    favoured, derived in Section~\ref{sec:d_lt_N}. Constant values of
-    \(\mu=0.05\), \(\alpha_i = i\) are taken. Each parameter combination is run
-    across \(5\) seeds, with a total of \(750\) data points per process (3750
-    for aspiration dynamics, which iterates over an extra parameter).}
-    \label{table:simulated_subgroups}
-\end{table}
-
-\begin{figure}[!htbp]% TODO Update with correct simulated values.
-    \begin{mdframed}
-        \centering
-        \includegraphics[width=0.85\textwidth]{simulated_subgroups.pdf}
-    \end{mdframed}
-\caption{Results from realisations of the public goods game with \(d<N\). In
-both figures, \(r>\frac{d(N-1)}{N-d}\), \(N=8, \varepsilon,\beta > 0\).
-(\textbf{a}) shows that purely extrinsic processes once again favour defection
-when the public goods game is realised, whereas (\textbf{b}) shows that purely
-intrinsic processes are able to exceed the ceiling.}
-\label{fig:simulated_subgroups}
-\end{figure}
-
-We see that taking realisations of the public goods game directly reinstates the
-overall dominance of defection in purely extrinsic population dynamics.
-Cooperators which are chosen to play in each time step have lower payoffs than
-those of defectors in the smaller groups, and thus defection is propagated by
-extrinsic processes. Intrinsic population dynamics are once again able to see
-past this, with the ability to exceed \(p_C = \frac{1}{2}\). The proportion of
-realisations where each dynamic favours cooperation is shown in
-Table~\ref{table:subgroup_table}.
-
-\begin{table}[!htbp]
-    \centering
-    \caption{Number of data points and percentage of realisations which exceed
-    \(p_C = \frac{1}{2}\) for each population dynamic in the public goods game.}
-    \input{simulation_table.tex}
-    \label{table:subgroup_table}
-\end{table}
-
-This result depends on the interpretation of expected payoffs as simply being
-the measure of players' payoffs when the choice of the playing group is
-stochastic. In this case, the ability for cooperation to dominate in a purely
-extrinsic process is simply an artefact of the use of expected payoffs, and the
-results of Figure~\ref{fig:simulated_subgroups} show that defection is favoured
-even when \(r\) is high. However, we can also interpret the expected payoffs to
-be the average payoff over a large number of interactions which occur in between
-each update. As the number of interactions grows, players' payoffs converge to
-their expected values. If this interpretation is taken, then we have the results
-of Section~\ref{sec:d_lt_N}. In both interpretations, purely intrinsic dynamics
-are able to favour cooperation when \(r\) is high, but purely extrinsic
-population dynamics only favour cooperation in the second case. This is
-reminiscent of the prisoner's dilemma, where the Nash equilibrium of the
-one-shot game is mutual defection, however cooperation is able to emerge through
-repeated interactions~\cite{axelrod}.
-
-\section{Conclusion} %TODO:update with playing the field
-
-We have introduced and analysed a framework for heterogeneous evolutionary games
-under four distinct population dynamics. We have proposed a novel classification
-for population dynamics and categorised these four dynamics accordingly, as
-shown in Figure~\ref{fig:diagrams_of_dynamics}. We have defined the
-categorisation of a \emph{purely extrinsic population dynamic}, and given
-rigorous formulations of two widely used examples: the Moran process and Fermi
-imitation dynamics.  We have shown a novel result that a large subset of
-dynamics under this classification have a hard ceiling on the probability of
-cooperation \(p_C\) in social dilemmas where a defector \emph{always}
+We have introduced and analysed a framework for heterogeneous evolutionary
+games, and proposed a novel classification for population dynamics under this
+framework, as shown in Figure~\ref{fig:diagrams_of_dynamics}. We have defined a
+\emph{purely extrinsic population dynamic}, and given rigorous formulations of
+three widely used examples: the Moran process, Fermi imitation dynamics, and the
+Wright-Fisher process. We have shown a novel result that a large subset of
+dynamics under this classification admit a hard ceiling on the proportion of the
+population which cooperates in social dilemmas where a defector \emph{always}
 outperforms a cooperator in a given state. In such games, purely extrinsic
-population dynamics are unable to exceed the neutral-drift baseline. This is
-demonstrated by a parameter sweep of a public goods game with heterogeneous
-contributions, in which no parameter combination can exceed a value of \(p_C =
-\frac{1}{2}\). We then give a definition for a \emph{purely intrinsic population
-dynamic}, and give formulations of two common examples. This categorisation of
-population dynamics does not inherently admit the ceiling on the abundance of
-cooperation, and we demonstrate using the same parameter sweep. The fact that
-certain intrinsic dynamics are able to exceed \(p_C = \frac{1}{2}\) confirms the
-work of~\cite{Couto2023, Wang2025}, and serves to illustrate a fundamental
-difference between the classifications with regards to
-Theorem~\ref{prop:ceiling}.
+population dynamics are unable to exceed the neutral-drift baseline. We then
+give the definition of a \emph{purely intrinsic population dynamic}, and give
+formulations of two examples, aspiration dynamics and introspection dynamics.
+This categorisation of population dynamics does not inherently admit the ceiling
+on the abundance of cooperation, and we discuss examples of where the ceiling is
+exceeded.
 
-Our discussion of the public goods game provides insight into how cooperation
-may be facilitated in group efforts. Different methods of promoting cooperation
-have been proposed, from the punishment of defectors~\cite{deng_rare_2012} to
-the ability for players to opt-out of the
-game~\cite{g10010001,hauert2002volunteering}. Our results show that if a public
-good is valuable enough, then cooperation is able to evolve under certain
-intrinsic population dynamics, despite the pointwise dominance of defectors.
-
-Further work may consider populations in which the choice between intrinsic and
-extrinsic update rules is itself a heterogeneous attribute of the players, in
-the spirit of the combination of Moran and Fermi processes in~\cite{LIU2015242}.
-This fits within our framework as \(P_i\) need not be the same function as
-\(P_j\). Indeed, work may also consider not just heterogeneity within types of
-extrinsic or intrinsic dynamics, but also a mixture of the two within a
-population. Figure~\ref{fig:conclusion-fig}(a) illustrates this for a population
-that contains both Moran and introspection players: once the return exceeds the
-threshold \(r = N\) the population can exceed the neutral-drift baseline, though
-the number of intrinsic players required depends on the relative strength of the
-two steps. A stronger extrinsic selection intensity \(\varepsilon\), or a weaker
-choice intensity \(\beta\), demands more intrinsic players before \(p_C\)
-crosses the baseline. For \(r < N\) the same intrinsic players instead suppress
-cooperation. The heterogeneity considered in this paper is also limited to the
-players' contributions, whereas the introspection threshold acts at the level of
-each player's own return. Figure~\ref{fig:conclusion-fig}(b) shows that under a
-heterogeneous return \(r_i\), cooperation crosses the ceiling once enough
-players sit above the \(r = N\) threshold. The interplay between such
-heterogeneous returns, contributions and update rules is a natural direction for
-further study. 
+We have demonstrated these results across two formulations of the public goods
+game. To do this, we have developed an installable software library,
+\texttt{ludics}, and performed a parameter sweep of both formulations. The
+public goods game amongst the whole population demonstrates the ceiling, with
+purely extrinsic populations admitting cooperation rates below the neutral drift
+baseline in all cases, while intrinsic population dynamics propagate cooperation
+when it is mutually beneficial. The second formulation has a subset of the
+population chosen to play a public goods game in each time step. When players in
+this formulation consider their expected payoffs, cooperation can be favoured by
+purely extrinsic population dynamics as cooperators may expect a greater payoff
+than defectors when the return is high. In this case, the ceiling limits
+defection rather than cooperation, although the threshold value of \(r\) for
+cooperation to be favoured in purely extrinsic dynamics is always greater than
+in purely intrinsic dynamics in a finite population. Our discussion of the
+public goods game provides insight into how the population dynamic affects the
+facilitation of cooperation in group efforts. The population dynamic is not,
+however, the only means of promoting cooperation in the public goods game, and
+other methods include the punishment of defectors~\cite{deng_rare_2012} and the
+ability for players to opt out of the
+game~\cite{g10010001,hauert2002volunteering}. The inability for cooperation to
+be favoured in whole-population public goods games under many purely extrinsic
+population dynamics has been observed previously~\cite{kurokawa_emergence_2009,
+kurokawa_generous_2010}; we extend this understanding to consider all neutrally
+monotone purely extrinsic population dynamics under the effect of mutation.
 
 The extension of our classification of population dynamics to describe a larger
-number of dynamics may also be an appropriate direction of further study. While
-we define a classification of processes which define Markov chains, game
-theoretic studies often use update rules which are not formulated in this way,
-including reinforcement learning~\cite{an_cooperation_2025} and agents with
-memories longer than 1 step~\cite{bergin_comparative_2004, PhysRevE.74.056113}.
-Further work may wish to extend our classification to a wider class of
-population dynamics which do not form Markov chains, and discuss under which
-conditions the result of Theorem~\ref{prop:ceiling} holds for games with a long
-memory. ~\cite{bergin_comparative_2004} makes a distinction and classification
-between introspective and imitative learning rules which have a memory of more
-than 1 time step, and as such a classification which marries our work with
-theirs may be of interest in future research. Finally, we only consider the
-ceiling of \(p_C\) in two-action games for purely extrinsic population dynamics.
-It is possible that there is a formulation of a \(k\)-action game such that a
-ceiling is posed on the abundance of a certain action. This may be a focus of
-future work, extending the limitation of purely extrinsic population dynamics to
-a larger set of games.
+number of dynamics may be the most natural direction of further study. While we
+define a classification of processes which define Markov chains, game theoretic
+studies often use update rules which are not formulated in this way, including
+reinforcement learning~\cite{an_cooperation_2025} and agents with memories
+longer than 1 step~\cite{bergin_comparative_2004, PhysRevE.74.056113}. Further
+work may wish to extend our classification to a wider class of population
+dynamics which do not form Markov chains, and discuss under which conditions the
+result of Theorem~\ref{prop:ceiling} holds for games with a long memory.
+In~\cite{bergin_comparative_2004} a distinction and classification between
+introspective and imitative learning rules which have a memory of more than 1
+time step is made, and as such future research may seek to form a classification
+which marries our work with theirs. 
+
+Further research may also aim to derive a theoretical condition under which all
+purely intrinsic population dynamics are able to break the ceiling proposed by
+Theorem~\ref{prop:ceiling}. We have discussed areas of the literature which show
+that the ceiling does not apply to such dynamics, and have shown examples of
+conditions where certain intrinsic rules favour cooperation,  however we do not
+give a general result for all purely intrinsic population dynamics. This result
+may be possible in games where cooperation provides a higher payoff than
+defection for all players given any set of coplayers. For any purely intrinsic
+population dynamic in such a game, a player will transition \(D \to C\) with a
+higher probability than \(C \to D\) given a set of co-players. This condition
+has been shown to propagate cooperation in aspiration
+dynamics~\cite{du2014aspiration} and regret-based learning
+rules~\cite{zhu_evolutionary_2026}, and may hold for all purely intrinsic
+population dynamics. Future work may wish to formalise this result in order to
+further characterise the differences between extrinsic and intrinsic population
+dynamics.
+
+Additionally, we only consider the ceiling of \(p_C\) in two-action games. It is
+possible that there is a formulation of a \(k\)-action game such that a ceiling
+is posed on the abundance of a certain action. This may be a focus of future
+work, extending the limitation of purely extrinsic population dynamics to a
+larger set of games.
+
+Finally, further work may also consider more forms of heterogeneity in the
+population. Population dynamics where the choice between intrinsic and extrinsic
+update rules is itself a heterogeneous attribute of the players, in the spirit
+of~\cite{amaral_heterogeneous_2018}, may be a direction for this. Dynamics such
+as these fit within our framework as \(P_i\) need not be the same function for
+all \(i \in [1,\dots,N]\). Figure~\ref{fig:conclusion-fig}(a) illustrates this
+for a population that contains both Moran and introspection players: once the
+return exceeds the threshold \(r = N\), the population can exceed the
+neutral-drift baseline, though the number of intrinsic players required depends
+on the relative strength of the two steps. A stronger extrinsic selection
+intensity \(\varepsilon\), or a weaker choice intensity \(\beta\) demands more
+intrinsic players before \(p_C\) crosses the ceiling. For \(r < N\) the same
+intrinsic players instead suppress cooperation. 
+
+The heterogeneity considered in this paper is also limited to the players'
+contributions, but the intrinsic threshold acts at the level of each player's
+own return. Figure~\ref{fig:conclusion-fig}(b) shows that for introspection
+dynamics under a heterogeneous return \(r_i\), cooperation crosses the ceiling
+once enough players sit above the \(r = N\) threshold. The interplay between
+such heterogeneous returns, contributions and update rules could be a beneficial
+direction for further study. 
 
 \begin{figure}[!htbp]
     \centering
@@ -1814,13 +1780,13 @@ a larger set of games.
     the baseline, but the number of intrinsic players required grows as the
     extrinsic selection intensity \(\varepsilon\) increases or the choice
     intensity \(\beta\) falls; with \(r < N\) the intrinsic players instead
-    suppress cooperation. \textbf{(b)} Introspection dynamics with a
-    heterogeneous return, against the number of players receiving the high
-    return \(r_{\mathrm{high}}\); cooperation crosses the ceiling once enough
-    players sit above the threshold \(r = N\).}
+    suppress cooperation. For all cases, \(\lambda(J)\) is taken as
+    \(\frac{1}{N}\) when one player changes, and \(0\) otherwise. \textbf{(b)}
+    Introspection dynamics with a heterogeneous return, against the number of
+    players receiving the high return \(r_{\mathrm{high}}\); cooperation crosses
+    the ceiling once enough players sit above the threshold \(r = N\).}
     \label{fig:conclusion-fig}
 \end{figure}
-
 
 \section{Acknowledgements}
 Harry Foster's research was supported by EPSRC grant EP/Z535126/1. We also thank
