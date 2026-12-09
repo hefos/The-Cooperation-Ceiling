@@ -45,8 +45,8 @@
 \begin{scope}[shift=(P1)]
     \draw[draw=black!20, fill=white, rounded corners=3pt]
         (-0.3,-0.3) rectangle (\pw+0.3, \ph+0.3);
-    \node[panellabel] at (0, \ph+0.15) {a};
-    \node[ptitle] at (\pw/2, \ph-0.15) {A heterogeneous population};
+    \node[panellabel] at (0, \ph+0.15) {A};
+    \node[ptitle] at (\pw/2, \ph-0.05) {A heterogeneous population};
 
     \foreach \k/\sty/\lab in {1/cnode/$C$, 2/dnode/$D$, 3/cnode/$C$, 4/dnode/$D$} {
         \pgfmathsetmacro{\x}{0.7 + (\k-1)*1.27}
@@ -64,10 +64,9 @@
 % Panel C: the state space (hypercube, by number of cooperators)
 \begin{scope}[shift=(P3)]
     \draw[draw=black!20, fill=white, rounded corners=3pt]
-        (-0.3,-0.3) rectangle (\pw+0.3, \ph+0.3); \node[panellabel] at (0,
-    \ph+0.15) {c}; 
-    \node[ptitle] at (\pw/2, \ph-0.15) {When only one player transitions,}; 
-    \node[ptitle] at (\pw/2 + 0.15, \ph-0.4) {each state is a vertex of $\{C,D\}^N$};
+        (-0.3,-0.3) rectangle (\pw+0.3, \ph+0.3);
+    \node[panellabel] at (0, \ph+0.15) {C};
+    \node[ptitle] at (\pw/2, \ph-0.05) {Each state is a vertex of $\{C,D\}^N$};
 
     % vertices
     \node[vtx] (v0000) at (0.55,2.4) {};
@@ -113,8 +112,8 @@
 \begin{scope}[shift=(P2)]
     \draw[draw=black!20, fill=white, rounded corners=3pt]
         (-0.3,-0.3) rectangle (\pw+0.3, \ph+0.3);
-    \node[panellabel] at (0, \ph+0.15) {b};
-    \node[ptitle] at (\pw/2, \ph-0.15) {A single transition};
+    \node[panellabel] at (0, \ph+0.15) {B};
+    \node[ptitle] at (\pw/2, \ph-0.05) {A single transition};
 
     % left state a = ABAB
     \draw[rounded corners=2pt, draw=black!25, fill=black!2]
@@ -140,18 +139,18 @@
 
     % directed, asymmetric arrows
     \draw[->, accent, line width=0.8pt] (2.18,2.64) to[out=22,in=158] (3.02,2.64);
-    \node[font=\sffamily\tiny, text=accent] at (2.6,2.95) {$T_{\mathbf{ab}}$};
+    \node[font=\sffamily\tiny, text=accent] at (2.6,2.95) {$P(\mathbf{a}\!\to\!\mathbf{b})$};
     \draw[->, defect, line width=0.8pt] (3.02,2.36) to[out=-158,in=-22] (2.18,2.36);
-    \node[font=\sffamily\tiny, text=defect] at (2.6,2.05) {$T_{\mathbf{ba}}$};
+    \node[font=\sffamily\tiny, text=defect] at (2.6,2.05) {$P(\mathbf{b}\!\to\!\mathbf{a})$};
 
     % self-loops
     \draw[->, black!45, line width=0.6pt]
         (1.02,2.89) to[out=110,in=70,looseness=4.5] (1.52,2.89);
-    \node[font=\sffamily\tiny, text=accent] at (1.25, 3.7) {$T_{\mathbf{aa}}$};
     \draw[->, black!45, line width=0.6pt]
         (3.52,2.89) to[out=110,in=70,looseness=4.5] (4.02,2.89);
-    \node[font=\sffamily\tiny, text=accent] at (3.75, 3.7) {$T_{\mathbf{bb}}$};
 
+    \node[note] at (\pw/2, 1.05)
+        {One coordinate $I(\mathbf{a},\mathbf{b})$ flips};
     \node[note] at (\pw/2, 0.55)
         {Weights asymmetric; self-loops included};
 \end{scope}
@@ -160,8 +159,8 @@
 \begin{scope}[shift=(P4)]
     \draw[draw=black!20, fill=white, rounded corners=3pt]
         (-0.3,-0.3) rectangle (\pw+0.3, \ph+0.3);
-    \node[panellabel] at (0, \ph+0.15) {d};
-    \node[ptitle] at (\pw/2, \ph-0.15) {Mutation makes the chain ergodic};
+    \node[panellabel] at (0, \ph+0.15) {D};
+    \node[ptitle] at (\pw/2, \ph-0.05) {Mutation makes the chain ergodic};
 
     % the two absorbing corners of the state space (cf. panel B)
     \node[dnode] (all2) at (1.0,2.6) {};
