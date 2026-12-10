@@ -192,11 +192,14 @@ population plays simultaneously, showing how purely extrinsic population
 dynamics are unable to favour cooperation even when players benefit from their
 own cooperation, but purely intrinsic dynamics are able to exceed the ceiling.
 We validate this through simulations for a large population in
-Section~\ref{sec:robustness_to_population_size}. Finally,
-Section~\ref{sec:subgroups} shows a formulation of the public goods game where a
-subset of the population is chosen to play at each time step, giving a game
-where the ceiling limits cooperation for certain parameter combinations, and
-limits defection for others. 
+Section~\ref{sec:robustness_to_population_size}. Section~\ref{sec:subgroups}
+shows a formulation of the public goods game where a subset of the population is
+chosen to play at each time step, giving a game where the ceiling limits
+cooperation for certain parameter combinations, and limits defection for others.
+Finally, Section~\ref{sec:sim_subgroups} shows the ceiling reimposed when this
+formulation of the game is realised, and suggests that the interpretation of
+expected payoff is crucial in the ability for purely extrinsic population
+dynamics to favour cooperation in this game.
 
 \section{The general heterogeneous population dynamic model}
 \label{sec:the_general_heterogeneous_population_dynamic_model}
@@ -1663,6 +1666,98 @@ than in the purely intrinsic processes which we have shown, as the comparison
 between payoffs leads to the importance of the possible groups, rather than the
 impact of one's own choice in any given group.
 
+\subsubsection{Realisations of the public goods game}\label{sec:sim_subgroups}
+
+While traditional studies of public goods games where \(d<N\) consider the
+expected payoffs of players, we can also simulate realisations of an evolving
+population directly. In this formulation, each time step has the following
+steps:
+
+\begin{enumerate}
+    \item A group of \(d\) players are chosen from a heterogeneous population of
+    size \(N\) to play a public goods game.
+    \item Players from the \(d\) chosen update according to a given population
+    dynamic. Unchosen players retain their actions.
+\end{enumerate}
+
+Since a public goods game is now played at each time step, players are able to
+compare realised payoffs rather than expected payoffs. Thus, when any of the
+\(d\) chosen players update their action type, they do so by considering only
+the realised payoffs of players in the current playing group. Under Fermi
+imitation dynamics, for instance, payoff comparisons are made solely within the
+group, and under the Moran process, fitness is only considered relative to that
+of group members. The values of parameters taken are shown in
+Table~\ref{table:simulated_subgroups} and results are shown in
+Figure~\ref{fig:simulated_subgroups}.
+
+\begin{table}[htbp!]
+    \begin{tabular}{|c|c|c|c|}
+        \hline
+        Parameter &Minimum & Maximum & Number of values\\
+        \hline
+        \(d\) &2 & 7 & 6\\
+        \hline
+        \(r\) & \(\frac{d(N-1)}{N-d}\) & \(\frac{2d(N-1)}{N-d}\) & 5\\
+        \hline
+        \(\varepsilon\) &  0.1 & 0.9 & 3\\
+        \hline
+        \(\beta\) & 0.1 & 0.9 & 3\\
+        \hline
+        \(A\) & 1 & 10 & 3\\
+        \hline
+    \end{tabular}
+    \centering
+    \caption{The set of measured parameters and boundary values for realisations
+    of the public goods game. Population taken of size \(N=8\) across
+    \(10{,}000\) iterations, with \(p_C\) measured across the final \(5{,}000\).
+    Values of \(r\) taken at or above the threshold for cooperation to be
+    favoured, derived in Section~\ref{sec:d_lt_N}. Constant values of
+    \(\mu=0.05\), \(\alpha_i = i\) are also taken. Each parameter combination is
+    run across \(5\) seeds, with a total of \(450\) realisations per process
+    (1350 for aspiration dynamics, which iterates over \(A\) as an extra
+    parameter).}
+    \label{table:simulated_subgroups}
+\end{table}
+
+\begin{figure}[!htbp]
+    \begin{mdframed}
+        \centering
+        \includegraphics[width=0.85\textwidth]{simulated_subgroups.pdf}
+    \end{mdframed}
+\caption{Results from realisations of the public goods game with \(d<N\). In
+both figures, \(r>\frac{d(N-1)}{N-d}\), \(N=8, \varepsilon,\beta \in \{0.1, 0.5,
+0.9\}\). (\textbf{a}) shows that purely extrinsic processes once again favour
+defection when the public goods game is realised, whereas (\textbf{b}) shows
+that purely intrinsic processes are able to exceed the ceiling. Both figures
+show the mean \(p_C\) across \(5\) realisations of each parameter combination
+\((r,d,\beta,\epsilon,A)\)}
+\label{fig:simulated_subgroups}
+\end{figure}
+
+We see that taking realisations of the public goods game directly reinstates the
+dominance of defection in purely extrinsic population dynamics. Cooperators
+which are chosen to play in each time step have lower payoffs than defectors,
+and thus defection is propagated by extrinsic processes. Intrinsic population
+dynamics are once again able to see past this, with the ability to exceed \(p_C
+= \frac{1}{2}\). 
+
+As we consider values of \(r>\frac{d(N-1)}{N-d}\), the observations of
+Figure~\ref{fig:simulated_subgroups} shows a distinction between the behaviour
+of purely extrinsic population dynamics which depends on the interpretation of
+expected payoffs. If payoffs are simply the expected return from a single public
+goods game between a stochastically chosen playing group, then the ability for
+cooperation to exceed the ceiling in Figure~\ref{fig:d_lt_N}a is simply an
+artefact of the expectation. In this case, Figure~\ref{fig:simulated_subgroups}
+shows that defection is favoured even when \(r\) is high. However, we can also
+interpret the expected payoffs to be the average payoff earned over a large
+number of interactions. As the number of games played between each update grows,
+players' payoffs converge to their expected values. If this interpretation is
+taken, then the results of Section~\ref{sec:d_lt_N} hold. This is reminiscent of
+the prisoner's dilemma, where the Nash equilibrium of the one-shot game is
+mutual defection, however cooperation is able to emerge through repeated
+interactions~\cite{axelrod}. In both interpretations, purely intrinsic dynamics
+are able to favour cooperation when \(r\) is high.
+
 \section{Conclusion}
 
 We have introduced and analysed a framework for heterogeneous evolutionary
@@ -1694,12 +1789,18 @@ purely extrinsic population dynamics as cooperators may expect a greater payoff
 than defectors when the return is high. In this case, the ceiling limits
 defection rather than cooperation, although the threshold value of \(r\) for
 cooperation to be favoured in purely extrinsic dynamics is always greater than
-in purely intrinsic dynamics in a finite population. Our discussion of the
-public goods game provides insight into how the population dynamic affects the
-facilitation of cooperation in group efforts. The population dynamic is not,
-however, the only means of promoting cooperation in the public goods game, and
-other methods include the punishment of defectors~\cite{deng_rare_2012} and the
-ability for players to opt out of the
+in purely intrinsic dynamics in a finite population. When smaller group
+interactions are realised, however, Section~\ref{sec:sim_subgroups} shows
+empirically that the ceiling is reinstated. This suggests that cooperation can
+be favoured if players consider the average payoff across a large number of
+games, but not if the expected payoffs simply represent a measure of players'
+payoffs in a one-shot game amongst a randomly selected subset of the population.
+
+Our discussion of the public goods game provides insight into how the population
+dynamic affects the facilitation of cooperation in group efforts. The population
+dynamic is not, however, the only means of promoting cooperation in the public
+goods game, and other methods include the punishment of
+defectors~\cite{deng_rare_2012} and the ability for players to opt out of the
 game~\cite{g10010001,hauert2002volunteering}. The inability for cooperation to
 be favoured in whole-population public goods games under many purely extrinsic
 population dynamics has been observed previously~\cite{kurokawa_emergence_2009,
