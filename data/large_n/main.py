@@ -40,7 +40,7 @@ store = here / "_stet_store.sqlite"
 exact_store = here / "_stet_exact_store.sqlite"
 threshold_store = here / "_stet_threshold_store.sqlite"
 
-dynamics = ["moran", "fermi", "introspection", "aspiration", "wf"]
+dynamics = ["moran", "fermi", "introspection", "aspiration"]
 returns_over_n = [0.7, 0.9, 1.0, 1.1, 1.2, 1.3, 0.8]
 validation_return_index = returns_over_n.index(1.2)
 large_population_sizes = [10, 30, 50, 75, 100, 200]
@@ -48,8 +48,9 @@ small_population_sizes = [2, 3, 4, 5, 6, 7, 8]
 seeds_main = range(15)
 seeds_validation = range(40)
 iterations = 10000
+
 mutation = 0.05
-selection_intensity = 0.05
+selection_intensity = 0.5
 choice_intensity = 2.0
 aspiration_fraction = 0.7
 
@@ -94,20 +95,12 @@ def dynamic_function_and_kwargs(dynamic, number_of_players):
             "choice_intensity": choice_intensity,
             "aspiration_vector": np.full(number_of_players, aspiration_level),
         }
-    if dynamic == "wf":
-        return contribution_rules.compute_wright_fisher_transition_probability, {
-            "selection_intensity":selection_intensity,
-            "mu":mutation
-        }
     raise ValueError(f"unknown dynamic {dynamic!r}")
 
 
 def simulated_cooperation(dynamic, number_of_players, return_value, seed):
     transition_function, extra = dynamic_function_and_kwargs(dynamic, number_of_players)
-    if dynamic == "wf":
-        mutation_matrix = None
-    else:
-        mutation_matrix = np.full((number_of_players, 2), mutation)
+    mutation_matrix = np.full((number_of_players, 2), mutation)
     _, visit_counts = ludics.simulate_markov_chain(
         initial_state=np.zeros(number_of_players, dtype=int),
         number_of_strategies=2,
@@ -129,10 +122,6 @@ def simulated_cooperation(dynamic, number_of_players, return_value, seed):
 def exact_cooperation(dynamic, number_of_players, return_value):
     transition_function, extra = dynamic_function_and_kwargs(dynamic, number_of_players)
     state_space = ludics.get_state_space(N=number_of_players, k=2)
-    if dynamic == "wf":
-        mutation_matrix = None
-    else:
-        mutation_matrix = np.full((number_of_players, 2), mutation)
     transition_matrix = ludics.generate_transition_matrix(
         state_space=state_space,
         fitness_function=ludics.fitness_functions.public_goods_game_fitness_function,
@@ -140,7 +129,9 @@ def exact_cooperation(dynamic, number_of_players, return_value):
         alpha=contributions(number_of_players),
         r=return_value,
         number_of_strategies=2,
-        individual_to_action_mutation_probability=mutation_matrix,
+        individual_to_action_mutation_probability=np.full(
+            (number_of_players, 2), mutation
+        ),
         **extra,
     )
     steady_state = ludics.compute_steady_state(transition_matrix)
@@ -241,7 +232,6 @@ def main():
                     run_simulation(
                         dynamic=dynamic, N=number_of_players, r_index=r_index, seed=seed
                     )
-                    print(f"dynamic:{dynamic}, N:{number_of_players}, r_index:{r_index}, seed:{seed}")
         for number_of_players in gap_fill_sizes:
             for seed in seeds_main:
                 run_simulation(
@@ -250,7 +240,6 @@ def main():
                     r_index=high_return_index,
                     seed=seed,
                 )
-                print(f"dynamic:{dynamic}, N:{number_of_players}, seed:{seed}")
         for number_of_players in small_population_sizes:
             for seed in seeds_validation:
                 run_simulation(
@@ -259,7 +248,13 @@ def main():
                     r_index=validation_return_index,
                     seed=seed,
                 )
-                print(f"dynamic:{dynamic}, N:{number_of_players}, seed:{seed}")
+            run_exact(
+                dynamic=dynamic, N=number_of_players, r_index=validation_return_index
+            )
+    for number_of_players in threshold_betas:
+        for r_index in range(len(returns_over_n)):
+            for seed in threshold_seeds:
+                run_threshold(N=number_of_players, r_index=r_index, seed=seed)
     print("finished large_n job; rows:", flush=True)
     for path in (simulations_csv, exact_csv, threshold_csv):
         if path.exists():
