@@ -1,6 +1,7 @@
 import pathlib
 
 import matplotlib.pyplot as plt
+import numpy as np
 import pandas as pd
 import seaborn as sns
 
@@ -23,6 +24,7 @@ aspiration_colour = "#009E73"
 introspection_colour = "#E69F00"
 wf_colour = "#C06898"
 baseline_colour = "#555555"
+bins = np.arange(0, 1.05, 0.025)
 
 def mean_across_seeds(df):
     return (
@@ -51,14 +53,12 @@ sns.histplot(
         "aspiration":aspiration_colour
     },
     ax=ax[0],
-    bins=20,
-    stat="density"
+    bins=bins,
+    stat="count"
 )
 
 ax[0].set_title("a) Simulating interactions \nreinstates the ceiling")
 ax[0].set_xlabel(r"mean $p_C$")
-
-intrinsic_df = pd.concat([introspection_df, aspiration_df])
 
 sns.histplot(
     data=intrinsic_df,
@@ -73,8 +73,8 @@ sns.histplot(
         "aspiration":aspiration_colour
     },
     ax=ax[1],
-    bins=20,
-    stat="density"
+    bins=bins,
+    stat="count"
 )
 
 ax[1].set_title("b) Simulated intrinsic processes escape")
