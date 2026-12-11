@@ -82,14 +82,15 @@ result may be found, and propose this as a possible direction of further work.
   example.
 \end{reviewerquote}
 
-We have introduced a new ``examples'' section, and split this section into the
-discussion of the public goods game where \(d=N\) and where \(d<N\) (where \(d\)
-denotes the group size). Both formulations of the game show our main theorem in
-practice, with the former empirically showing the ceiling of cooperation, and
-the latter showing the purely extrinsic population dynamics switching which
-strategy they favour when \(r\) passes above a certain threshold which allows
-cooperation's payoff to exceed that of defection. We note the distinction
-between the two games before showing any empirical results.
+We have introduced a new ``examples'' section (Section 5), and split this
+section into the discussion of the public goods game where \(d=N\) (Section 5.2)
+and where \(d<N\) (Section 5.3). Here, our \(d\) is the reviewer's \(n\),
+denoting the size of the playing group. Both formulations of the game show our
+main theorem in practice, with the former empirically showing the ceiling of
+cooperation, and the latter showing the purely extrinsic population dynamics
+switching which strategy they favour when \(r\) passes above a certain threshold
+which allows cooperation's payoff to exceed that of defection. We note the
+distinction between the two games before showing any empirical results.
 
 \begin{reviewerquote}
   The public-goods game considered in the manuscript assumes N = n, that is, the
@@ -141,18 +142,28 @@ between the two games before showing any empirical results.
 We have included additional discussions of the literature in these areas in the
 text. We mention Nowak et al. (2004) and Kurokawa and Ihara (2009) in our
 discussion of the ceiling theorem, pointing out that they have shown examples of
-games in which pointwise dominance is enough to ensure the evolutionary stability of a
-strategy despite the absolute payoffs favouring transitioning to the opposite
-strategy. In our new examples section, we discuss how our results link to
-previous work. We mention how the effect of group size affects the ability for
-purely extrinsic population dynamics to exceed \(p_C = \frac{1}{2}\), and relate
-this to previous results. We also discuss the inability for cooperation to be
-favoured even when \(r>N\) in terms of negative relatedness, showing that
-cooperators and defectors in the public goods game must be negatively related
-under purely extrinsic population dynamics, but unrelated (\(R=0\)) under purely
-intrinsic population dynamics. We also mention the notion of \(\mathrm{ESS}_N\)
-strategies in these games, showing how many of the strategies which purely
-extrinsic population dynamics favour are \(\mathrm{ESS}_N\)s.
+games in which pointwise dominance is enough to ensure the evolutionary
+stability of a strategy despite the absolute payoffs favouring transitioning to
+the opposite strategy. In our new examples section, we discuss how our results
+link to previous work. We mention how the effect of group size affects the
+ability for purely extrinsic population dynamics to exceed \(p_C =
+\frac{1}{2}\), and relate this to previous results. We also discuss the
+inability for cooperation to be favoured even when \(r>N\) in terms of negative
+relatedness, showing that cooperators and defectors in the public goods game
+must be negatively related under purely extrinsic population dynamics. We also
+mention the notion of \(\mathrm{ESS}_N\) strategies in these games, showing how
+many of the strategies which purely extrinsic population dynamics favour are
+\(\mathrm{ESS}_N\)s.
+
+We also note the following as our genuinely new contributions:
+
+\begin{enumerate}
+  \item The classification of population dynamics as purely extrinsic and purely intrinsic\\
+  \item The result of Theorem 5, which provides a ceiling on the abundance of
+  cooperation under purely extrinsic population dynamics\\
+  \item A parameter sweep across multiple formulations of the public goods game
+  for each population dynamic considered.
+\end{enumerate}
 
 \begin{reviewerquote}
   The manuscript also studies the regime r > N. In this regime, the social
@@ -168,7 +179,7 @@ extrinsic population dynamics favour are \(\mathrm{ESS}_N\)s.
 \end{reviewerquote}
 
 We now state this interpretation throughout, specifically in the explanation of
-Theorem 4 and in Section 5.
+Theorem 5 and in Sections 4.2 and 5.
 
 \begin{reviewerquote}
   The manuscript is organised throughout around the contrast between extrinsic
@@ -192,8 +203,10 @@ Theorem 4 and in Section 5.
 We now focus discussions along these axes. We first discuss purely extrinsic
 population dynamics and propose the main theorem in Section 3. This is followed
 by the introduction and discussion of purely intrinsic population dynamics in
-Section 4. Upon moving to the public goods game in Section 5, we discuss the
-\(d=N\) and \(d<N\) cases separately.
+Section 4. This is the second recommended axis. We then move to discuss the
+public goods game in Section 5. Here we discuss the \(d=N\) case (Section 4.2)
+and \(d<N\) case (Sections 4.3 and 4.4) separately, providing results along the
+first recommended axis.
 
 \begin{reviewerquote}
   Pointwise dominance is not specific to public-goods games. The same property
@@ -201,14 +214,17 @@ Section 4. Upon moving to the public goods game in Section 5, we discuss the
   the resulting benefit within the same group. Certain n-player snowdrift games
   provide an example. Mentioning examples other than the public-goods game would
   help to clarify that the essential feature is the importance of the diagonal
-  payoff comparison rather than the publicgoods setting itself. Relevant studies
-  of n-player snowdrift games include Souza et al. (2009) and Santos et al.
-  (2012). 
+  payoff comparison rather than the public goods setting itself. Relevant
+  studies of n-player snowdrift games include Souza et al. (2009) and Santos et
+  al. (2012). 
 \end{reviewerquote}
 
 We have added references to other examples of games which exhibit pointwise
-dominance. We specifically mention the N-player snowdrift game as recommended,
-alongside the prisoner's dilemma.
+dominance in our discussion of Theorem 5. We specifically mention the N-player
+snowdrift game as recommended, citing Souza et al (2009). We have, however,
+omitted Santos et al. (2012), as that study concerns games on structured
+populations, which falls outside the scope of this work. We would be happy to
+include it if the reviewer feels it would strengthen the manuscript.
 
 \begin{reviewerquote}
   Extrinsic dynamics are close to update rules commonly used in evolutionary
@@ -237,9 +253,11 @@ Sections 3 and 4.
 \end{reviewerquote}
 
 We have added an explicit formulation of the payoff function of the public goods
-game. We specify that this formulation admits pointwise domination in all states
-due to the additional cost faced by cooperators. We also include an explicit
-formula of the expected payoffs of players when \(d<N\).
+game (Equation 14). We specify that this formulation admits pointwise domination
+in all states due to the additional cost faced by cooperators. We also include
+an explicit formula of the expected payoffs of players when \(d<N\) (Equation
+16), and discuss the threshold at which cooperators have a higher expected
+payoff under this formulation of the game..
 
 \begin{reviewerquote}
     Prior works on aspiration/introspection dynamics (e.g., Ref. [8]) have
@@ -251,8 +269,8 @@ formula of the expected payoffs of players when \(d<N\).
     intrinsic dynamics perform better.
 \end{reviewerquote}
 
-We have reworded sections of the introduction and conclusion to emphasise the
-general classification and the upper bound result. We also include a new section
+We have reworded the introduction and conclusion to emphasise the general
+classification and the upper bound result. We also include a new section
 (Section 4.2) which discusses areas of the literature in which intrinsic
 population dynamics are able to exceed \(p_C = \frac{1}{2}\).
 
@@ -266,14 +284,15 @@ population dynamics are able to exceed \(p_C = \frac{1}{2}\).
 \end{reviewerquote}
 
 We thank the reviewer for pointing out aspects of the literature which can
-contribute to a clearer discussion of our contributions. We have added a
-discussion of learning rules with longer memory in the conclusion, alongside two
-other papers which discuss similar topics, stating that further research may
-wish to extend our categorisation to a broader class of learning rules. We also
-mention regret-based learning as an intrinsic update rule which conforms to our
-framework but was not discussed in this paper. Finally, we have added a
-discussion of the literature around intrinsic population dynamics being able to
-exceed the ceiling in a new Section 4.2.
+contribute to a clearer discussion of our contributions. We mention regret-based
+learning (Zhu et al (2026)) as an intrinsic update rule which conforms to our
+framework but was not discussed in this paper. We have also added a discussion
+of the literature around intrinsic population dynamics being able to exceed the
+ceiling in a new Section 4.2, which includes Wang et al. (2025). Finally, we
+have added a discussion of learning rules with longer memory in the conclusion,
+alongside two other papers which discuss similar topics (Bergin and Bernhardt
+(2004), and Wang et al (2006)). We state that further research may wish to
+extend our categorisation to a broader class of learning rules.
 
 
 \section*{Additional Edits}
