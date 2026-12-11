@@ -1681,11 +1681,11 @@ this formulation, the population evolves as follows:
 \end{enumerate}
 
 In this formulation, players are able to consider realised payoffs rather than
-expected payoffs, and as such when any of the \(d\) chosen players update their
-action type, they do so though the payoffs of players in the current playing
-group. Under Fermi imitation dynamics, for instance, payoff comparisons are made
-solely between group members, and under introspection dynamics, counterfactual
-payoffs are the payoffs a player could have obtained within the current group.
+expected payoffs. Under Fermi imitation dynamics, for instance, payoff comparisons are made
+solely between members of the group sampled to play, and under introspection dynamics, counterfactual
+payoffs are the payoffs a player could have obtained within the sampled group.
+Players that were not sampled to be part of the group retain their actions, as
+they did not realise a payoff.
 The values of parameters taken are shown in
 Table~\ref{table:simulated_subgroups}, and results are shown in
 Figure~\ref{fig:simulated_subgroups}.
@@ -1734,7 +1734,7 @@ shows that purely intrinsic processes are able to exceed the ceiling.}
 
 We see that taking realisations of the public goods game reinstates the
 dominance of defection in purely extrinsic population dynamics, as cooperators
-within the playing group have lower payoffs than defectors. Intrinsic population
+within the playing groups have lower payoffs than defectors. Intrinsic population
 dynamics are once again able to see past this, with the ability to exceed \(p_C
 = \frac{1}{2}\).
 
@@ -1743,15 +1743,13 @@ Figure~\ref{fig:simulated_subgroups} shows that purely extrinsic population
 dynamics behave differently in a public goods game depending on the
 interpretation of the expected payoffs. If expected payoffs are taken as the
 average payoff earned over a large number of interactions, then the results of
-Section~\ref{sec:d_lt_N} hold. However, if expected payoffs are simply the
+Section~\ref{sec:d_lt_N} hold. However, if expected payoffs are the
 expected return from a one-shot public goods game between a stochastically
 chosen playing group, then the ability for cooperation to exceed the ceiling in
-Figure~\ref{fig:d_lt_N}a is simply an artefact of the expectation. In this case,
+Figure~\ref{fig:d_lt_N}a is an artefact of the expectation. In this case,
 Figure~\ref{fig:simulated_subgroups} shows that defection is favoured by purely
-extrinsic population dynamics even when \(r\) is high. This is reminiscent of
-the prisoner's dilemma, where the Nash equilibrium of the one-shot game is
-mutual defection, however cooperation is able to emerge through repeated
-interactions~\cite{axelrod}. Under both interpretations, purely intrinsic
+extrinsic population dynamics even when \(r\) is high. 
+Under both interpretations, purely intrinsic
 dynamics are able to exceed the ceiling if cooperation is beneficial to any
 focal player.
 
@@ -1792,6 +1790,7 @@ interactions are realised, the ceiling is reinstated. This suggests that
 cooperation can be favoured if players consider the average payoff across a
 large number of games, but not if the expected payoffs simply represent a
 measure of players' payoffs in a one-shot game amongst a randomly selected
+% TODO Can we remove one-shot?
 subset of the population. In the former case, repeated interactions among
 different groups allow cooperators to obtain a greater total payoff than
 defectors, however in the latter case defectors dominate the single realised
