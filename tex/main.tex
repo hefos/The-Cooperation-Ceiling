@@ -153,25 +153,25 @@ distinction is given in the economics literature~\cite{bergin_comparative_2004},
 though the models discussed take a different form to the Markov-chain models
 considered in much of modern evolutionary game theory.
 
-We make the following contributions. First, building upon an established general
-framework for evolutionary dynamics in a fully heterogeneous, well-mixed
-population, we establish and formalise a novel classification of population
-dynamics into two categories: ``purely extrinsic'' and ``purely intrinsic''. We
-show that the former classification encompasses multiple well-studied population
-dynamics in the Moran process~\cite{knight2018evolution,Moran_1958}, Fermi
-imitation dynamics~\cite{PhysRevE.58.69}, and the Wright-Fisher
-process~\cite{Fisher_1923, wright1931evolution}, whereas the latter includes
-many modern update rules, such as aspiration dynamics~\cite{du2014aspiration},
-and introspection dynamics~\cite{amaral_heterogeneous_2018, Couto2022,
-Couto2023, nepomuceno-fernandez_counterfactual_2019}. Our second contribution is
-a theorem showing that reasonably defined purely extrinsic dynamics, including
-the afforementioned examples, admit a ceiling on the abundance of cooperation in
-games where defectors outperform cooperators in each state, even if cooperation
-is mutually beneficial in all states. Finally, we contribute a large parameter
-sweep for each of these population dynamics in multiple formulations of the
-public goods game. These demonstrate the ceiling on cooperation in purely
-extrinsic population dynamics empirically, and give an example where purely
-intrinsic dynamics are able to exceed the ceiling.
+We make the following contributions. First, giving a general framework for
+evolutionary dynamics in a fully heterogeneous, well-mixed population, we
+establish and formalise a novel classification of population dynamics into two
+categories: ``purely extrinsic'' and ``purely intrinsic''. We show that the
+former encompasses multiple well-studied population dynamics in the Moran
+process~\cite{knight2018evolution,Moran_1958}, Fermi imitation
+dynamics~\cite{PhysRevE.58.69}, and the Wright-Fisher process~\cite{Fisher_1923,
+wright1931evolution}, whereas the latter includes many modern update rules, such
+as aspiration dynamics~\cite{du2014aspiration}, and introspection
+dynamics~\cite{amaral_heterogeneous_2018, Couto2022, Couto2023,
+nepomuceno-fernandez_counterfactual_2019}. Our second contribution is
+Theorem~\ref{prop:ceiling}, which shows that reasonably defined purely extrinsic
+dynamics, including the afforementioned examples, admit a ceiling on the
+abundance of cooperation in games where defectors outperform cooperators in each
+state, even if cooperation is mutually beneficial in all states. We illustrate
+this with a large parameter sweep for each of these population dynamics in
+multiple formulations of the public goods game. These confirm the ceiling on
+cooperation in purely extrinsic population dynamics empirically, and give an
+example where purely intrinsic dynamics are able to exceed the ceiling.
 
 The remainder of the paper is organised as follows.
 Section~\ref{sec:the_general_heterogeneous_population_dynamic_model} introduces
@@ -191,14 +191,14 @@ population plays simultaneously, showing how purely extrinsic population
 dynamics are unable to favour cooperation even when players benefit from their
 own cooperation, but purely intrinsic dynamics are able to exceed the ceiling.
 We validate this through simulations for a large population in
-Section~\ref{sec:robustness_to_population_size}. Section~\ref{sec:subgroups}
-considers the partial-participation public goods game, where a subset of the
-population plays at each time step. This gives a game where the ceiling limits
-cooperation for certain parameter combinations, and limits defection for others.
-Finally, Section~\ref{sec:sim_subgroups} shows the ceiling reimposed when this
-formulation of the game is realised, and suggests that the interpretation of
-expected payoff is crucial in the ability for purely extrinsic population
-dynamics to favour cooperation in this game.
+Section~\ref{sec:robustness_to_population_size}. Sections~\ref{sec:d_lt_N} 
+and~\ref{sec:sim_subgroups} consider the partial-participation public goods game,
+where a subset of the population plays at each time step. This gives a game
+where the ceiling limits cooperation for certain parameter combinations, and
+limits defection for others. Finally, Section~\ref{sec:sim_subgroups} shows the
+ceiling reimposed when this formulation of the game is realised, and suggests
+that the interpretation of expected payoff is crucial in the ability for purely
+extrinsic population dynamics to favour cooperation in this game.
 
 \section{The general heterogeneous population dynamic model}
 \label{sec:the_general_heterogeneous_population_dynamic_model}
@@ -232,12 +232,13 @@ transition matrix is given as follows:
 where \(\delta_{a_wb_w}\) is the Kronecker delta, so that unselected players
 remain unchanged. The update rules \(P_i: i \in [1, \dots, N]\), together with
 \(\lambda\), are called a \emph{population dynamic}, denoted \((P_i, \lambda)\)
-(note that the \(P_i\)s may differ depending on \(i\)). We shall discuss five
-population dynamics in this paper, and classify them as shown in
-Figure~\ref{fig:diagrams_of_dynamics}. Purely extrinsic population dynamics
-(defined in Section~\ref{sec:extrinsic_population_dynamics}) consider the
-success of a strategy in the current population when updating a player's action
-type, whereas purely intrinsic population dynamics (defined in
+(note that the \(P_i\)s may differ depending on \(i\)). 
+
+We shall discuss five population dynamics in this paper, and classify them as
+shown in Figure~\ref{fig:diagrams_of_dynamics}. Purely extrinsic population
+dynamics (defined in Section~\ref{sec:extrinsic_population_dynamics}) consider
+the success of a strategy in the current population when updating a player's
+action type, whereas purely intrinsic population dynamics (defined in
 Section~\ref{sec:intrinsic_population_dynamics}) model a player who compares
 their current payoff to some value which does not depend on the payoffs of an
 action type in the current population.
@@ -284,7 +285,7 @@ update their action type is given as follows:
 \end{equation}
 
 The transition matrix \(T^{(\mu)}\) of a population dynamic with mutation is
-given by Equation~\eqref{eqn:general_transition} with \(P_i\) replaced by
+given by~\eqref{eqn:general_transition} with \(P_i\) replaced by
 \(P^{(\mu)}_i\). Note that if \(\sum_{j=1}^k \mu_{ij} = 1\), mutation fully
 determines the behaviour of individual \(i\). All processes in this paper are
 considered under the effect of action-invariant mutation, where \(\mu_{iw} =
@@ -296,17 +297,19 @@ purely extrinsic population dynamics discussed in this paper when they are under
 the effects of mutation, and so we report all figures for \(\mu > 0\).
 
 This is a general framework that allows for any number of individuals to
-transition in a given time step. However, many widely studied population
-dynamics only update the action type of a single player at a time. In this case,
-our framework corresponds to that of~\cite{Couto2023}, and \(T_{\mathbf{ab}}\)
-is only nonzero if \(\mathbf{a}\) and \(\mathbf{b}\) differ in exactly one
-position. If this holds, we say that \(\mathbf{b} \in \text{Neb}(\mathbf{a})\)
-and denote the index in which they differ by \(I(\mathbf{a}, \mathbf{b})\). The
-examples of such dynamics in this paper select a focal player uniformly, giving
+transition in a given time step (e.g. the Wright-Fisher
+process~\cite{Fisher_1923, wright1931evolution}). However, many widely studied
+population dynamics only update the action type of a single player at a time
+(e.g. the Moran process~\cite{Moran_1958}). In this case, our framework
+corresponds to that of~\cite{Couto2023}, and \(T_{\mathbf{ab}}\) is only nonzero
+if \(\mathbf{a}\) and \(\mathbf{b}\) differ in exactly one position. If this
+holds, we say that \(\mathbf{b} \in \text{Neb}(\mathbf{a})\) and denote the
+index in which they differ by \(I(\mathbf{a}, \mathbf{b})\). The examples of
+such dynamics in this paper select a focal player uniformly, giving
 \(\lambda(\{I(\mathbf{a}, \mathbf{b})\}) = \frac{1}{N}\) for all states
 \(\mathbf{b} \in \text{Neb}(\mathbf{a})\), and \(\lambda(J) = 0\) otherwise.
-When we consider these dynamics under the effects of mutation,
-Equation~\eqref{eqn:general_transition} reduces to the following:
+When we consider these dynamics under the effects of
+mutation,~\eqref{eqn:general_transition} reduces to the following:
 
 \begin{equation}
     T^{(\mu)}_{\mathbf{ab}} =
@@ -321,8 +324,8 @@ Equation~\eqref{eqn:general_transition} reduces to the following:
     \label{eqn:mutation_transition}
 \end{equation}
 
-The structure of the Markov chain under population dynamics defined according to
-Equation~\ref{eqn:mutation_transition} is shown in Figure~\ref{fig:4-cube}.
+The structure of the Markov chain under population dynamics defined according
+to~\eqref{eqn:mutation_transition} is shown in Figure~\ref{fig:4-cube}.
 
 \begin{figure}[!htbp]
     \begin{mdframed}
@@ -1382,7 +1385,7 @@ first consider a public goods game amongst all members of the population, and
 then consider the \(d < N\) case.
 
 \subsection{Numerical results}\label{sec:results}
-\subsubsection{Whole-population public goods games}\label{sec:whole_pop_pgg}
+\subsubsection{Full-participation public goods games}\label{sec:whole_pop_pgg}%TODO: check references to these sections
 
 \begin{figure}[!htbp]
     \begin{mdframed}
@@ -1569,8 +1572,7 @@ to the time complexity of simulations for this dynamic.
     \label{fig:large_n}
 \end{figure}
 
-\subsection{The effect of group size}\label{sec:subgroups}
-\subsubsection{Group interactions}\label{sec:d_lt_N}
+\subsubsection{Partial-participation public goods games}\label{sec:d_lt_N}
 
 We now consider the second formulation of the public goods game, where \(d <
 N\). In this formulation of the game, players consider their expected payoff
@@ -1658,7 +1660,7 @@ than in the purely intrinsic processes which we have shown, as the comparison
 between payoffs leads to the importance of the possible groups, rather than the
 impact of one's own choice in any given group.
 
-\subsubsection{Realisations of the public goods game}\label{sec:sim_subgroups}
+\subsubsection{Realisations of the partial-participation public goods game}\label{sec:sim_subgroups}
 
 While traditional studies of public goods games with \(d<N\) consider players'
 expected payoffs, we can also simulate realisations of the game directly. In
@@ -1754,47 +1756,28 @@ Wright-Fisher process. We have shown a novel result that a large subset of
 dynamics under this classification admit a hard ceiling on the proportion of the
 population which cooperates in social dilemmas where a defector \emph{always}
 outperforms a cooperator in a given state. In such games, purely extrinsic
-population dynamics are unable to exceed the neutral-drift baseline. We then
-give the definition of a \emph{purely intrinsic population dynamic}, and give
-formulations of two examples, aspiration dynamics and introspection dynamics.
-This categorisation of population dynamics does not inherently admit the ceiling
-on the abundance of cooperation, and we discuss examples of where the ceiling is
-exceeded.
+population dynamics are unable to exceed the neutral drift baseline of \(p_C =
+\frac{1}{2}\). We then give the definition of a \emph{purely intrinsic
+population dynamic}, and give formulations of two examples, aspiration dynamics
+and introspection dynamics. This categorisation of population dynamics does not
+inherently admit the ceiling on the abundance of cooperation, and we discuss
+examples of where the ceiling is exceeded.  Theorem~\ref{prop:ceiling} is a direct contribution to the
+literature generalising similar results for special
+cases~\cite{kurokawa_emergence_2009, Nowak2004Emergence}.%TODO:find the rest
 
 We have demonstrated these results across two formulations of the public goods
-game. To do this, we have developed a software library, \texttt{ludics}, using
-best practices for research software~\ref{wilson2017, stodden2016,
-turingway2022, Wilson2014, sandve2013}. We have used \texttt{ludics} to perform
-a parameter sweep of both formulations. The public goods game amongst the whole
-population demonstrates the ceiling, with purely extrinsic populations admitting
-cooperation rates below the neutral drift baseline in all cases, while intrinsic
-population dynamics propagate cooperation when it is mutually beneficial. The
-second formulation has a subset of the population chosen to play a public goods
-game in each time step. When players in this formulation consider their expected
-payoffs, cooperation can be favoured by purely extrinsic population dynamics as
-cooperators may expect a greater payoff than defectors when the return is high.
-In this case, the ceiling limits defection rather than cooperation, although the
-threshold value of \(r\) for cooperation to be favoured in purely extrinsic
-dynamics is always greater than in purely intrinsic dynamics in a finite
-population. Section~\ref{sec:sim_subgroups} shows empirically that when smaller
-group interactions are realised, the ceiling is reinstated. This suggests that
-cooperation can be favoured if players consider the average payoff across a
-large number of games, but not if the expected payoffs simply represent a
-measure of players' payoffs in a single game amongst a randomly selected subset
-of the population. In the former case, repeated interactions among different
-groups allow cooperators to obtain a greater total payoff than defectors,
-however in the latter case defectors dominate the single realised game.
+game. The full-participation public goods game demonstrates the ceiling, with
+purely extrinsic populations admitting cooperation rates below \(p_C =
+\frac{1}{2}\) in all cases, while intrinsic population dynamics propagate
+cooperation when it is mutually beneficial. In the partial-participation
+version, using expectated values for payoffs can lead to purely extrinsic
+population dynamics exceeding \(p_C =\frac{1}{2}\). However, considering a
+single game realisation reinstates pointwise dominance, and
+Theorem~\ref{prop:ceiling} applies.
 
-Our discussion of the public goods game provides insight into how the population
-dynamic affects the facilitation of cooperation in group efforts. The population
-dynamic is not, however, the only means of promoting cooperation in the public
-goods game, and other methods include the punishment of
-defectors~\cite{deng_rare_2012} and the ability for players to opt out of the
-game~\cite{g10010001,hauert2002volunteering}. The inability for cooperation to
-be favoured in whole-population public goods games under many purely extrinsic
-population dynamics has been observed previously~\cite{kurokawa_emergence_2009,
-kurokawa_generous_2010}; we extend this understanding to consider all neutrally
-monotone purely extrinsic population dynamics under the effect of mutation.
+A final contribution of this work is the \texttt{ludics} library, written using
+best practices for research software~\ref{wilson2017, stodden2016,
+turingway2022, Wilson2014, sandve2013}.
 
 The extension of our classification of population dynamics to describe a larger
 number of dynamics may be the most natural direction of further study. While we

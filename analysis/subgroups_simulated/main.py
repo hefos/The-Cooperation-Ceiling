@@ -54,7 +54,7 @@ sns.histplot(
     },
     ax=ax[0],
     bins=bins,
-    stat="count"
+    stat="density"
 )
 
 ax[0].set_title("a) Realising interactions \nreinstates the ceiling")
@@ -74,7 +74,7 @@ sns.histplot(
     },
     ax=ax[1],
     bins=bins,
-    stat="count"
+    stat="density"
 )
 
 ax[1].set_title("b) Realised intrinsic processes escape")
