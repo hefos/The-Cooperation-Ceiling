@@ -1325,7 +1325,7 @@ Table~\ref{fig:parameter_sweep_table}.
         \hline
         \(d\) & Size of the playing group &2 &N-1 &N-2\\
         \hline
-        \(r\) & Return on investment & \(\frac{1}{2}\) & \(\frac{3d}{2}\) & 10\\
+        \(r\) & Return on investment & \(\frac{1}{2}\) & \(\frac{3d}{2}\) & 10(N-2)\\
         \hline
         \(\alpha_i\) & Contribution of player \(i\) & N/A & N/A & N/A\\
         \hline
@@ -1333,7 +1333,7 @@ Table~\ref{fig:parameter_sweep_table}.
         \hline
         \(\mu\) & Mutation value & 0.001 & 0.1 & 4\\
         \hline
-        \(\varepsilon\) & Selection intensity & 0 & \(\varepsilon_{\max}\) (see~\eqref{eq:epsilon_bound}) & \(1000(N-2)\)\\
+        \(\varepsilon\) & Selection intensity & 0 & \(\varepsilon_{\max}\) (see~\eqref{eq:epsilon_bound}) & \(1000(N-2)^2\)\\
         \hline
         \(\beta\) & Choice intensity & 0 & 2 & 10\\
         \hline
@@ -1349,13 +1349,13 @@ Table~\ref{fig:parameter_sweep_table}.
     the same for a given \(N\), however as \(M\) increases, so too does the size
     of each player's contribution \(\alpha_i\). The value \(A\) is the
     \emph{aspiration} considered in aspiration dynamics, in
-    Section~\ref{sec:intrinsic_population_dynamics}. The maximum total
-    contribution \(M\) depends on \(d\), aspiration \(A\) depends on \(M\), and
-    the selection intensity \(\varepsilon\) on both \(M\) and \(r\) in addition
-    to \(N\), and as such there are a large number of values per \(N\) for these
-    parameters. For games with \(d=N\), there are \(10\), \(100\), and \(1000\)
-    values of \(M, A\), and \(\varepsilon\) respectively. For games with \(d <
-    N\), we take a constant value of \(\mu=0.05\).}
+    Section~\ref{sec:intrinsic_population_dynamics}. In addition to \(N\), \(M\)
+    and \(r\) depend on \(d\), \(A\) depends on \(M\), and \(\varepsilon\)
+    depends on both \(M\) and \(r\). As such, there are a large number of
+    values per \(N\) for these parameters. For games with \(d=N\), there are
+    \(10\), \(100\), and \(1000\) values of \(M, A\), and \(\varepsilon\)
+    respectively. For games with \(d < N\), we take a constant value of
+    \(\mu=0.05\).}
     \label{fig:parameter_sweep_table}
 \end{table}
 
