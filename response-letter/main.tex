@@ -50,12 +50,12 @@ would prove helpful.
   be extended to a more general class of update processes. 
 \end{reviewerquote}
 
-We thank the reviewer for this extremely helpful point, and we have implemented
-the proposed extension. We have altered our framework to include population
-dynamics in which multiple players transition simultaneously. The Wright-Fisher
-process fits into this framework, as do a number of other possible population
-dynamics. We have rederived our results for this framework, and as such our
-result is now generalised to a larger number of population dynamics.
+We thank the reviewer for this helpful point, and we have implemented the
+proposed extension. We have altered our framework to include population dynamics
+in which multiple players transition simultaneously. The Wright-Fisher process
+fits into this framework, as do a number of other possible population dynamics.
+We have rederived our results for this framework, and as such our result is now
+generalised to a larger number of population dynamics.
 
 \begin{reviewerquote}
   The manuscript does not appear to provide a sufficiently general theory for
@@ -91,13 +91,13 @@ apply to purely intrinsic dynamics.
 \begin{reviewerquote}
   The connection between the general theorem in the first part of the manuscript
   and the public-goods analysis in the second part could be made more explicit.
-  Let N denote the population size and n the number of participants in a game.
-  The theorem in the first part appears sufficiently general to apply not only
-  when N = n but also when N > n. By contrast, the public-goods analysis in the
-  second part is restricted to the case N = n, in which the population size and
-  the number of game participants coincide. This restriction should be stated
-  explicitly before the manuscript moves from the general theory to the specific
-  example.
+  Let \(N\) denote the population size and \(n\) the number of participants in a
+  game. The theorem in the first part appears sufficiently general to apply not
+  only when \(N = n\) but also when \(N > n\). By contrast, the public-goods
+  analysis in the second part is restricted to the case \(N = n\), in which the
+  population size and the number of game participants coincide. This restriction
+  should be stated explicitly before the manuscript moves from the general
+  theory to the specific example.
 \end{reviewerquote}
 
 We have introduced a new ``examples'' section (Section 5), and split this
@@ -112,25 +112,26 @@ specific case of \(d=N\), and we note the distinction between the two
 formulations before showing any numerical results.
 
 \begin{reviewerquote}
-  The public-goods game considered in the manuscript assumes N = n, that is, the
-  population size is equal to the number of game participants. This corresponds
-  to what Maynard Smith (1973) called playing the field. Because this is
-  important for understanding the position of the present work, I recommend that
-  the authors state this explicitly. Under playing the field, the comparison
-  between cooperators and defectors within the same state—what may be viewed as
-  a diagonal comparison in a payoff matrix—is essential. The manuscript
-  formalises this idea through the concept of pointwise dominance. However, this
-  type of comparison has already been studied extensively in evolutionary game
-  theory for finite populations. 
+  The public-goods game considered in the manuscript assumes \(N = n\), that is,
+  the population size is equal to the number of game participants. This
+  corresponds to what Maynard Smith (1973) called playing the field. Because
+  this is important for understanding the position of the present work, I
+  recommend that the authors state this explicitly. Under playing the field, the
+  comparison between cooperators and defectors within the same state—what may be
+  viewed as a diagonal comparison in a payoff matrix—is essential. The
+  manuscript formalises this idea through the concept of pointwise dominance.
+  However, this type of comparison has already been studied extensively in
+  evolutionary game theory for finite populations. 
   
-  Equation (1) of Kurokawa et al. (2010), for example, shows that when N = n
-  only the diagonal comparison matters, whereas when N is much larger than n
-  only the vertical comparison matters; in intermediate cases, the relative
-  contributions of the two comparisons vary continuously with population size.
-  From this perspective, the manuscript's claim that a strategy can evolve when
-  it wins the diagonal comparison even if it loses the vertical comparison
-  depends essentially on the assumption N = n. Equation (2.10) of Kurokawa and
-  Ihara (2009) and Equation (10) of Deng et al. (2012) may also be relevant.
+  Equation (1) of Kurokawa et al. (2010), for example, shows that when \(N = n\)
+  only the diagonal comparison matters, whereas when \(N\) is much larger than
+  \(n\) only the vertical comparison matters; in intermediate cases, the
+  relative contributions of the two comparisons vary continuously with
+  population size. From this perspective, the manuscript's claim that a strategy
+  can evolve when it wins the diagonal comparison even if it loses the vertical
+  comparison depends essentially on the assumption \(N = n\). Equation (2.10) of
+  Kurokawa and Ihara (2009) and Equation (10) of Deng et al. (2012) may also be
+  relevant.
 
   Conversely, a strategy may win the vertical comparison but fail to evolve
   because it loses the diagonal comparison. For example, in Figure 3b of Nowak
@@ -141,7 +142,7 @@ formulations before showing any numerical results.
   Kurokawa and Ihara (2009) presents an example in which strategy B always earns
   a higher payoff than strategy A against the same opponent, but strategy A
   evolves when the population is small. The present result that cooperation may
-  fail to evolve even when r > N — that is, even when cooperation wins the
+  fail to evolve even when \(r > N\) — that is, even when cooperation wins the
   vertical comparison — appears to have a closely related structure.
   
   Such finite-population effects have also long been discussed in the contexts
@@ -200,16 +201,16 @@ We also note the following as our genuinely new contributions:
 \end{enumerate}
 
 \begin{reviewerquote}
-  The manuscript also studies the regime r > N. In this regime, the social
-  behaviour is mutually beneficial, whereas for r < N it is altruistic. I think
+  The manuscript also studies the regime \(r > N\). In this regime, the social
+  behaviour is mutually beneficial, whereas for \(r < N\) it is altruistic. I think
   it would be useful to state this explicitly. A reader who has not yet studied
   the model may not immediately understand the significance of the statement
-  that cooperation does not evolve even when r > N. By contrast, the statement
+  that cooperation does not evolve even when \(r > N\). By contrast, the statement
   that the behaviour fails to evolve even when it is mutually beneficial is
   immediately interpretable. It may therefore be clearer to say that even
   mutually beneficial behaviour does not evolve under extrinsic dynamics. This
   outcome is, of course, connected to the fact that the manuscript considers the
-  case N = n.
+  case \(N = n\).
 \end{reviewerquote}
 
 We now state this interpretation throughout, specifically in the explanation of
@@ -219,14 +220,14 @@ Theorem 5 and in Sections 4.2 and 5.
   The manuscript is organised throughout around the contrast between extrinsic
   and intrinsic dynamics, but I do not think that this single axis is
   sufficient. The finding that the cooperation level does not exceed
-  \(\frac{1}{2}\) even when r > N is influenced not only by the use of extrinsic
-  dynamics but also by the assumption N = n in the public-goods game. By
-  contrast, when small groups are repeatedly formed from a sufficiently large
-  population, so that N > n, the analysis is based on expected payoffs, and
-  cooperation can evolve when r > n. I therefore suggest organising the
+  \(\frac{1}{2}\) even when \(r > N\) is influenced not only by the use of
+  extrinsic dynamics but also by the assumption N = n in the public-goods game.
+  By contrast, when small groups are repeatedly formed from a sufficiently large
+  population, so that \(N > n\), the analysis is based on expected payoffs, and
+  cooperation can evolve when \(r > n\). I therefore suggest organising the
   discussion along two axes:
   \begin{enumerate}
-   \item whether N = n or N > n; and
+   \item whether \(N = n\) or \(N > n\); and
    \item whether the update compares the payoffs of individuals who are
     currently present in the same state or compares the focal individual's
     current payoff with the payoff it would obtain after changing strategy.
@@ -247,12 +248,12 @@ both the \(d=N\) case (Sections 5.2.1 and 5.2.2) and \(d<N\) case (Sections
 \begin{reviewerquote}
   Pointwise dominance is not specific to public-goods games. The same property
   can arise in games in which cooperators bear a cost while defectors receive
-  the resulting benefit within the same group. Certain n-player snowdrift games
-  provide an example. Mentioning examples other than the public-goods game would
-  help to clarify that the essential feature is the importance of the diagonal
-  payoff comparison rather than the public goods setting itself. Relevant
-  studies of n-player snowdrift games include Souza et al. (2009) and Santos et
-  al. (2012). 
+  the resulting benefit within the same group. Certain \(n\)-player snowdrift
+  games provide an example. Mentioning examples other than the public-goods game
+  would help to clarify that the essential feature is the importance of the
+  diagonal payoff comparison rather than the public goods setting itself.
+  Relevant studies of \(n\)-player snowdrift games include Souza et al. (2009)
+  and Santos et al. (2012). 
 \end{reviewerquote}
 
 We have added references to other examples of games which exhibit pointwise
