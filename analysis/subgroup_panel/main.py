@@ -43,7 +43,6 @@ fermi_df["process"] = fermi_df["process"].replace("fermi", "Fermi")
 introspection_df = add_mu(pd.read_csv(data_path/"subgroups/introspection/main.csv"))
 wf_df = add_mu(pd.read_csv(data_path/"subgroups/wf/main.csv"))
 wf_df["process"] = wf_df["process"].replace("wf", "Wright-Fisher")
-fitness_df = pd.read_csv(data_path/"subgroup_fitness/main.csv")
 
 
 def add_stats(df):
