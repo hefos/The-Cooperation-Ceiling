@@ -120,13 +120,13 @@
     % axis
     \draw[->, black!55, line width=0.7pt] (\axx,\pzero-0.1) -- (\axx,\pone+0.3);
     \node[font=\sffamily\scriptsize, text=black!60, anchor=south]
-        at (\axx,\pone+0.3) {$p_C$};
+        at (\axx-0.75,\pone-1.4) {$p_C$};
 
     % ticks and tick labels
     \foreach \py/\lab in {\pzero/0, \phalf/{\tfrac12}, \pone/1} {
         \draw[black!45] (\axx-0.08,\py) -- (\axx+0.08,\py);
         \node[font=\sffamily\tiny, text=black!55, anchor=east]
-            at (\axx-0.12,\py) {$\lab$};
+            at (\axx-0.05,\py) {$\lab$};
     }
 
     % neutral baseline
