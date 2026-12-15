@@ -112,7 +112,7 @@
     \def\axx{1.2}
 
     % shaded regions (drawn first so the axis sits on top)
-    \fill[accent!25] (\axx,\pzero) rectangle (\axx+1.3,\phalf);
+    \fill[defect!25] (\axx,\pzero) rectangle (\axx+1.3,\phalf);
     \fill[coop!25]   (\axx,\phalf) rectangle (\axx+1.3,\pone);
     \draw[accent!70, line width=0.5pt] (\axx,\pzero) rectangle (\axx+1.3,\phalf);
     \draw[coop!70,   line width=0.5pt] (\axx,\phalf) rectangle (\axx+1.3,\pone);
@@ -130,15 +130,15 @@
     }
 
     % neutral baseline
-    \draw[dashed, black!55, line width=0.7pt] (\axx-0.1,\phalf) -- (\axx+1.5,\phalf);
+    \draw[dashed, black!85, line width=0.7pt] (\axx-0.1,\phalf) -- (\axx+1.5,\phalf);
     \node[font=\sffamily\tiny, text=black!60, anchor=west, align=left]
         at (\axx+1.6,\phalf) {neutral baseline $\tfrac12$};
 
     % region labels
-    \node[font=\sffamily\scriptsize, text=accent!80!black, anchor=west, align=left]
+    \node[font=\sffamily\scriptsize, text=defect!80!black, anchor=west, align=left]
         at (\axx+1.6,{(\pzero+\phalf)/2}) {purely extrinsic};
     \node[font=\sffamily\scriptsize, text=coop!75!black, anchor=west, align=left]
-        at (\axx+1.6,{(\phalf+\pone)/2}) {intrinsic escapes};
+        at (\axx+1.6,{(\phalf+\pone)/2}) {intrinsic escape};
 
     % intrinsic escape arrow inside the upper region
     \draw[->, coop!80!black, line width=1.0pt]
