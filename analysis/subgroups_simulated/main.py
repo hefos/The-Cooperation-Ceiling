@@ -54,10 +54,10 @@ sns.histplot(
     },
     ax=ax[0],
     bins=bins,
-    stat="count"
+    stat="density"
 )
 
-ax[0].set_title("a) Simulating interactions \nreinstates the ceiling")
+ax[0].set_title("a) Realising interactions \nreinstates the ceiling")
 ax[0].set_xlabel(r"mean $p_C$")
 
 sns.histplot(
@@ -74,10 +74,10 @@ sns.histplot(
     },
     ax=ax[1],
     bins=bins,
-    stat="count"
+    stat="density"
 )
 
-ax[1].set_title("b) Simulated intrinsic processes escape")
+ax[1].set_title("b) Realised intrinsic processes escape")
 ax[1].set_xlabel(r"mean $p_C$")
 
 ax[0].set_xlim(0,1)

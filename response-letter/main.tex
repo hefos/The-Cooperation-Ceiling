@@ -24,8 +24,14 @@ Dear Dr Sasaki,
 
 We would like to thank both reviewers for their constructive comments on our
 manuscript, all of which we have addressed. Below, we have responded to each
-comment, with the reviewer's comment in italics and our response following in
+point, with the reviewer's comment in italics and our response following in
 upright type.
+
+We emphasise that the changes suggested have greatly improved the paper by
+generalising the theoretic result to hold for a wider range of dynamics. This
+has resulted in a detailed rewrite of a few sections. We recognise that these
+changes are substantial, and will gladly provide further explanation if this
+would prove helpful.
 
 \section*{Reviewer 1}
 
@@ -39,18 +45,17 @@ upright type.
   is therefore not included in the present framework, which permits only one
   individual to change strategy in each transition. Nevertheless, there are
   Wright-Fisher-type settings in which the cooperation level would likewise not
-  exceed 1/2. This suggests that the current assumptions may be further
-  weakened. I encourage the authors to examine whether the theorem can be
-  extended to a more general class of update processes. 
+  exceed \(\frac{1}{2}\). This suggests that the current assumptions may be
+  further weakened. I encourage the authors to examine whether the theorem can
+  be extended to a more general class of update processes. 
 \end{reviewerquote}
 
-We thank the reviewer for this extremely helpful point, and we have
-implemented the proposed extension. We have altered our framework to include
-population dynamics in which multiple players transition simultaneously. The
-Wright-Fisher process fits into this framework, as do a number of other possible
-population dynamics, including the heterogeneous dynamics discussed in the
-conclusion. We have then rederived our results for this framework, and as such
-our result now holds for a larger number of population dynamics.
+We thank the reviewer for this helpful point, and we have implemented the
+proposed extension. We have altered our framework to include population dynamics
+in which multiple players transition simultaneously. The Wright-Fisher process
+fits into this framework, as do a number of other possible population dynamics.
+We have rederived our results for this framework, and as such our result is now
+generalised to a larger number of population dynamics.
 
 \begin{reviewerquote}
   The manuscript does not appear to provide a sufficiently general theory for
@@ -64,64 +69,84 @@ our result now holds for a larger number of population dynamics.
   discussion, how they view this possibility.
 \end{reviewerquote}
 
-We have addressed this comment in two ways. First, we have added a new section
-(Section 4.2) which discusses areas of the literature which show intrinsic
-population dynamics exceeding the ceiling of \(p_C\). Second, we have included a
-discussion of this possibility in our conclusion. We state how we believe a
-result may be found, and propose this as a possible direction of further work.
+We believe this result may be possible due to the following line of
+argumentation. Define a game such that for any player, cooperation provides a
+higher payoff than defection given any set of coplayers. In this game, a player
+under a purely intrinsic population dynamic has a lower transition probability
+from \(C\) to \(D\) than from \(D\) to \(C\), given any set of coplayers. The
+public goods game with \(r>N\) serves as an illustration of such a game, and we
+have shown in Section 5.2 that introspection dynamics and aspiration dynamics
+favour cooperation in this example.
+
+Within the manuscript, we have addressed this comment in two ways. First, we
+have included a discussion of the possibility of a theoretical result for purely
+intrinsic population dynamics in our conclusion. We detail how we believe a
+result may be found, giving the same argument as above, and propose this as a
+possible direction of further work. Second, we have added a new section (Section
+4.2) which discusses areas of the literature which show intrinsic population
+dynamics exceeding the ceiling of \(p_C\), and explains why Theorem 5 does not
+apply to purely intrinsic dynamics.
+
 
 \begin{reviewerquote}
   The connection between the general theorem in the first part of the manuscript
   and the public-goods analysis in the second part could be made more explicit.
-  Let N denote the population size and n the number of participants in a game.
-  The theorem in the first part appears sufficiently general to apply not only
-  when N = n but also when N > n. By contrast, the public-goods analysis in the
-  second part is restricted to the case N = n, in which the population size and
-  the number of game participants coincide. This restriction should be stated
-  explicitly before the manuscript moves from the general theory to the specific
-  example.
+  Let \(N\) denote the population size and \(n\) the number of participants in a
+  game. The theorem in the first part appears sufficiently general to apply not
+  only when \(N = n\) but also when \(N > n\). By contrast, the public-goods
+  analysis in the second part is restricted to the case \(N = n\), in which the
+  population size and the number of game participants coincide. This restriction
+  should be stated explicitly before the manuscript moves from the general
+  theory to the specific example.
 \end{reviewerquote}
 
-We have introduced a new ``examples'' section, and split this section into the
-discussion of the public goods game where \(d=N\) and where \(d<N\) (where \(d\)
-denotes the group size). Both formulations of the game show our main theorem in
-practice, with the former empirically showing the ceiling of cooperation, and
-the latter showing the purely extrinsic population dynamics switching which
-strategy they favour when \(r\) passes above a certain threshold which allows
-cooperation's payoff to exceed that of defection. We note the distinction
-between the two games before showing any empirical results.
+We have introduced a new ``examples'' section (Section 5), and split this
+section into the discussion of the public goods game where \(d=N\) (Sections
+5.2.1 and 5.2.2) and where \(d<N\) (Sections 5.2.3 and 5.2.4). Here, our \(d\)
+is the reviewer's \(n\), denoting the size of the playing group. Both
+formulations of the game show Theorem 5 in practice, with the former empirically
+showing the ceiling of cooperation, and the latter showing purely extrinsic
+population dynamics switching which strategy they favour when the direction of
+pointwise dominance switches. There is therefore no longer a restriction to one
+specific case of \(d=N\), and we note the distinction between the two
+formulations before showing any numerical results.
 
 \begin{reviewerquote}
-  The public-goods game considered in the manuscript assumes N = n, that is, the
-  population size is equal to the number of game participants. This corresponds
-  to what Maynard Smith (1973) called playing the field. Because this is
-  important for understanding the position of the present work, I recommend that
-  the authors state this explicitly. Under playing the field, the comparison
-  between cooperators and defectors within the same state—what may be viewed as
-  a diagonal comparison in a payoff matrix—is essential. The manuscript
-  formalises this idea through the concept of pointwise dominance. However, this
-  type of comparison has already been studied extensively in evolutionary game
-  theory for finite populations. Equation (1) of Kurokawa et al. (2010), for
-  example, shows that when N = n only the diagonal comparison matters, whereas
-  when N is much larger than n only the vertical comparison matters; in
-  intermediate cases, the relative contributions of the two comparisons vary
-  continuously with population size. From this perspective, the manuscript's
-  claim that a strategy can evolve when it wins the diagonal comparison even if
-  it loses the vertical comparison depends essentially on the assumption N = n.
-  Equation (2.10) of Kurokawa and Ihara (2009) and Equation (10) of Deng et al.
-  (2012) may also be relevant. Conversely, a strategy may win the vertical
-  comparison but fail to evolve because it loses the diagonal comparison. For
-  example, in Figure 3b of Nowak et al. (2004), strategy B has a higher payoff
-  than strategy A regardless of the opponent's strategy, yet B cannot invade an
-  all-A population when the population is small (A is an \(\mathrm{ESS}_N\); the
-  paper provides the definition and discussion of \(\mathrm{ESS}_N\)). Similarly,
-  Figure 4(c) of Kurokawa and Ihara (2009) presents an example in which strategy
-  B always earns a higher payoff than strategy A against the same opponent, but
-  strategy A evolves when the population is small. The present result that
-  cooperation may fail to evolve even when r > N—that is, even when cooperation wins the
-  vertical comparison—appears to have a closely related structure. Such
-  finite-population effects have also long been discussed in the contexts of
-  negative relatedness and the spite effect. In a small population, an
+  The public-goods game considered in the manuscript assumes \(N = n\), that is,
+  the population size is equal to the number of game participants. This
+  corresponds to what Maynard Smith (1973) called playing the field. Because
+  this is important for understanding the position of the present work, I
+  recommend that the authors state this explicitly. Under playing the field, the
+  comparison between cooperators and defectors within the same state—what may be
+  viewed as a diagonal comparison in a payoff matrix—is essential. The
+  manuscript formalises this idea through the concept of pointwise dominance.
+  However, this type of comparison has already been studied extensively in
+  evolutionary game theory for finite populations. 
+  
+  Equation (1) of Kurokawa et al. (2010), for example, shows that when \(N = n\)
+  only the diagonal comparison matters, whereas when \(N\) is much larger than
+  \(n\) only the vertical comparison matters; in intermediate cases, the
+  relative contributions of the two comparisons vary continuously with
+  population size. From this perspective, the manuscript's claim that a strategy
+  can evolve when it wins the diagonal comparison even if it loses the vertical
+  comparison depends essentially on the assumption \(N = n\). Equation (2.10) of
+  Kurokawa and Ihara (2009) and Equation (10) of Deng et al. (2012) may also be
+  relevant.
+
+  Conversely, a strategy may win the vertical comparison but fail to evolve
+  because it loses the diagonal comparison. For example, in Figure 3b of Nowak
+  et al. (2004), strategy B has a higher payoff than strategy A regardless of
+  the opponent's strategy, yet B cannot invade an all-A population when the
+  population is small (A is an \(\mathrm{ESS}_N\); the paper provides the
+  definition and discussion of \(\mathrm{ESS}_N\)). Similarly, Figure 4(c) of
+  Kurokawa and Ihara (2009) presents an example in which strategy B always earns
+  a higher payoff than strategy A against the same opponent, but strategy A
+  evolves when the population is small. The present result that cooperation may
+  fail to evolve even when \(r > N\) — that is, even when cooperation wins the
+  vertical comparison — appears to have a closely related structure.
+  
+  Such finite-population effects have also long been discussed in the contexts
+  of negative relatedness and the spite effect. In a small population, an
   individual does not interact with itself and is therefore necessarily less
   likely to encounter individuals using the same strategy. Consequently,
   comparisons between individuals in the same state, rather than only
@@ -129,8 +154,10 @@ between the two games before showing any empirical results.
   related to Grafen's (1985) discussion of negative relatedness and to the
   evolution of spite in finite populations studied by Knowlton and Parker
   (1979). The classical studies of Riley (1979) and Schaffer (1988) also appear
-  relevant. I do not know whether a result exactly identical to the present one
-  has already been published. Nevertheless, the manuscript's findings may be
+  relevant. 
+  
+  I do not know whether a result exactly identical to the present one has
+  already been published. Nevertheless, the manuscript's findings may be
   understood relatively naturally within the existing theory of finite
   populations. I therefore recommend that the authors revisit the literature on
   playing the field, finite populations, negative relatedness, and the spite
@@ -138,49 +165,69 @@ between the two games before showing any empirical results.
   literature and what is genuinely new. 
 \end{reviewerquote}
 
-We have included additional discussions of the literature in these areas in the
-text. We mention Nowak et al. (2004) and Kurokawa and Ihara (2009) in our
-discussion of the ceiling theorem, pointing out that they have shown examples of
-games in which pointwise dominance is enough to ensure the evolutionary stability of a
-strategy despite the absolute payoffs favouring transitioning to the opposite
-strategy. In our new examples section, we discuss how our results link to
-previous work. We mention how the effect of group size affects the ability for
-purely extrinsic population dynamics to exceed \(p_C = \frac{1}{2}\), and relate
-this to previous results. We also discuss the inability for cooperation to be
-favoured even when \(r>N\) in terms of negative relatedness, showing that
-cooperators and defectors in the public goods game must be negatively related
-under purely extrinsic population dynamics, but unrelated (\(R=0\)) under purely
-intrinsic population dynamics. We also mention the notion of \(\mathrm{ESS}_N\)
-strategies in these games, showing how many of the strategies which purely
-extrinsic population dynamics favour are \(\mathrm{ESS}_N\)s.
+We have included additional discussions of the recommended literature.
+
+We mention Nowak et al. (2004) and Kurokawa and Ihara (2009) in our discussion
+of Theorem 5, pointing out that they have shown examples of games in which
+pointwise dominance is enough to ensure the evolutionary stability of a strategy
+despite the absolute payoffs favouring transitioning to the opposite strategy.
+We also mention spite in this discussion, citing Schaffer (1988), and Hamilton's
+unbeatable strategy, citing Hamilton (1967) and Nowak et al. (2004).
+
+In Section 5, we discuss how the results of our public goods game examples link
+to previous work. We mention how the effect of group size affects the ability
+for purely extrinsic population dynamics to exceed \(p_C = \frac{1}{2}\), and
+relate this to previous results in Kurokawa and Ihara (2009) and Kurokawa et al.
+(2010). We also explicitly mention how the \(d=N\) case corresponds to ``playing
+the field'', citing Maynard Smith (1973).
+
+We also discuss the inability for cooperation to be favoured even when \(r>N\)
+in terms of negative relatedness. We state that cooperators and defectors in the
+public goods game must be negatively related under purely extrinsic population
+dynamics, and thus cooperators must be spiteful to defectors in order to become
+favoured by such processes. We cite Grafen (1985) and Hamilton (1964) with
+regards to negative relatedness, Riley (1979) and Schaffer (1988) in regards to
+the notion of evolutionary stability, Schaffer (1988) and Knowlton and Parker
+(1979) as discussions of spite, and Deng et al. (2012) as an example of spite in
+the public goods game. The main discussion of negative relatedness is found in
+Section 5.
+
+We also note the following as our genuinely new contributions:
+
+\begin{enumerate}
+  \item The classification of population dynamics as purely extrinsic and purely intrinsic.
+  \item The result of Theorem 5, which provides a ceiling on the abundance of a
+  given action type in purely extrinsic population dynamics.
+\end{enumerate}
 
 \begin{reviewerquote}
-  The manuscript also studies the regime r > N. In this regime, the social
-  behaviour is mutually beneficial, whereas for r < N it is altruistic. I think
+  The manuscript also studies the regime \(r > N\). In this regime, the social
+  behaviour is mutually beneficial, whereas for \(r < N\) it is altruistic. I think
   it would be useful to state this explicitly. A reader who has not yet studied
   the model may not immediately understand the significance of the statement
-  that cooperation does not evolve even when r > N. By contrast, the statement
+  that cooperation does not evolve even when \(r > N\). By contrast, the statement
   that the behaviour fails to evolve even when it is mutually beneficial is
   immediately interpretable. It may therefore be clearer to say that even
   mutually beneficial behaviour does not evolve under extrinsic dynamics. This
   outcome is, of course, connected to the fact that the manuscript considers the
-  case N = n.
+  case \(N = n\).
 \end{reviewerquote}
 
 We now state this interpretation throughout, specifically in the explanation of
-Theorem 4 and in Section 5.
+Theorem 5 and in Sections 4.2 and 5.
 
 \begin{reviewerquote}
   The manuscript is organised throughout around the contrast between extrinsic
   and intrinsic dynamics, but I do not think that this single axis is
-  sufficient. The finding that the cooperation level does not exceed 1/2 even
-  when r > N is influenced not only by the use of extrinsic dynamics but also by
-  the assumption N = n in the public-goods game. By contrast, when small groups
-  are repeatedly formed from a sufficiently large population, so that N > n, the
-  analysis is based on expected payoffs, and cooperation can evolve when r > n.
-  I therefore suggest organising the discussion along two axes:
+  sufficient. The finding that the cooperation level does not exceed
+  \(\frac{1}{2}\) even when \(r > N\) is influenced not only by the use of
+  extrinsic dynamics but also by the assumption N = n in the public-goods game.
+  By contrast, when small groups are repeatedly formed from a sufficiently large
+  population, so that \(N > n\), the analysis is based on expected payoffs, and
+  cooperation can evolve when \(r > n\). I therefore suggest organising the
+  discussion along two axes:
   \begin{enumerate}
-   \item whether N = n or N > n; and
+   \item whether \(N = n\) or \(N > n\); and
    \item whether the update compares the payoffs of individuals who are
     currently present in the same state or compares the focal individual's
     current payoff with the payoff it would obtain after changing strategy.
@@ -189,26 +236,32 @@ Theorem 4 and in Section 5.
   meaning of its results clearer
 \end{reviewerquote}
 
-We now focus discussions along these axes. We first discuss purely extrinsic
+We now focus discussions along these two axes. We first discuss purely extrinsic
 population dynamics and propose the main theorem in Section 3. This is followed
-by the introduction and discussion of purely intrinsic population dynamics in
-Section 4. Upon moving to the public goods game in Section 5, we discuss the
-\(d=N\) and \(d<N\) cases separately.
+by the discussion of purely intrinsic population dynamics in Section 4, which
+culminates in Section 4.2, where we give examples from the literature of purely
+intrinsic population dynamics exceeding the \(p_C = \frac{1}{2}\). We then move
+to the other recommended axis. In Section 5 we discuss the public goods game in
+both the \(d=N\) case (Sections 5.2.1 and 5.2.2) and \(d<N\) case (Sections
+5.2.3 and 5.2.4).
 
 \begin{reviewerquote}
   Pointwise dominance is not specific to public-goods games. The same property
   can arise in games in which cooperators bear a cost while defectors receive
-  the resulting benefit within the same group. Certain n-player snowdrift games
-  provide an example. Mentioning examples other than the public-goods game would
-  help to clarify that the essential feature is the importance of the diagonal
-  payoff comparison rather than the publicgoods setting itself. Relevant studies
-  of n-player snowdrift games include Souza et al. (2009) and Santos et al.
-  (2012). 
+  the resulting benefit within the same group. Certain \(n\)-player snowdrift
+  games provide an example. Mentioning examples other than the public-goods game
+  would help to clarify that the essential feature is the importance of the
+  diagonal payoff comparison rather than the public goods setting itself.
+  Relevant studies of \(n\)-player snowdrift games include Souza et al. (2009)
+  and Santos et al. (2012). 
 \end{reviewerquote}
 
 We have added references to other examples of games which exhibit pointwise
-dominance. We specifically mention the N-player snowdrift game as recommended,
-alongside the prisoner's dilemma.
+dominance in our discussion of Theorem 5. We specifically mention the N-player
+snowdrift game as recommended, citing Souza et al (2009). We have, however,
+omitted Santos et al. (2012), as that study concerns games on structured
+populations, which falls outside the scope of this work. We would be happy to
+include it if the reviewer feels it would strengthen the manuscript.
 
 \begin{reviewerquote}
   Extrinsic dynamics are close to update rules commonly used in evolutionary
@@ -219,11 +272,11 @@ alongside the prisoner's dilemma.
   and processes they intend these dynamics to represent.
 \end{reviewerquote}
 
-We have added citations to discuss the interpretation of each classification in
-a real-world context. Extrinsic dynamics can be thought of as either biological
+We have added mentions to the interpretation of each classification in a
+real-world context. Extrinsic dynamics can be thought of as either biological
 evolution or human social learning, whereas intrinsic dynamics are more closely
-related to human individual learning. We mention this in the introductions to
-Sections 3 and 4.
+related to human individual learning. We specifically mention this in the
+introduction, and in Sections 3 and 4.
 
 \section*{Reviewer 2}
 
@@ -237,9 +290,12 @@ Sections 3 and 4.
 \end{reviewerquote}
 
 We have added an explicit formulation of the payoff function of the public goods
-game. We specify that this formulation admits pointwise domination in all states
-due to the additional cost faced by cooperators. We also include an explicit
-formula of the expected payoffs of players when \(d<N\).
+game with heterogeneous contributions (Equation 14). We specify that this
+formulation admits pointwise domination in all states due to the additional cost
+faced by cooperators. We also include an explicit formula for the expected
+payoffs of players when \(d<N\) (Equation 16), and discuss the threshold at
+which cooperators have a higher expected payoff under this formulation of the
+game.
 
 \begin{reviewerquote}
     Prior works on aspiration/introspection dynamics (e.g., Ref. [8]) have
@@ -251,10 +307,10 @@ formula of the expected payoffs of players when \(d<N\).
     intrinsic dynamics perform better.
 \end{reviewerquote}
 
-We have reworded sections of the introduction and conclusion to emphasise the
-general classification and the upper bound result. We also include a new section
-(Section 4.2) which discusses areas of the literature in which intrinsic
-population dynamics are able to exceed \(p_C = \frac{1}{2}\).
+We have reworded the introduction and conclusion to emphasise the general
+classification and the upper bound result. We also include a new section
+(Section 4.2) which discusses areas of the literature which have demonstrated
+that intrinsic population dynamics are able to exceed \(p_C = \frac{1}{2}\).
 
 \begin{reviewerquote}
     There are some pervious works on intrinsic dynamics, e.g., Chaos, Solitons
@@ -266,27 +322,30 @@ population dynamics are able to exceed \(p_C = \frac{1}{2}\).
 \end{reviewerquote}
 
 We thank the reviewer for pointing out aspects of the literature which can
-contribute to a clearer discussion of our contributions. We have added a
-discussion of learning rules with longer memory in the conclusion, alongside two
-other papers which discuss similar topics, stating that further research may
-wish to extend our categorisation to a broader class of learning rules. We also
-mention regret-based learning as an intrinsic update rule which conforms to our
-framework but was not discussed in this paper. Finally, we have added a
-discussion of the literature around intrinsic population dynamics being able to
-exceed the ceiling in a new Section 4.2.
+contribute to a clearer discussion of our contributions. We mention regret-based
+learning (Zhu et al (2026)) in the conclusion as an intrinsic update rule which
+conforms to our framework but was not discussed in this paper, giving motivation
+for further work towards a general result for purely intrinsic population
+dynamics. Additionally, Section 4.2 includes Wang et al. (2025) as an example of
+aspiration dynamics favouring cooperation in a prisoner's dilemma, giving a
+wider scope of games in which purely intrinsic population dynamics behave
+differently to purely extrinsic dynamics. Finally, we have added a discussion of
+learning rules with longer memory in the conclusion, alongside two papers which
+discuss similar topics (Bergin and Bernhardt (2004), and Wang et al (2006)). We
+state that further research may wish to extend our categorisation to a broader
+class of learning rules.
 
 
 \section*{Additional Edits}
 
 In addition to the comments of the reviewers, we have made the following
-revisions:
+revision:
 
 Figure 4 no longer inaccurately claims that the Moran process is invariant under
 \(\alpha\) in the public goods game. This was previously claimed as an
 additional point which we concluded from our parameter sweep. Closer inspection
 has revealed that this was mistaken, and has been removed. All other results of
 the paper remain unchanged where not otherwise stated.
-
 
 The authors would like to once again thank the reviewers for their constructive
 and helpful reports, and the handling editor for taking the time to handle our

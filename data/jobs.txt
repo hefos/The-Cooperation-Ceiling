@@ -31,4 +31,8 @@ uv run python data/subgroups/main.py --dynamic=fermi
 uv run python data/subgroups/main.py --dynamic=introspection
 uv run python data/subgroups/main.py --dynamic=aspiration
 
-uv run python data/subgroup_fitness/main.py
+uv run simulated_subgroups/main.py --dynamic=aspiration
+uv run simulated_subgroups/main.py --dynamic=introspection
+uv run simulated_subgroups/main.py --dynamic=fermi
+uv run simulated_subgroups/main.py --dynamic=moran
+uv run simulated_subgroups/main.py --dynamic=wf
