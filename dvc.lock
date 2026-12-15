@@ -250,26 +250,26 @@ stages:
     deps:
     - path: data/jobs.txt
       hash: md5
-      md5: d8110113b69f54e8d05ebec8c23928b6
-      size: 1039
+      md5: 518954cb34f9d259db7aadc3d68a5cfb
+      size: 1807
     - path: data/large_n/main.py
       hash: md5
-      md5: 8a1d2a63b5f483d38ad17ce6d3329f8a
-      size: 9611
+      md5: df969cb66260641f4bb64e69110fd49e
+      size: 9613
     - path: data/sweep/main.py
       hash: md5
-      md5: b3424eface735f848b0b54018f14c85a
-      size: 6969
+      md5: 58904eecf65e55bbd49c05c9f0f2e5ff
+      size: 7873
     - path: src/public_goods_games
       hash: md5
-      md5: 1a3a0645011d23301077ef99d641a269.dir
-      size: 21789
-      nfiles: 4
+      md5: e088b05d7f675a6f3a635bb8fce7adc1.dir
+      size: 56757
+      nfiles: 6
     outs:
     - path: data/large_n/exact.csv
       hash: md5
-      md5: 20e972c30dc33c96344c29b549547106
-      size: 1317
+      md5: 273ad9b3e0b6cc3ed6c24141f3c67386
+      size: 1312
     - path: data/large_n/simulations.csv
       hash: md5
       md5: 05894211d65341491d1fca4f01ff7172
@@ -280,81 +280,81 @@ stages:
       size: 9268
     - path: data/sweep/aspiration_mu_eq_0.001
       hash: md5
-      md5: 363ff4040805c175eb870337bd782c10.dir
-      size: 11146645
+      md5: b6d46230426766b0c0131471d27a2f95.dir
+      size: 11396607
       nfiles: 1
     - path: data/sweep/aspiration_mu_eq_0.005
       hash: md5
-      md5: 4721b16fa395f20dce7d1aad918ffa77.dir
-      size: 11146632
+      md5: e81499c63223c1c73f83b1175ba84afd.dir
+      size: 11396774
       nfiles: 1
     - path: data/sweep/aspiration_mu_eq_0.05
       hash: md5
-      md5: 71cc37980e2576d74c00d1adf5b8e3a1.dir
-      size: 11144865
+      md5: 6a5802bb87f84fa6b51fdbfe744764ca.dir
+      size: 11396346
       nfiles: 1
     - path: data/sweep/aspiration_mu_eq_0.1
       hash: md5
-      md5: bde721d9e5efb9285bc2a6c9f4f2d16c.dir
-      size: 11142715
+      md5: 1211f9cc19038f91578f883a5d9ff090.dir
+      size: 11396129
       nfiles: 1
     - path: data/sweep/fermi_mu_eq_0.001
       hash: md5
-      md5: 3c7ffe6506c55fccfb34cad26740d454.dir
-      size: 1038441
+      md5: e308a34735e4b260c0c97537eb68cbf9.dir
+      size: 1042379
       nfiles: 1
     - path: data/sweep/fermi_mu_eq_0.005
       hash: md5
-      md5: 4e8e1528767d02207d5e27dc084fc4d0.dir
-      size: 1037168
+      md5: 50011069362c6668d91c71718a1db4dc.dir
+      size: 1037065
       nfiles: 1
     - path: data/sweep/fermi_mu_eq_0.05
       hash: md5
-      md5: 8d638d6e5f84a4fbfc8498c77ad76d2c.dir
-      size: 1028643
+      md5: cf8011391cc2a52f802316cfe8ce528d.dir
+      size: 1028361
       nfiles: 1
     - path: data/sweep/fermi_mu_eq_0.1
       hash: md5
-      md5: fcbe764e6f2be90e5b7a5b7eef1bc879.dir
-      size: 1022571
+      md5: 3b80ba722b510d39e7caf2dfdb3487bd.dir
+      size: 1024538
       nfiles: 1
     - path: data/sweep/introspection_mu_eq_0.001
       hash: md5
-      md5: 3f2e94fe3ec162c60c845a5119148a62.dir
+      md5: e5a853c139ae1ff27bd5d1528b507627.dir
       size: 1055848
       nfiles: 1
     - path: data/sweep/introspection_mu_eq_0.005
       hash: md5
-      md5: a13f27cc009d159933de6e5beee49ea5.dir
+      md5: 39773adbff518a452c8d60115fe81d89.dir
       size: 1055848
       nfiles: 1
     - path: data/sweep/introspection_mu_eq_0.05
       hash: md5
-      md5: c5e393412308716e32cb9db7ec440d95.dir
+      md5: ae6aadf974883b4824ea8d9848bfe443.dir
       size: 1055848
       nfiles: 1
     - path: data/sweep/introspection_mu_eq_0.1
       hash: md5
-      md5: 50e056f84e38cf693858e98585b72981.dir
+      md5: dbe6fe83a8ad241cc0340144da12871a.dir
       size: 1055848
       nfiles: 1
     - path: data/sweep/moran_mu_eq_0.001
       hash: md5
-      md5: b2ff7f0c4fbff0865c59ccdef7f712e6.dir
-      size: 1030415
+      md5: 11f0b5affb353184f8237953b21cb3bc.dir
+      size: 1035776
       nfiles: 1
     - path: data/sweep/moran_mu_eq_0.005
       hash: md5
-      md5: 7afb8f3f0c7d8bc87f386ca3529dd6fe.dir
-      size: 1035977
+      md5: 6edbe9386763241499707f9011fe1c03.dir
+      size: 1035718
       nfiles: 1
     - path: data/sweep/moran_mu_eq_0.05
       hash: md5
-      md5: 0e9f89db278708f8526d53627fd787e3.dir
-      size: 1034698
+      md5: 3d414d8d21acac1e4f8f9c3487c648e0.dir
+      size: 1033565
       nfiles: 1
     - path: data/sweep/moran_mu_eq_0.1
       hash: md5
-      md5: 6179bb39742dc92326bf2a765cd6d885.dir
-      size: 1032452
+      md5: 24963ff8cabfb59823db4832954e6ff9.dir
+      size: 1031570
       nfiles: 1
