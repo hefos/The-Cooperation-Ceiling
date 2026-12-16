@@ -25,12 +25,12 @@ Run with::
 import csv
 import pathlib
 
+import ludics
+import ludics.fitness_functions
 import numpy as np
 import stet
 
-import ludics
-import ludics.fitness_functions
-import public_goods_games.contribution_rules as contribution_rules
+from public_goods_games import contribution_rules
 
 here = pathlib.Path(__file__).resolve().parent
 simulations_csv = here / "simulations.csv"
@@ -45,8 +45,8 @@ returns_over_n = [0.7, 0.9, 1.0, 1.1, 1.2, 1.3, 0.8]
 validation_return_index = returns_over_n.index(1.2)
 large_population_sizes = [10, 30, 50, 75, 100, 200]
 small_population_sizes = [2, 3, 4, 5, 6, 7, 8]
-seeds_main = range(0, 15)
-seeds_validation = range(0, 40)
+seeds_main = range(15)
+seeds_validation = range(40)
 iterations = 10000
 
 mutation = 0.05
@@ -58,7 +58,7 @@ gap_fill_sizes = [125, 150, 175]
 high_return_index = returns_over_n.index(1.3)
 
 threshold_betas = {10: 1.0, 50: 2.0, 100: 3.0, 200: 4.0}
-threshold_seeds = range(0, 10)
+threshold_seeds = range(10)
 
 
 def contribution_scale(number_of_players):
@@ -258,7 +258,8 @@ def main():
     print("finished large_n job; rows:", flush=True)
     for path in (simulations_csv, exact_csv, threshold_csv):
         if path.exists():
-            print(" ", path, sum(1 for _ in open(path)) - 1, flush=True)
+            with open(path) as f:
+                print(" ", path, sum(1 for _ in f) - 1, flush=True)
 
 
 if __name__ == "__main__":
