@@ -1,7 +1,7 @@
 \documentclass{article}
 %DIF LATEXDIFF DIFFERENCE FILE
-%DIF DEL C:/Users/Harry/AppData/Local/Temp/main_old.tex   Wed Dec 16 09:50:27 2026
-%DIF ADD main.tex                                         Wed Dec 16 09:50:00 2026
+%DIF DEL C:/Users/Harry/AppData/Local/Temp/main_old.tex   Wed Dec 16 13:43:46 2026
+%DIF ADD main.tex                                         Wed Dec 16 13:43:02 2026
 %DIF 2c2
 %DIF < \usepackage[margin=1.5cm, includefoot, footskip=30pt]{geometry}
 %DIF -------
@@ -388,7 +388,7 @@ evolutionary dynamics on a fully heterogeneous, well-mixed population.
 %DIFDELCMD < %%%
 \DIFdelend We model a \DIFaddbegin \DIFadd{finite }\DIFaddend population consisting of \(N\) \DIFdelbegin \textbf{\DIFdel{ordered}} %DIFAUXCMD
 \DIFdelend \DIFaddbegin \DIFadd{ordered }\DIFaddend individuals.
-Each individual selects an action \DIFaddbegin \DIFadd{type }\DIFaddend from a common action set \(\mathcal{A} =
+Each individual selects an action from a common action set \(\mathcal{A} =
 (\mathcal{A}_1, \mathcal{A}_2, \ldots,\mathcal{A}_k)\) of size \(k\). A
 \emph{state} of the population is an ordered \(N\)-tuple \(\mathbf{a} = (a_1,
 a_2, \ldots, a_N) \in \mathcal{A}^N\), and the \emph{state space} \(S\) is the
@@ -452,7 +452,7 @@ transition matrix \(T\), where \(T_{\mathbf{ab}}\) denotes the probability of
 transitioning from a state \(\mathbf{a}\) to a state \(\mathbf{b}\)\DIFdelbegin \DIFdel{, as shown in
 figure~\ref{fig:4-cube}(c). They take the general form}\DIFdelend \DIFaddbegin \DIFadd{. At each
 time step, a subset of players \(J \subseteq \{1, \ldots, N\}\) are chosen with
-probability \(\lambda(J)\) to consider updating their action type according to an
+probability \(\lambda(J)\) to consider updating their action according to an
 update rule \(P_i(\mathbf{a}, b_i)\). This function gives the probability that a
 chosen player \(i \in J\) adopts the action \(b_i\). We assume that every player
 is selected by \(\lambda\) with non-zero probability. The general form of the
@@ -1188,11 +1188,11 @@ previously mentioned population }\DIFaddend dynamics:
     player of type \(C\) with probability \(\frac{n_C}{N}\) (equivalently,
     \(\frac{N-n_C}{N}\) for type \(D\)). Finally, }\DIFaddend a mutation outcome \(m\) \DIFaddbegin \DIFadd{is
     selected }\DIFaddend from the action-invariant mutation distribution; player \(i\) then
-    adopts \DIFdelbegin \DIFdel{\(a_k\), or \(m\) }\DIFdelend \DIFaddbegin \DIFadd{\(a_j\), or \(a_m\) }\DIFaddend if a mutation occurs. Couple the chains \DIFdelbegin \DIFdel{started }\DIFdelend \DIFaddbegin \DIFadd{starting
+    adopts \DIFdelbegin \DIFdel{\(a_k\)}\DIFdelend \DIFaddbegin \DIFadd{\(a_j\)}\DIFaddend , or \(m\) if a mutation occurs. Couple the chains \DIFdelbegin \DIFdel{started }\DIFdelend \DIFaddbegin \DIFadd{starting
     }\DIFaddend at \(\mathbf{a} \leq \mathbf{a}'\) on the common probability space generated
     by \DIFdelbegin \DIFdel{\((i, k, m)\)}\DIFdelend \DIFaddbegin \DIFadd{\((i, j, m)\)}\DIFaddend , applying the same draw to both. Coordinate \(i\) in the
-    successor of \(\mathbf{a}\) is \DIFdelbegin \DIFdel{\(a_k\) (or \(m\)}\DIFdelend \DIFaddbegin \DIFadd{\(a_j\) (or \(a_m\)}\DIFaddend ); coordinate \(i\) in the
-    successor of \(\mathbf{a}'\) is \DIFdelbegin \DIFdel{\(a'_k\) }\DIFdelend \DIFaddbegin \DIFadd{\(a'_j\) }\DIFaddend (or the same \DIFdelbegin \DIFdel{\(m\)}\DIFdelend \DIFaddbegin \DIFadd{\(a_m\)}\DIFaddend ). Since
+    successor of \(\mathbf{a}\) is \DIFdelbegin \DIFdel{\(a_k\) }\DIFdelend \DIFaddbegin \DIFadd{\(a_j\) }\DIFaddend (or \(m\)); coordinate \(i\) in the
+    successor of \(\mathbf{a}'\) is \DIFdelbegin \DIFdel{\(a'_k\) }\DIFdelend \DIFaddbegin \DIFadd{\(a'_j\) }\DIFaddend (or the same \(m\)). Since
     \(\mathbf{a} \leq \mathbf{a}'\) \DIFdelbegin \DIFdel{gives \(a_k \leq a'_k\), and every other coordinate \(j\) }\DIFdelend \DIFaddbegin \DIFadd{componentwise, \(a_j \leq a'_j\). Every
     other coordinate }\DIFaddend is left unchanged\DIFdelbegin \DIFdel{with \(a_j \leq a'_j\), }\DIFdelend \DIFaddbegin \DIFadd{. Therefore }\DIFaddend the two successors
     \(\mathbf{X}\) and \(\mathbf{X}'\) satisfy \(\mathbf{X} \leq \mathbf{X}'\)
@@ -1213,8 +1213,8 @@ previously mentioned population }\DIFaddend dynamics:
     uniformly, a role model \DIFdelbegin \DIFdel{\(k\) }\DIFdelend \DIFaddbegin \DIFadd{\(j\) }\DIFaddend uniformly from the remaining \(N - 1\)
     players, an independent Bernoulli outcome with success probability \(\phi(0)
     = \frac{1}{2}\), and a mutation outcome \(m\) from the action-invariant
-    mutation distribution; player \(i\) adopts \DIFdelbegin \DIFdel{\(a_k\) }\DIFdelend \DIFaddbegin \DIFadd{\(a_j\) }\DIFaddend on a success (or \DIFdelbegin \DIFdel{\(m\) }\DIFdelend \DIFaddbegin \DIFadd{\(a_m\)
-    }\DIFaddend if a mutation occurs) and otherwise keeps \(a_i\). Couple the chains started
+    mutation distribution; player \(i\) adopts \DIFdelbegin \DIFdel{\(a_k\) }\DIFdelend \DIFaddbegin \DIFadd{\(a_j\) }\DIFaddend on a success (or \(m\)
+    if a mutation occurs) and otherwise keeps \(a_i\). Couple the chains started
     at \(\mathbf{a} \leq \mathbf{a}'\) on the common probability space generated
     by \DIFdelbegin \DIFdel{\((i, k, \text{Bernoulli}, m)\)}\DIFdelend \DIFaddbegin \DIFadd{\((i, j, \text{Bernoulli}, m)\)}\DIFaddend , applying the same draw to both. On a
     mutation step, both successors set coordinate \(i\) to the same \(m\). On a
@@ -1247,18 +1247,18 @@ previously mentioned population }\DIFaddend dynamics:
 
     \DIFadd{The Wright-Fisher no longer uniformly selects a player, but instead all
     players reconsider their action type. Each player has a randomly chosen
-    outcome of their update rule \(P_i\), denoted \(k_i\), which is type \(C\)
+    outcome of their update rule \(P_i\), denoted \(j_i\), which is type \(C\)
     with probability \(\frac{n_C}{N}\) (equivalently, \(\frac{N-n_C}{N}\) for
     type \(D\)). A mutation outcome \(m_i\) is also selected from the
-    action-invariant mutation distribution. Each player updates their action
-    type independently, adopting action \(a_{k_i}\), or \(a_{m_i}\) if a
+    action-invariant mutation distribution for each player. All players update their action
+    type independently, adopting action \(a_{j_i}\), or \(m_i\) if a
     mutation occurs. Couple the chains at \(\mathbf{a} \leq \mathbf{a'}\) on the
-    common probability space generated by \((k_1, m_1, \dots k_N, m_N)\). For
+    common probability space generated by \((j_1, m_1, \dots j_N, m_N)\). For
     each player \(i\), on a mutation step, both chains set their action type to
     the same \(m_i\), and so for these players their successors satisfy
     \(\mathbf{X}_i \leq \mathbf{X}_i'\). Otherwise, each player draws the same
-    uniform index \(k_i\) in both chains, and since \(\mathbf{a} \leq
-    \mathbf{a'}\) componentwise, we get that \(a_{k_i} \leq a'_{k_i}\).
+    uniform index \(j_i\) in both chains, and since \(\mathbf{a} \leq
+    \mathbf{a'}\) componentwise, we get that \(a_{j_i} \leq a'_{j_i}\).
     Therefore, for all players \(i \in \{1, \dots, N\}\), their successors
     satisfy \(\mathbf{X}_i \leq \mathbf{X}_i'\) pointwise on this probability
     space, and the total succession population satisfies \(\mathbf{X} \leq
