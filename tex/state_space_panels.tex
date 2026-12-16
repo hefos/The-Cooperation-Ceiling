@@ -56,7 +56,7 @@
         \node[font=\sffamily\tiny, text=black!40] at (\x, \y-0.55) {\k};
     }
     \node[note] at (\pw/2, 1.0)
-        {Each player $i$ has its own payoff $\pi_i(\mathbf{a})$};
+        {Each player $i$ has their own payoff $\pi_i(\mathbf{a})$};
     \node[note] at (\pw/2, 0.5)
         {state $\mathbf{a}=(C,D,C,D)\in \{C,D\}^N$};
 \end{scope}
@@ -147,10 +147,10 @@
     % self-loops
     \draw[->, black!45, line width=0.6pt]
         (1.02,2.89) to[out=110,in=70,looseness=4.5] (1.52,2.89);
-    \node[font=\sffamily\tiny, text=accent] at (1.25, 3.7) {$T_{\mathbf{aa}}$};
+    \node[font=\sffamily\tiny, text=neutral] at (1.25, 3.7) {$T_{\mathbf{aa}}$};
     \draw[->, black!45, line width=0.6pt]
         (3.52,2.89) to[out=110,in=70,looseness=4.5] (4.02,2.89);
-    \node[font=\sffamily\tiny, text=accent] at (3.75, 3.7) {$T_{\mathbf{bb}}$};
+    \node[font=\sffamily\tiny, text=neutral] at (3.75, 3.7) {$T_{\mathbf{bb}}$};
 
     \node[note] at (\pw/2, 0.55)
         {Weights asymmetric; self-loops included};
@@ -184,8 +184,10 @@
 
     \node[note] at (\pw/2, 1.25)
         {all-$C$ and all-$D$ are absorbing};
-    \node[note] at (\pw/2, 0.6)
-        {Mutation makes the chain ergodic};
+    \node[note] at (\pw/2, 0.85)
+        {in extrinsic dynamics;};
+    \node[note] at (\pw/2, 0.5)
+        {mutation makes the chain ergodic};
 \end{scope}
 
 \end{tikzpicture}
